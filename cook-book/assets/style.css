@@ -589,3 +589,5 @@ html[lang="hi"] .prose .remember::before { content: "📌 याद रखें
 .doc, .prose { min-width: 0; max-width: 100%; }
 .prose .tbl { max-width: 100%; -webkit-overflow-scrolling: touch; }
 @media (max-width: 620px) { .prose .tbl table { min-width: 480px; } }
+
+.prose .tbl { background: linear-gradient(to right, var(--paper, #fff), var(--paper, #fff)) left / 24px 100% no-repeat local, linear-gradient(to right, transparent, var(--paper, #fff)) right / 24px 100% no-repeat local, radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.28), transparent) left / 12px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.28), transparent) right / 12px 100% no-repeat scroll; }

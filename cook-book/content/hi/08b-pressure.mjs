@@ -19,7 +19,7 @@ ${achieve ? how(...achieve) : ''}
 });
 
 // pressure cooker cross-section with steam, pressure and heat
-const cooker = ({ aria, cap, valve, steam, food, gasket, flame, temp }) => `<figure class="fig"><svg viewBox="0 0 600 260" role="img" aria-label="${aria}">
+const cooker = ({ aria, cap, valve, steam, food, gasket, flame, temp }) => `<figure class="fig"><svg viewBox="-30 0 660 260" role="img" aria-label="${aria}">
 <rect x="190" y="90" width="220" height="130" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
 <rect x="190" y="150" width="220" height="70" fill="var(--cool)" fill-opacity=".4"/>
 <circle cx="230" cy="190" r="9" fill="var(--warm)" fill-opacity=".8"/><circle cx="262" cy="200" r="8" fill="var(--warm)" fill-opacity=".8"/><circle cx="300" cy="188" r="9" fill="var(--warm)" fill-opacity=".8"/><circle cx="340" cy="202" r="8" fill="var(--warm)" fill-opacity=".8"/><circle cx="378" cy="190" r="9" fill="var(--warm)" fill-opacity=".8"/>
@@ -59,7 +59,7 @@ export default {
       sub: 'बंद भाप पानी का उबाल बिंदु 100°C से बढ़ाकर लगभग 120°C कर देती है।',
       key: 'खुले बर्तन में पानी 100°C से ज़्यादा गरम नहीं होता। कुकर में बंद भाप दबाव बनाती है (हवा से लगभग 15 psi ऊपर) और पानी लगभग 120°C पर उबलता है। इस गरम पानी में दालें और सख्त चीज़ें 2–4 गुना जल्दी पकती हैं।',
       fig: cooker({ aria: 'प्रेशर कुकर का कटा हुआ चित्र: बंद ढक्कन, गैस्केट, भाप छोड़ती सीटी, पानी और खाना, नीचे लौ',
-        valve: 'सीटी (वेट): तय दबाव पर भाप छोड़ती है', gasket: 'रबर गैस्केट ढक्कन सील करता है', steam: 'भाप से दबाव बनता है', food: 'पानी + खाना', flame: 'लौ', temp: '~120°C',
+        valve: 'सीटी (वेट)', gasket: 'रबर गैस्केट', steam: 'भाप = दबाव', food: 'पानी + खाना', flame: 'लौ', temp: '~120°C',
         cap: 'बंद ढक्कन भाप को रोकता है। दबाव सीमा पर पहुँचते ही सीटी उठती है, इसलिए कुकर लगभग 120°C पर टिका रहता है।' }),
       table: tbl(['बर्तन', 'उबाल बिंदु', 'तुअर दाल का समय (लगभग)'], [
         ['खुला बर्तन', '100°C', '40–60 मिनट (भीगी)'],

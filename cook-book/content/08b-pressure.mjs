@@ -19,7 +19,7 @@ ${achieve ? how(...achieve) : ''}
 });
 
 // pressure cooker cross-section with steam, pressure and heat
-const cooker = ({ aria, cap, valve, steam, food, gasket, flame, temp }) => `<figure class="fig"><svg viewBox="0 0 600 260" role="img" aria-label="${aria}">
+const cooker = ({ aria, cap, valve, steam, food, gasket, flame, temp }) => `<figure class="fig"><svg viewBox="-30 0 660 260" role="img" aria-label="${aria}">
 <rect x="190" y="90" width="220" height="130" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
 <rect x="190" y="150" width="220" height="70" fill="var(--cool)" fill-opacity=".4"/>
 <circle cx="230" cy="190" r="9" fill="var(--warm)" fill-opacity=".8"/><circle cx="262" cy="200" r="8" fill="var(--warm)" fill-opacity=".8"/><circle cx="300" cy="188" r="9" fill="var(--warm)" fill-opacity=".8"/><circle cx="340" cy="202" r="8" fill="var(--warm)" fill-opacity=".8"/><circle cx="378" cy="190" r="9" fill="var(--warm)" fill-opacity=".8"/>
@@ -58,7 +58,7 @@ export default {
       sub: 'Sealed steam pushes the boiling point from 100°C to about 120°C.',
       key: 'Water in an open pot never gets hotter than 100°C. Sealed in a cooker, steam builds pressure (about 15 psi above air), and water boils at about 120°C. Hotter water cooks pulses and tough foods 2–4 times faster.',
       fig: cooker({ aria: 'Cross-section of a pressure cooker showing sealed lid, gasket, weight valve releasing steam, water and food, and flame below',
-        valve: 'Weight valve: lets steam out at set pressure', gasket: 'Rubber gasket seals the lid', steam: 'Steam builds pressure', food: 'Water + food', flame: 'Flame', temp: '~120°C',
+        valve: 'Weight valve', gasket: 'Rubber gasket', steam: 'Steam = pressure', food: 'Water + food', flame: 'Flame', temp: '~120°C',
         cap: 'The sealed lid traps steam. The weight (whistle) lifts only when pressure hits its limit, so the pot stays at about 120°C.' }),
       table: tbl(['Pot', 'Boiling point', 'Toor dal time (approx.)'], [
         ['Open pot', '100°C', '40–60 min (soaked)'],
