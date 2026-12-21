@@ -1,3 +1,4 @@
+import { gallery } from '../lib/cutart.mjs';
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 const tbl = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const how = (steps, ex) => `<h2>How to achieve it</h2>
@@ -82,8 +83,7 @@ export default {
     L({ slug: 'cut-3', num: '4B.3', title: 'The Basic Cuts with Sizes',
       sub: 'Names and millimetres you can follow.',
       key: 'Every cut name means a size. Knowing the numbers gives the same result every time and lets you match the cut to the dish.',
-      fig: shapes('Sizes of dice and julienne', 'Cut sizes drawn roughly to scale (about 2 px per mm).', [
-        [6, 70, 'veg', 'Julienne', '2–3 mm × 5 cm'], [10, 10, 'warm', 'Small dice', '3–5 mm'], [24, 24, 'warm', 'Medium dice', '10–12 mm'], [38, 38, 'warm', 'Large dice', '18–20 mm'], [56, 56, 'veg', 'Chunk', '25–30 mm']]),
+      fig: gallery("Basic cuts at a glance", "The common cuts, drawn so you can recognise them.", [["chop","Chop","rough, 10–15 mm"],["mince","Fine chop / mince","under 3 mm"],["dsmall","Small dice","3–5 mm"],["dmed","Medium dice","10–12 mm"],["dlarge","Large dice","18–20 mm"],["julienne","Julienne","2–3 mm × 5 cm"],["batons","Batons","6–8 mm × 5 cm"],["slices","Slices","1–8 mm thick"],["halfmoon","Half-moon","3–5 mm"],["rings","Rings","3–5 mm"],["wedges","Wedges","1/6 to 1/8"],["diagonal","Diagonal","5–8 mm at 45°"],["grated","Grated","fine under 2 mm"],["shred","Shredded","1–2 mm strips"]], 4),
       table: tbl(['Cut', 'Size', 'Used for'], [
         ['Fine chop / mince', 'under 2–3 mm', 'Garlic, ginger, green chilli, herbs for masala and chutney'],
         ['Small dice', '3–5 mm', 'Poha, upma, pav bhaji veg, raita, kachumber'],
@@ -111,8 +111,7 @@ export default {
     L({ slug: 'cut-4', num: '4B.4', title: 'Onions: Chop, Slice, Paste',
       sub: 'The same onion, four cuts, four different dishes.',
       key: 'Onion shape decides the dish. Fine chop melts into masala, thin half-moons brown into birista, petals stay crunchy in tikka. Paste thickens a gravy.',
-      fig: shapes('Onion cuts', 'Onion cuts by size.', [
-        [50, 50, 'warm', 'Paste', 'blended smooth'], [14, 14, 'warm', 'Fine chop', '3–5 mm'], [50, 25, 'warm', 'Half-moon', '2–3 mm thin'], [40, 40, 'veg', 'Petals', 'quarter, layers'], [50, 50, 'cool', 'Rings', '3–5 mm']]),
+      fig: gallery("Onion cuts", "Same onion, different cuts for different dishes.", [["onionHalf","Half-moon","2–3 mm, biryani"],["onionRings","Rings","3–5 mm, salad"],["onionFine","Fine chop","3–5 mm, masala"],["onionRough","Rough chop","10–15 mm"],["petals","Petals","20 mm, tikka"],["onionWedge","Wedges","1/8, roast"],["paste","Paste","smooth, gravy"]], 4),
       table: tbl(['Cut', 'Size', 'Dish', 'Effect'], [
         ['Fine chop', '3–5 mm', 'Dal fry, bhurji, pav bhaji, masala base', 'Melts, thickens, sweetens'],
         ['Medium chop', '8–10 mm', 'Kadhai, rajma, chole, matar paneer', 'Soft but visible'],
@@ -133,6 +132,7 @@ export default {
     L({ slug: 'cut-5', num: '4B.5', title: 'Tomato, Ginger, Garlic and Green Chilli',
       sub: 'Chop, grate, crush or puree changes flavour and heat.',
       key: 'The smaller you break ginger, garlic or chilli, the more cells burst and the sharper the flavour. Fine paste is strong. Coarse pieces are mild.',
+      fig: gallery("Ginger, garlic, tomato and chilli cuts", "From mild to sharp: bigger pieces are gentler, finer ones hit harder.", [["gingerJul","Ginger julienne","1–2 mm, garnish"],["gingerGrated","Grated ginger","fine, strong"],["garlicCrushed","Crushed garlic","flattened"],["garlicSliced","Sliced garlic","1–2 mm, tadka"],["garlicMinced","Minced garlic","1–3 mm"],["tomChop","Chopped tomato","10–15 mm"],["tomPuree","Tomato puree","smooth"],["chilliSlit","Slit chilli","one lengthwise cut"],["chilliRounds","Chilli rounds","2–4 mm"]], 3),
       table: tbl(['Ingredient', 'Cut', 'Size', 'Flavour effect', 'Use'], [
         ['Tomato', 'Chopped', '10–15 mm', 'Pulp and some shape', 'Sabzi, dal, upma'],
         ['Tomato', 'Puree', 'smooth', 'Even, saucy', 'Butter masala, pav bhaji'],
@@ -157,6 +157,7 @@ export default {
     L({ slug: 'cut-6', num: '4B.6', title: 'Peeling: What To Peel and What To Keep',
       sub: 'Peel what is tough, bitter or dirty. Keep the rest.',
       key: 'Skin often holds fibre, nutrients and flavour. Peel only when it is waxy, bitter, tough or too dirty to wash.',
+      fig: gallery("Three ways to peel", "Peeler for smooth veg, knife for knobbly ones, spoon for ginger.", [["peeler","Peeler stroke","away from you, ~1 mm"],["knifePeel","Knife peeling","thin strip, turn the veg"],["spoon","Spoon scraping","ginger: edge of a spoon"]], 3),
       table: tbl(['Vegetable', 'Peel?', 'How', 'Note'], [
         ['Potato (new, small)', 'Optional', 'Scrub, keep skin', 'Fibre and potassium in skin; good for jeera aloo'],
         ['Potato (old, thick skin)', 'Usually yes', 'Peeler', 'Or boil first, peel after'],
@@ -183,7 +184,7 @@ export default {
     L({ slug: 'cut-7', num: '4B.7', title: 'Leafy Greens and Herbs',
       sub: 'Wash, dry, stack, roll and cut once, cleanly.',
       key: 'Leaves bruise and darken when crushed by a dull knife or cut wet. Cut dry leaves with a sharp knife in as few strokes as possible.',
-      fig: steps('Chiffonade steps', 'Stack, roll tightly, slice across for thin ribbons.', ['Stack 5–6|leaves flat', 'Roll tight|like a cigar', 'Slice across|2–3 mm ribbons']),
+      fig: gallery("Leafy greens and herbs", "How greens look once cut.", [["chiff","Chiffonade palak","10–20 mm ribbons"],["corChop","Chopped coriander","leaves + stems"],["methi","Torn methi","5–10 mm"],["curry","Curry leaves","whole, plucked"]], 4) + steps('Chiffonade steps', 'Stack, roll tightly, slice across for thin ribbons.', ['Stack 5–6|leaves flat', 'Roll tight|like a cigar', 'Slice across|2–3 mm ribbons']),
       table: tbl(['Green', 'Cut', 'Size', 'Notes'], [
         ['Palak (spinach)', 'Rough chop or chiffonade', '10–20 mm ribbons', 'Include thin stems'],
         ['Methi (fenugreek)', 'Pluck leaves, chop lightly', '5–10 mm', 'Thick stems are bitter, discard'],
@@ -204,6 +205,7 @@ export default {
     L({ slug: 'cut-8', num: '4B.8', title: 'Vegetable-by-Vegetable Cut Guide',
       sub: 'The usual cut for each, and why.',
       key: 'Each vegetable has a cut that suits its structure. Dense roots are cut smaller; watery or delicate vegetables are cut larger so they do not fall apart.',
+      fig: gallery("Vegetable cuts at a glance", "The usual cut for each vegetable.", [["florets","Cauliflower florets","25–35 mm"],["bhindiRounds","Bhindi rounds","10 mm"],["bhindiSlit","Bhindi slit","bharwa"],["bRounds","Baingan rounds","12–20 mm"],["bSlit","Baingan slit","bharwa, cross slits"],["karela","Karela rings","5 mm"],["cabbage","Shredded cabbage","2–3 mm"],["laukiCubes","Lauki cubes","15–20 mm"],["capsicum","Capsicum strips","15–20 mm"],["paneer","Paneer cubes","15–20 mm"]], 4),
       table: tbl(['Vegetable', 'Cut', 'Size', 'Dish', 'Tip'], [
         ['Potato', 'Cubes / wedges / slices', '12–20 mm cubes; 3 mm slices to fry', 'Aloo gobhi, jeera aloo, dum aloo', 'Rinse surface starch for crisp; hold in water'],
         ['Onion', 'See 4B.4', '3–10 mm', 'Almost all', 'Dry slices for frying'],
