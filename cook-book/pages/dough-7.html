@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coatings and Crispness · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 11 · Doughs &amp; Batters</span>Coatings and Crispness</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.7</span>
+      <div class="eyebrow">🫓 Chapter 11 · Doughs &amp; Batters</div>
+      <h1>Coatings and Crispness</h1>
+      <p class="lede">Crispness comes from a dry, set outer layer.</p>
+    </header>
+    <div class="prose">
+<p class="key">A crisp layer forms when surface moisture is driven off and the coating sets.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Frying temperature and draining">
+<rect x="50" y="90" width="200" height="60" rx="8" fill="var(--warm)"/><circle cx="110" cy="115" r="14" fill="var(--hot)"/><circle cx="170" cy="115" r="14" fill="var(--hot)"/><text x="150" y="175" text-anchor="middle" font-size="14" fill="var(--ink)">Hot oil: coating sets</text>
+<line x1="360" y1="110" x2="560" y2="110" stroke="var(--ink)" stroke-width="2"/><line x1="360" y1="130" x2="560" y2="130" stroke="var(--ink)" stroke-width="2"/><circle cx="440" cy="98" r="12" fill="var(--hot)"/><circle cx="490" cy="98" r="12" fill="var(--hot)"/><text x="460" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">Drain on a rack</text>
+</svg><figcaption>Right oil heat, then draining, keeps coatings crisp.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Hot oil drives water out of the surface and sets the coating.</li><li>Overly wet coatings steam inside and turn soft.</li><li>Oil that is too cool soaks in; oil that is too hot burns the outside.</li><li>Steam trapped on a plate softens crisp food.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Steady bubbling around the food; golden colour; a crackle when cooled.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Dripping wet pieces into oil. Let excess batter drip off.</li><li>Stacking hot pakoras on a plate. Drain on a rack.</li></ul>
+<div class="try"><strong>Try it</strong><p>Fry two pakoras: one drained on a rack and one on a plate. Check crispness after 5 minutes.</p></div>
+<p class="remember">Dry surface, right oil heat, drain on a rack.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-6.html"><span class="dir">← Previous</span><span class="ttl">Batter Viscosity</span></a>
+    <a class="next" href="dough-8.html"><span class="dir">Next →</span><span class="ttl">Troubleshooting</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

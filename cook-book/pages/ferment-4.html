@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt in Fermentation · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 10 · Fermentation &amp; Leavening</span>Salt in Fermentation</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.4</span>
+      <div class="eyebrow">🫧 Chapter 10 · Fermentation &amp; Leavening</div>
+      <h1>Salt in Fermentation</h1>
+      <p class="lede">Salt changes how active the microbes are and how the food tastes.</p>
+    </header>
+    <div class="prose">
+<p class="key">Salt influences microbial activity and flavour. There is no single rule for how much or when to add it.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Salt amount and fermentation activity">
+<rect x="60" y="60" width="140" height="100" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="62" y="110" width="136" height="48" fill="var(--warm)"/><text x="130" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">Little salt</text>
+<rect x="260" y="60" width="140" height="100" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="262" y="110" width="136" height="48" fill="var(--warm)"/><text x="330" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">More salt</text>
+<text x="130" y="85" text-anchor="middle" font-size="13" fill="var(--ink)">Faster</text><text x="330" y="85" text-anchor="middle" font-size="13" fill="var(--ink)">Slower</text>
+</svg><figcaption>Salt can slow microbial activity; the effect depends on amount and method.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Salt affects which microbes thrive and how fast they work.</li><li>It also changes taste.</li><li>Cooks add salt before or after fermenting, depending on the dish and habit.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Compare two batches: rise speed and tang can differ.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Assuming one rule fits every ferment. Test in your kitchen.</li><li>Not noting what you did. Record the amount and timing.</li></ul>
+<div class="try"><strong>Try it</strong><p>Divide batter in two. Add salt to one now and to the other after fermenting. Note rise, aroma and taste after cooking.</p></div>
+<p class="remember">Record your salt choices; your own results are the best guide.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-3.html"><span class="dir">← Previous</span><span class="ttl">Temperature and Time</span></a>
+    <a class="next" href="ferment-5.html"><span class="dir">Next →</span><span class="ttl">Gas and Leavening</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

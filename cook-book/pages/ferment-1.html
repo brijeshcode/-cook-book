@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Fermentation Is · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 10 · Fermentation &amp; Leavening</span>What Fermentation Is</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.1</span>
+      <div class="eyebrow">🫧 Chapter 10 · Fermentation &amp; Leavening</div>
+      <h1>What Fermentation Is</h1>
+      <p class="lede">Tiny living microbes change food into something tangier, lighter and different.</p>
+    </header>
+    <div class="prose">
+<p class="key">Fermentation is when microorganisms use parts of food as fuel and make acids, gases and aromas. This changes flavour, texture and volume.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Food plus microbes gives acid, gas and aroma">
+<rect x="20" y="70" width="120" height="60" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="80" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">Batter / dough</text>
+<text x="175" y="105" text-anchor="middle" font-size="22" fill="var(--ink)">+</text>
+<circle cx="225" cy="100" r="38" fill="var(--veg)"/><text x="225" y="104" text-anchor="middle" font-size="12" fill="var(--paper)">Microbes</text>
+<text x="285" y="105" text-anchor="middle" font-size="22" fill="var(--ink)">→</text>
+<rect x="320" y="30" width="130" height="40" rx="8" fill="var(--warm)"/><text x="385" y="55" text-anchor="middle" font-size="14" fill="var(--ink)">Acids (tang)</text>
+<rect x="320" y="80" width="130" height="40" rx="8" fill="var(--cool)"/><text x="385" y="105" text-anchor="middle" font-size="14" fill="var(--ink)">Gas (rise)</text>
+<rect x="320" y="130" width="130" height="40" rx="8" fill="var(--hot)"/><text x="385" y="155" text-anchor="middle" font-size="14" fill="var(--ink)">Aroma, texture</text>
+</svg><figcaption>Microbes turn food components into acids, gas and aroma.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Microbes (yeasts, bacteria) feed on sugars and starches in the food.</li><li>They release acids, gases (mostly carbon dioxide) and aroma compounds.</li><li>Different microbes give different results: curd, idli batter and bread dough all taste different.</li><li>Temperature, time, salt and the food available all steer the outcome.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Bubbles and a larger volume.</li><li>A tangy or yeasty smell.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Treating all ferments alike. Follow the method for each food.</li><li>Dirty containers. Use clean ones so only helpful microbes grow.</li></ul>
+<div class="try"><strong>Try it</strong><p>Mix a spoon of curd into warm milk and leave it covered overnight. Note the smell and thickness before and after.</p></div>
+<p class="remember">Fermentation = microbes at work, guided by warmth, time and salt.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dairy-9.html"><span class="dir">← Previous</span><span class="ttl">Recap and Practice</span></a>
+    <a class="next" href="ferment-2.html"><span class="dir">Next →</span><span class="ttl">Idli and Dosa Batter</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

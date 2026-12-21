@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulsions · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12 · Sauces, Gravies &amp; Emulsions</span>Emulsions</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.5</span>
+      <div class="eyebrow">🍛 Chapter 12 · Sauces, Gravies &amp; Emulsions</div>
+      <h1>Emulsions</h1>
+      <p class="lede">Oil and water held together as droplets.</p>
+    </header>
+    <div class="prose">
+<p class="key">An emulsion is tiny droplets of one liquid spread in another, such as oil in water. Emulsifiers help keep them from separating.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Separated versus emulsified oil and water">
+<rect x="50" y="30" width="200" height="120" fill="var(--cool)" stroke="var(--ink)"/><rect x="50" y="30" width="200" height="40" fill="var(--warm)"/>
+<text x="150" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">Separated</text>
+<rect x="350" y="30" width="200" height="120" fill="var(--cool)" stroke="var(--ink)"/>
+<circle cx="390" cy="60" r="8" fill="var(--warm)"/><circle cx="440" cy="90" r="8" fill="var(--warm)"/><circle cx="500" cy="55" r="8" fill="var(--warm)"/><circle cx="410" cy="120" r="8" fill="var(--warm)"/><circle cx="500" cy="115" r="8" fill="var(--warm)"/><circle cx="465" cy="130" r="8" fill="var(--warm)"/>
+<text x="450" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">Emulsion</text>
+</svg><figcaption>Oil droplets scattered in water.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Stirring or blending breaks oil into tiny droplets.</li><li>Without help, droplets merge and rise again.</li><li>Emulsifiers sit between oil and water. Examples are proteins in milk and curd, and compounds in onion and nut pastes.</li><li>Some emulsions are temporary, like a quick tadka in water. Others stay stable, like a creamy paneer gravy.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Stable gravy looks uniform and glossy.</li><li>A broken one shows oil pooling on top.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Adding oil or hot liquid all at once. Add gradually while stirring.</li><li>Harsh boiling, which can break an emulsion.</li></ul>
+<div class="try"><strong>Try it</strong><p>Shake oil and water in a jar, then watch it separate. Repeat with a spoon of curd added and compare.</p></div>
+<p class="remember">Emulsifiers and gentle mixing keep oil and water together.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-4.html"><span class="dir">← Previous</span><span class="ttl">Starch Thickening</span></a>
+    <a class="next" href="sauce-6.html"><span class="dir">Next →</span><span class="ttl">Curd-Based Gravies</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

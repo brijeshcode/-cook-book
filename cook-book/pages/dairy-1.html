@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Milk Is · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 9 · Dairy &amp; Plant Alternatives</span>What Milk Is</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">9.1</span>
+      <div class="eyebrow">🥛 Chapter 9 · Dairy &amp; Plant Alternatives</div>
+      <h1>What Milk Is</h1>
+      <p class="lede">Mostly water, with fat, protein, lactose and minerals.</p>
+    </header>
+    <div class="prose">
+<p class="key">Milk is water holding fat, proteins, milk sugar (lactose) and minerals. Heat changes the proteins and can scorch the base.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Parts of milk"><rect x="150" y="30" width="300" height="140" rx="12" fill="var(--cool)" opacity="0.25" stroke="var(--ink)" stroke-width="2"/><circle cx="220" cy="80" r="9" fill="var(--warm)"/><circle cx="300" cy="110" r="9" fill="var(--warm)"/><circle cx="380" cy="75" r="9" fill="var(--warm)"/><text x="300" y="60" font-size="14" text-anchor="middle" fill="var(--ink)">Water + protein + lactose</text><text x="300" y="150" font-size="14" text-anchor="middle" fill="var(--ink)">Fat drops</text><text x="300" y="200" font-size="14" text-anchor="middle" fill="var(--ink)">Skin and base scorch when heated</text></svg><figcaption>Milk is mostly water with tiny fat drops and dissolved solids.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Heating changes milk proteins. They form a skin on top.</li><li>Proteins and sugars stick and burn on the pan base.</li><li>Reducing milk (for kheer) needs stirring and moderate heat.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Skin on the surface means protein is setting.</li><li>A brown smell or specks signals scorching.</li></ul>
+<h2>Avoid</h2>
+<ul><li>High heat on thin pans. Fix: use a heavy pan and medium-low heat.</li><li>Walking away. Fix: stir often, scraping the base.</li></ul>
+<div class="try"><strong>Try it</strong><p>Warm a cup of milk gently and watch the skin form. Stir to break it, then compare with another cup left unstirred.</p></div>
+<p class="remember">Stir milk and keep the heat moderate.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-10.html"><span class="dir">← Previous</span><span class="ttl">Recap and Practice</span></a>
+    <a class="next" href="dairy-2.html"><span class="dir">Next →</span><span class="ttl">Protein and Coagulation</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

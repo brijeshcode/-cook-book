@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Paneer · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 9 · Dairy &amp; Plant Alternatives</span>Making Paneer</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">9.3</span>
+      <div class="eyebrow">🥛 Chapter 9 · Dairy &amp; Plant Alternatives</div>
+      <h1>Making Paneer</h1>
+      <p class="lede">Warm milk, a little acid, then drain and press.</p>
+    </header>
+    <div class="prose">
+<p class="key">Add food acid slowly to hot milk until curds separate. Press time decides how firm the paneer is.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Paneer steps"><rect x="30" y="60" width="110" height="70" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="85" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">Heat milk</text><line x1="145" y1="95" x2="185" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="185,95 176,90 176,100" fill="var(--ink)"/><rect x="190" y="60" width="110" height="70" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="245" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">Add acid</text><line x1="305" y1="95" x2="345" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="345,95 336,90 336,100" fill="var(--ink)"/><rect x="350" y="60" width="110" height="70" rx="8" fill="var(--veg)" opacity="0.35" stroke="var(--ink-soft)"/><text x="405" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">Drain</text><line x1="465" y1="95" x2="495" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="495,95 486,90 486,100" fill="var(--ink)"/><rect x="500" y="60" width="80" height="70" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="540" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">Press</text></svg><figcaption>Heat, curdle, drain, press.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Hot milk plus a little acid separates curds from whey.</li><li>Excess acid makes the paneer sour and tough.</li><li>Pressing squeezes out whey. More pressing means a firmer block.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Soft, crumbly curds: lightly pressed. Firm, sliceable block: pressed longer.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Too much lemon. Fix: add slowly and stop when whey turns clear.</li><li>Skipping a rinse. Fix: rinse curds lightly to remove sourness.</li></ul>
+<div class="try"><strong>Try it</strong><p>Make two batches. Press one for 15 minutes and the other for an hour. Compare firmness and cut each into cubes.</p></div>
+<p class="remember">More pressing, firmer paneer.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dairy-2.html"><span class="dir">← Previous</span><span class="ttl">Protein and Coagulation</span></a>
+    <a class="next" href="dairy-4.html"><span class="dir">Next →</span><span class="ttl">Curd and Yoghurt</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recap and Practice · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 10 · Fermentation &amp; Leavening</span>Recap and Practice</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.10</span>
+      <div class="eyebrow">🫧 Chapter 10 · Fermentation &amp; Leavening</div>
+      <h1>Recap and Practice</h1>
+      <p class="lede">Control temperature, time, hydration and hygiene.</p>
+    </header>
+    <div class="prose">
+<p class="key">Fermentation uses living microbes. Leavening is making and holding gas. Control temperature, time, water amount and cleanliness.</p>
+<figure class="fig"><svg viewBox="0 0 600 180" role="img" aria-label="Four controls">
+<rect x="30" y="50" width="120" height="70" rx="8" fill="var(--warm)"/><text x="90" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">Temperature</text>
+<rect x="170" y="50" width="120" height="70" rx="8" fill="var(--cool)"/><text x="230" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">Time</text>
+<rect x="310" y="50" width="120" height="70" rx="8" fill="var(--veg)"/><text x="370" y="92" text-anchor="middle" font-size="14" fill="var(--paper)">Hydration</text>
+<rect x="450" y="50" width="120" height="70" rx="8" fill="var(--hot)"/><text x="510" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">Hygiene</text>
+</svg><figcaption>Four things you can control.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Microbes make acid, gas and aroma.</li><li>Soda and powder make gas chemically.</li><li>Steam also lifts food.</li></ul>
+<div class="try"><strong>Try it</strong><p>Ferment a small batch of idli batter. At set intervals, record volume, aroma and texture. Never taste batter that shows spoilage.</p></div>
+<p class="remember">Observe, record, and discard anything spoiled.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-9.html"><span class="dir">← Previous</span><span class="ttl">Fermentation and Food Safety</span></a>
+    <a class="next" href="dough-1.html"><span class="dir">Next →</span><span class="ttl">Dough vs Batter</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

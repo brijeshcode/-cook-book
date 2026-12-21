@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observation Journal · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 15 · Meal Planning &amp; Food Safety</span>Observation Journal</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.10</span>
+      <div class="eyebrow">🍽️ Chapter 15 · Meal Planning &amp; Food Safety</div>
+      <h1>Observation Journal</h1>
+      <p class="lede">Write down what happened to learn faster.</p>
+    </header>
+    <div class="prose">
+<p class="key">A short journal turns one cook into a lesson. Note what you did, what changed and what to change next time.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Do, Observe, Write, Adjust"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="78" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Do</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="226" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Observe</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="374" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Write</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="522" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Adjust</text></svg><figcaption>The learning loop.</figcaption></figure>
+<h2>What to record</h2>
+<table>
+<thead><tr><th>Item</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Ingredient and quantity</td><td>1 cup toor dal, 3 cups water</td></tr>
+<tr><td>Cut and prep</td><td>Onion sliced thin, dal soaked 30 min</td></tr>
+<tr><td>Heat and time</td><td>Medium heat, 25 min</td></tr>
+<tr><td>Water and fat</td><td>1 tbsp ghee in tadka</td></tr>
+<tr><td>What changed and when</td><td>Onions browned at minute 8</td></tr>
+<tr><td>Final aroma, flavour, texture</td><td>Nutty, slightly salty, creamy</td></tr>
+<tr><td>Change next time</td><td>Less water, more salt</td></tr>
+</tbody>
+</table>
+<h2>Avoid</h2>
+<ul><li>Writing only "it was good". Note specific details.</li><li>Changing many things at once. Change one and note the result.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook one dish this week and fill this table. Cook it again with one change and compare notes.</p></div>
+<p class="remember">Write it down and you will improve faster.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-9.html"><span class="dir">← Previous</span><span class="ttl">Troubleshooting a Whole Meal</span></a>
+    <a class="next" href="meal-11.html"><span class="dir">Next →</span><span class="ttl">Final Course Project</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 11 · Doughs &amp; Batters</span>Troubleshooting</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.8</span>
+      <div class="eyebrow">🫓 Chapter 11 · Doughs &amp; Batters</div>
+      <h1>Troubleshooting</h1>
+      <p class="lede">Match the problem to the likely cause.</p>
+    </header>
+    <div class="prose">
+<p class="key">Most dough and batter problems come from water amount, resting, thickness, mixing or pan heat.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Problem and cause list">
+<rect x="30" y="15" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="40" font-size="14" fill="var(--ink)">Sticky → too much water, or needs rest</text>
+<rect x="30" y="60" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="85" font-size="14" fill="var(--ink)">Cracking → too dry, or under-rested</text>
+<rect x="30" y="105" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="130" font-size="14" fill="var(--ink)">Dense → leavening, mixing, thickness, cooking</text>
+<rect x="30" y="150" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="175" font-size="14" fill="var(--ink)">Uneven roti → thickness or pan heat</text>
+</svg><figcaption>Problem and likely cause.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Sticky dough: too much water or not rested yet.</li><li>Cracking edges: dough too dry or rested too little.</li><li>Dense batter foods: weak leavening, overmixing, thick pieces or too-fast cooking.</li><li>Uneven flatbread: uneven rolling or a pan too hot or cold.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Check the dough surface and edges after resting.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Adding lots of flour to sticky dough. Rest it first, then add a little.</li><li>Cooking on a pan that is too hot. Use medium-high heat.</li></ul>
+<div class="try"><strong>Try it</strong><p>When a roti cracks, rest the dough 15 minutes more and wet your hands lightly. Roll again and compare.</p></div>
+<p class="remember">Fix one cause at a time.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-7.html"><span class="dir">← Previous</span><span class="ttl">Coatings and Crispness</span></a>
+    <a class="next" href="dough-9.html"><span class="dir">Next →</span><span class="ttl">Recap and Practice</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

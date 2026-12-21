@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghee, Butter &amp; Dairy Fats · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 3 · Oils &amp; Fats</span>Ghee, Butter &amp; Dairy Fats</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">3.9</span>
+      <div class="eyebrow">🫒 Chapter 3 · Oils &amp; Fats</div>
+      <h1>Ghee, Butter &amp; Dairy Fats</h1>
+      <p class="lede">Removing water and milk solids changes how a fat cooks.</p>
+    </header>
+    <div class="prose">
+
+<p class="key">Ghee is butter with the water and milk solids cooked out. That makes it stable and nutty.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Butter is fat plus water plus milk solids; ghee is almost pure fat">
+<rect x="40" y="50" width="200" height="110" rx="8" fill="var(--card)" stroke="var(--ink)"/>
+<rect x="40" y="50" width="160" height="110" rx="8" fill="var(--warm)"/>
+<rect x="200" y="50" width="40" height="55" fill="var(--cool)"/><rect x="200" y="105" width="40" height="55" fill="var(--hot)"/>
+<text x="140" y="190" font-size="14" text-anchor="middle" fill="var(--ink)">Butter: fat + water + solids</text>
+<path d="M265 105 L335 105" stroke="var(--ink)" stroke-width="3"/><text x="300" y="95" font-size="13" text-anchor="middle" fill="var(--ink)">simmer</text>
+<rect x="360" y="50" width="200" height="110" rx="8" fill="var(--warm)"/>
+<text x="460" y="190" font-size="14" text-anchor="middle" fill="var(--ink)">Ghee: almost pure fat</text>
+</svg><figcaption>Cooking removes the water and the milk solids.</figcaption></figure>
+<h2>What's happening</h2>
+<ul>
+<li>Butter foams as its water boils off. Then the milk solids brown and soon burn.</li>
+<li>Ghee has no water or solids, so it doesn't foam and tolerates more heat.</li>
+<li>Its nutty smell comes from the milk solids browning while ghee is made. That is why a little ghee transforms dal.</li>
+<li>Milk and yogurt are fat, water and protein together. Malai is the skin that forms on heated milk. Overheated curd can split.</li>
+</ul>
+<h2>How to spot it</h2>
+<ul>
+<li>Butter: foam settles and turns light brown (nutty stage); the next stage is burnt.</li>
+<li>Ghee: clear and fragrant.</li>
+</ul>
+<h2>Avoid</h2>
+<ul>
+<li>Butter at high heat for tadka: use ghee or oil.</li>
+<li>Drowning dal in ghee: a spoonful is enough. More fat is not always better.</li>
+<li>Calling ghee magically healthy or unhealthy. It is a rich fat: enjoy moderate amounts within the whole diet.</li>
+</ul>
+<div class="try"><strong>Try it</strong><p>Heat a spoon of butter and a spoon of ghee in two small pans. Watch the foam, colour and smell.</p></div>
+<p class="remember">Ghee is not stronger butter. It is butter with the water and solids removed.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="oil-8.html"><span class="dir">← Previous</span><span class="ttl">Fat, Heat &amp; Browning</span></a>
+    <a class="next" href="oil-10.html"><span class="dir">Next →</span><span class="ttl">Choosing the Right Fat</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

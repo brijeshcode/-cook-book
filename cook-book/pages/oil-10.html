@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing the Right Fat · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 3 · Oils &amp; Fats</span>Choosing the Right Fat</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">3.10</span>
+      <div class="eyebrow">🫒 Chapter 3 · Oils &amp; Fats</div>
+      <h1>Choosing the Right Fat</h1>
+      <p class="lede">A simple way to pick a fat for any job.</p>
+    </header>
+    <div class="prose">
+
+<p class="key">Start with the cooking job, then ask: do I want the fat's flavour?</p>
+<figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Decision flow: what job, do I want fat flavour, then neutral oil or aromatic fat">
+<rect x="20" y="30" width="150" height="50" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="95" y="60" font-size="14" text-anchor="middle" fill="var(--ink)">1. What job?</text>
+<rect x="215" y="30" width="190" height="50" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="310" y="60" font-size="14" text-anchor="middle" fill="var(--ink)">2. Want its flavour?</text>
+<path d="M170 55 L215 55 M405 55 L435 55" stroke="var(--ink)" stroke-width="3"/>
+<rect x="435" y="10" width="150" height="40" rx="8" fill="var(--warm)"/><text x="510" y="36" font-size="14" text-anchor="middle" fill="var(--ink)">No: neutral oil</text>
+<rect x="435" y="60" width="150" height="40" rx="8" fill="var(--hot)"/><text x="510" y="86" font-size="14" text-anchor="middle" fill="var(--ink)">Yes: ghee, etc.</text>
+<text x="20" y="150" font-size="14" fill="var(--ink)">Deep fry: stable neutral oil, hold the temperature.</text>
+<text x="20" y="178" font-size="14" fill="var(--ink)">Finishing and tadka: ghee or aromatic oil.</text>
+<text x="20" y="206" font-size="14" fill="var(--ink)">Everyday sabzi: neutral oil.</text>
+</svg><figcaption>Job first, flavour second.</figcaption></figure>
+<h2>What's happening</h2>
+<ul>
+<li>Tadka and jeera rice: pick the aroma you want (ghee, mustard, sesame).</li>
+<li>Sabzi and sautéing: neutral oil lets the vegetables lead; use aromatic oil when the dish expects it.</li>
+<li>Deep frying needs a stable temperature. Add food, oil drops, let it recover.</li>
+<li>Amount depends on the job: enough to coat and carry spices, not so much the dish turns greasy.</li>
+</ul>
+<h2>How to spot it</h2>
+<ul>
+<li>Too little: sticking, burnt spices, dry taste.</li>
+<li>Too much: pooled oil and heavy mouthfeel.</li>
+</ul>
+<h2>Avoid</h2>
+<ul>
+<li>Cutting oil to the bare minimum. Use the minimum that does the job.</li>
+<li>Reusing fry oil that is dark, foamy or smells off. Strain it, and store sealed away from heat and light.</li>
+</ul>
+<div class="try"><strong>Try it</strong><p>Cook the same sabzi twice, once in neutral oil and once in mustard oil. Which would you repeat?</p></div>
+<p class="remember">Match the fat to the job and to the flavour you want.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="oil-9.html"><span class="dir">← Previous</span><span class="ttl">Ghee, Butter &amp; Dairy Fats</span></a>
+    <a class="next" href="veg-1.html"><span class="dir">Next →</span><span class="ttl">Why Vegetables Release Water</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

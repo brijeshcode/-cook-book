@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moisture and Texture · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 2 · Water &amp; Moisture</span>Moisture and Texture</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">2.7</span>
+      <div class="eyebrow">💧 Chapter 2 · Water &amp; Moisture</div>
+      <h1>Moisture and Texture</h1>
+      <p class="lede">Where the water is decides soft versus crisp.</p>
+    </header>
+    <div class="prose">
+<p class="key">A dry surface gives crispness. A wet surface turns crisp food soft. Water also moves from wet areas to dry ones.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Moisture moving from curry into a pakora">
+<rect x="20" y="110" width="270" height="70" rx="8" fill="var(--hot)" opacity="0.5"/>
+<ellipse cx="155" cy="95" rx="55" ry="35" fill="var(--warm)"/>
+<text x="155" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">Pakora</text>
+<text x="155" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">Wet curry</text>
+<path d="M155 150v-14M148 142l7-8 7 8" stroke="var(--cool)" stroke-width="2.5" fill="none"/>
+<text x="155" y="30" text-anchor="middle" font-size="13" fill="var(--ink-soft)">moisture moves in</text>
+<rect x="330" y="30" width="250" height="150" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text x="455" y="60" text-anchor="middle" font-size="14" fill="var(--ink)">Crisp outside</text>
+<text x="455" y="80" text-anchor="middle" font-size="12" fill="var(--ink-soft)">dry surface</text>
+<text x="455" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">Soft inside</text>
+<text x="455" y="135" text-anchor="middle" font-size="12" fill="var(--ink-soft)">moisture kept</text>
+<text x="455" y="165" text-anchor="middle" font-size="12" fill="var(--ink-soft)">Roasted potato</text>
+</svg><figcaption>Wet curry makes crisp pakoras soft. A roasted potato keeps wet inside, dry outside.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>One potato can be boiled, steamed, roasted, fried or mashed. Moisture and time make the difference.</li><li>Crisp food has a dry surface that got hot enough to brown. Water on the surface kills the crisp.</li><li>Moisture migration: pakoras in curry go soft as water moves in.</li><li>Roti left open dries and hardens. Covered, it stays soft.</li><li>Cooked rice changes on cooling because starch reorganises (retrogradation). Cooling changes texture too.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Soggy fried food near steam or gravy. Stale roti. Firm cold rice.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Pouring gravy over fried items early. Add it at serving.</li><li>Leaving roti uncovered. Wrap it in a cloth or box.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook a potato three ways: boiled, steamed and pan-roasted. Compare moisture, surface, texture and colour in a small table.</p></div>
+<p class="remember">Texture is moisture management.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="water-6.html"><span class="dir">← Previous</span><span class="ttl">Steam and Pressure Cooking</span></a>
+    <a class="next" href="oil-1.html"><span class="dir">Next →</span><span class="ttl">What Oil Does</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

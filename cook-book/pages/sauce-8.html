@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing Consistency · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12 · Sauces, Gravies &amp; Emulsions</span>Fixing Consistency</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.8</span>
+      <div class="eyebrow">🍛 Chapter 12 · Sauces, Gravies &amp; Emulsions</div>
+      <h1>Fixing Consistency</h1>
+      <p class="lede">Most gravy problems have a simple fix.</p>
+    </header>
+    <div class="prose">
+<p class="key">Match the fix to the problem. Thin, thick, grainy and oily each need a different move.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Problem and fix table">
+<rect x="20" y="15" width="270" height="40" fill="var(--card)" stroke="var(--line)"/><text x="155" y="40" text-anchor="middle" font-size="15" fill="var(--ink)">Problem</text>
+<rect x="290" y="15" width="290" height="40" fill="var(--card)" stroke="var(--line)"/><text x="435" y="40" text-anchor="middle" font-size="15" fill="var(--ink)">Fix</text>
+<text x="35" y="82" font-size="14" fill="var(--ink)">Too thin</text><text x="305" y="82" font-size="14" fill="var(--ink)">Reduce or add slurry</text>
+<text x="35" y="115" font-size="14" fill="var(--ink)">Too thick</text><text x="305" y="115" font-size="14" fill="var(--ink)">Add hot liquid slowly</text>
+<text x="35" y="148" font-size="14" fill="var(--ink)">Grainy</text><text x="305" y="148" font-size="14" fill="var(--ink)">Blend or strain</text>
+<text x="35" y="181" font-size="14" fill="var(--ink)">Oily</text><text x="305" y="181" font-size="14" fill="var(--ink)">Stir, add liquid, rebuild</text>
+<line x1="20" y1="95" x2="580" y2="95" stroke="var(--line)"/><line x1="20" y1="128" x2="580" y2="128" stroke="var(--line)"/><line x1="20" y1="161" x2="580" y2="161" stroke="var(--line)"/>
+</svg><figcaption>Quick problem-to-fix guide.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Thin gravy has too much water. Reduce it, or add a little starch slurry.</li><li>Thick gravy has too little. Add hot water or stock a spoon at a time.</li><li>Grainy gravy has coarse solids or undercooked paste. Blend or strain, and check cooking.</li><li>Oily gravy has fat that has separated. Stir hard, add a splash of hot water, or rebuild with a fresh paste.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Taste and look before choosing the fix.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Adding cold water to thick gravy. It dilutes flavour and can split it. Use hot liquid.</li><li>Fixing thickness without re-tasting. Adjust salt afterward.</li></ul>
+<div class="try"><strong>Try it</strong><p>Make a thin gravy on purpose. Fix half by reducing and half with a slurry, and note which tastes better.</p></div>
+<p class="remember">Diagnose first, then fix gradually.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-7.html"><span class="dir">← Previous</span><span class="ttl">Coconut &amp; Nut Gravies</span></a>
+    <a class="next" href="sauce-9.html"><span class="dir">Next →</span><span class="ttl">Layering a Gravy</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

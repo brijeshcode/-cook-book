@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch Preparation · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 15 · Meal Planning &amp; Food Safety</span>Batch Preparation</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.4</span>
+      <div class="eyebrow">🍽️ Chapter 15 · Meal Planning &amp; Food Safety</div>
+      <h1>Batch Preparation</h1>
+      <p class="lede">Cook extra, store it safely.</p>
+    </header>
+    <div class="prose">
+<p class="key">Batch cooking saves time only if you cool, store and reheat safely. Cool fast, refrigerate promptly, label dates, freeze extra.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Deep pot cools slowly, shallow tray cools fast"><rect x="60" y="60" width="130" height="130" rx="6" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><text x="125" y="40" text-anchor="middle" font-size="14" fill="var(--ink)">Deep pot: slow</text><rect x="300" y="130" width="260" height="55" rx="6" fill="var(--cool)" opacity=".7" stroke="var(--ink)"/><text x="430" y="110" text-anchor="middle" font-size="14" fill="var(--ink)">Shallow container: fast</text><text x="125" y="215" text-anchor="middle" font-size="14" fill="var(--spice)">Stays warm too long</text><text x="430" y="215" text-anchor="middle" font-size="14" fill="var(--veg)">Cools quickly</text></svg><figcaption>Shallow containers cool food faster.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Bacteria grow quickly in warm, moist cooked food.</li><li>Shallow containers cool faster than a deep pot.</li><li>Refrigerate soon after cooling; do not leave food out for hours.</li><li>Label with the date. Freeze extra in portions.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Food is cool to the touch before the lid goes on.</li><li>Every container carries a date label.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Leaving a big pot of dal out overnight. Divide and refrigerate promptly.</li><li>Unlabelled boxes. Add the date.</li><li>Storing food hot in the fridge door. Cool a little first, then chill.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook a pot of dal. Split it into one shallow tray and one small deep pot. Check which cools faster after 20 minutes.</p></div>
+<p class="remember">Cool fast, chill soon, label the date.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-3.html"><span class="dir">← Previous</span><span class="ttl">Mise en Place</span></a>
+    <a class="next" href="meal-5.html"><span class="dir">Next →</span><span class="ttl">Safe Storage</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

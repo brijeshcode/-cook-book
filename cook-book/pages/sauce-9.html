@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layering a Gravy · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12 · Sauces, Gravies &amp; Emulsions</span>Layering a Gravy</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.9</span>
+      <div class="eyebrow">🍛 Chapter 12 · Sauces, Gravies &amp; Emulsions</div>
+      <h1>Layering a Gravy</h1>
+      <p class="lede">Build flavour in stages.</p>
+    </header>
+    <div class="prose">
+<p class="key">A good gravy is built step by step. Each stage has a purpose, and tasting between stages helps you steer.</p>
+<figure class="fig"><svg viewBox="0 0 600 160" role="img" aria-label="Six gravy stages in order">
+<rect x="10" y="50" width="88" height="56" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="54" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Aromatics</text>
+<rect x="108" y="50" width="88" height="56" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="152" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Spices</text>
+<rect x="206" y="50" width="88" height="56" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="250" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Main</text>
+<rect x="304" y="50" width="88" height="56" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="348" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Liquid</text>
+<rect x="402" y="50" width="88" height="56" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="446" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Simmer</text>
+<rect x="500" y="50" width="88" height="56" rx="6" fill="var(--warm)" stroke="var(--ink)"/><text x="544" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Finish</text>
+</svg><figcaption>Stages from first to last.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Aromatics (onion, ginger, garlic) cook in oil to build the base.</li><li>Spices bloom briefly in fat so their flavour spreads.</li><li>Main ingredients (tomato, paste, veg) cook down until oil separates.</li><li>Liquid and simmering marry the flavours and set the thickness.</li><li>A finish of garam masala, kasuri methi, lemon or cream adds fresh aroma.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Each stage has a smell change: raw to sweet, sweet to deep and spiced.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Adding everything together. Flavours stay flat. Layer them.</li><li>Burning spices. Add liquid quickly if the pan is too hot.</li></ul>
+<div class="try"><strong>Try it</strong><p>Taste a small spoon after the onions, after the tomatoes, and after simmering. Notice how the flavour grows.</p></div>
+<p class="remember">Build in stages and taste as you go.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-8.html"><span class="dir">← Previous</span><span class="ttl">Fixing Consistency</span></a>
+    <a class="next" href="sauce-10.html"><span class="dir">Next →</span><span class="ttl">Recap &amp; Practice</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

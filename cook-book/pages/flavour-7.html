@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umami · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 13 · Flavour Balance &amp; Seasoning</span>Umami</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.7</span>
+      <div class="eyebrow">⚖️ Chapter 13 · Flavour Balance &amp; Seasoning</div>
+      <h1>Umami</h1>
+      <p class="lede">The savoury depth in food.</p>
+    </header>
+    <div class="prose">
+<p class="key">Umami is the deep, savoury taste from glutamate and certain nucleotides. Build it with ingredients and method, not more spices.</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="Foods rich in umami">
+<circle cx="300" cy="95" r="40" fill="var(--hot)"/><text x="300" y="100" text-anchor="middle" font-size="15" fill="var(--ink)">Umami</text>
+<rect x="30" y="30" width="130" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="95" y="54" text-anchor="middle" font-size="14" fill="var(--ink)">Ripe tomato</text>
+<rect x="30" y="125" width="130" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="95" y="149" text-anchor="middle" font-size="14" fill="var(--ink)">Mushroom</text>
+<rect x="440" y="30" width="140" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="510" y="54" text-anchor="middle" font-size="14" fill="var(--ink)">Fermented</text>
+<rect x="440" y="125" width="140" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="510" y="149" text-anchor="middle" font-size="14" fill="var(--ink)">Aged / cheese</text>
+</svg><figcaption>Common sources of savoury depth.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Glutamate is found in ripe tomatoes, mushrooms, peas and aged cheese.</li><li>Fermented foods such as idli batter, curd and pickles have more.</li><li>Slow cooking and browning onions and tomatoes build depth.</li><li>Umami makes salt taste fuller, so less salt is needed.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>A dish that is salty enough but still feels thin or empty may lack umami.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Adding more chilli or masala to fix emptiness. Add a ripe tomato or cook the base longer.</li></ul>
+<div class="try"><strong>Try it</strong><p>Make dal with and without a well-cooked ripe tomato. Taste both and compare fullness.</p></div>
+<p class="remember">Depth comes from ingredients and slow cooking.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-6.html"><span class="dir">← Previous</span><span class="ttl">Pungency</span></a>
+    <a class="next" href="flavour-8.html"><span class="dir">Next →</span><span class="ttl">Aroma &amp; Finishing</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

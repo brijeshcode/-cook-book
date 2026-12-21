@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressure Cooking · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 8 · Pulses &amp; Legumes</span>Pressure Cooking</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.5</span>
+      <div class="eyebrow">🫘 Chapter 8 · Pulses &amp; Legumes</div>
+      <h1>Pressure Cooking</h1>
+      <p class="lede">Higher pressure means hotter water and faster softening.</p>
+    </header>
+    <div class="prose">
+<p class="key">A pressure cooker raises the boiling point of water, so pulses soften much faster. Follow your cooker's instructions.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Pressure cooker"><path d="M210 70 H390 V170 Q390 185 375 185 H225 Q210 185 210 170 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="200" y="58" width="200" height="14" rx="4" fill="var(--ink-soft)"/><rect x="290" y="40" width="20" height="18" fill="var(--ink)"/><text x="300" y="135" font-size="14" text-anchor="middle" fill="var(--ink)">Steam: over 100 C</text><text x="300" y="30" font-size="14" text-anchor="middle" fill="var(--ink)">Whistle</text></svg><figcaption>Trapped steam raises pressure and temperature.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Higher pressure raises water's boiling point, so cooking is hotter and faster.</li><li>Time depends on type, age, soaking, quantity and the cooker.</li><li>Rajma and chole usually need more whistles than dal.</li><li>Release pressure by the maker's method before opening.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Test by pressing a seed. If hard, re-pressure for a few minutes.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Forcing the lid open. Fix: wait until the pressure drops fully.</li><li>Copying whistle counts blindly. Fix: adjust for age and soaking.</li></ul>
+<div class="try"><strong>Try it</strong><p>Pressure cook soaked chole and unsoaked chole for the same time. Note the difference in softness.</p></div>
+<p class="remember">Pressure speeds cooking; release it safely.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-4.html"><span class="dir">← Previous</span><span class="ttl">Salt, Acid and Texture</span></a>
+    <a class="next" href="pulse-6.html"><span class="dir">Next →</span><span class="ttl">Dal Texture</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

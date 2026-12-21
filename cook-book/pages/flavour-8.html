@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aroma &amp; Finishing · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 13 · Flavour Balance &amp; Seasoning</span>Aroma &amp; Finishing</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.8</span>
+      <div class="eyebrow">⚖️ Chapter 13 · Flavour Balance &amp; Seasoning</div>
+      <h1>Aroma &amp; Finishing</h1>
+      <p class="lede">Fragrance fades, so time it well.</p>
+    </header>
+    <div class="prose">
+<p class="key">Fresh herbs, toasted spices, zest and tempering carry aroma that fades with long cooking. Add them at the right stage.</p>
+<figure class="fig"><svg viewBox="0 0 600 170" role="img" aria-label="Aroma strong early or fades with long cooking and returns when added late">
+<line x1="40" y1="120" x2="560" y2="120" stroke="var(--ink)" stroke-width="2"/>
+<polyline points="60,50 200,70 340,100 520,115" fill="none" stroke="var(--hot)" stroke-width="3"/>
+<text x="130" y="40" font-size="13" fill="var(--ink)">Added early: fades</text>
+<circle cx="385" cy="35" r="8" fill="var(--veg)"/><text x="400" y="40" font-size="13" fill="var(--ink)">Added last: bright</text>
+<text x="40" y="150" font-size="14" fill="var(--ink-soft)">Start</text><text x="520" y="150" font-size="14" fill="var(--ink-soft)">Serve</text>
+</svg><figcaption>Aroma weakens with long cooking.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Aroma compounds evaporate easily, so long simmering removes them.</li><li>Fresh coriander, kasuri methi and garam masala work best at the end.</li><li>A hot tadka of ghee, cumin and curry leaves gives aroma right before serving.</li><li>Whole spices release flavour slowly, so add them early.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Smell the pot at the end. Weak aroma means a finishing touch will help.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Adding fresh herbs at the start of a long cook. Add them last.</li><li>Overloading with finishing spices. Keep it balanced.</li></ul>
+<div class="try"><strong>Try it</strong><p>Finish half a bowl of dal with a hot ghee-jeera tadka. Compare aroma with the plain half.</p></div>
+<p class="remember">Add fragile aromas near the end.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-7.html"><span class="dir">← Previous</span><span class="ttl">Umami</span></a>
+    <a class="next" href="flavour-9.html"><span class="dir">Next →</span><span class="ttl">Systematic Tasting</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

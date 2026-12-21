@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Are Pulses? · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 8 · Pulses &amp; Legumes</span>What Are Pulses?</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.1</span>
+      <div class="eyebrow">🫘 Chapter 8 · Pulses &amp; Legumes</div>
+      <h1>What Are Pulses?</h1>
+      <p class="lede">Dried seeds that pack protein, starch and fibre.</p>
+    </header>
+    <div class="prose">
+<p class="key">Pulses are the dried edible seeds of bean-family plants (legumes). Their skin and inner structure decide how long they cook.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Cross-section of a dried chickpea"><ellipse cx="300" cy="105" rx="120" ry="85" fill="var(--warm)" opacity="0.4" stroke="var(--ink)" stroke-width="3"/><ellipse cx="300" cy="105" rx="95" ry="62" fill="var(--card)" stroke="var(--ink-soft)"/><text x="300" y="110" font-size="14" text-anchor="middle" fill="var(--ink)">Starch + protein</text><text x="100" y="40" font-size="14" text-anchor="start" fill="var(--ink)">Tough skin</text><line x1="190" y1="45" x2="215" y2="62" stroke="var(--ink)"/><text x="300" y="212" font-size="14" text-anchor="middle" fill="var(--ink)">Chickpea, rajma, moong, toor, masoor</text></svg><figcaption>A dried seed: tough skin outside, dense starch and protein inside.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Legumes are the plants. Pulses are the dried seeds: chickpeas, rajma, lentils, dals.</li><li>Seeds are rich in protein, starch, fibre and minerals.</li><li>A thick skin (rajma, chole) slows water entry. Split, skinless dals (moong dal, masoor dal) cook fast.</li><li>Dense, dry seeds stay hard until water and heat loosen them.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Whole pulses with skins need more soaking and cooking time.</li><li>Split, husked dals look flat or halved and soften quickly.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Treating all pulses the same. Fix: judge by size, skin and whether it is split.</li><li>Mixing old and new stock in one pot. Fix: cook by batch.</li></ul>
+<div class="try"><strong>Try it</strong><p>Put a spoon of whole moong, split moong dal and rajma in three bowls. Compare size, skin and hardness before cooking.</p></div>
+<p class="remember">Skin and structure set cooking time.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="grain-10.html"><span class="dir">← Previous</span><span class="ttl">Chapter Recap &amp; Practice</span></a>
+    <a class="next" href="pulse-2.html"><span class="dir">Next →</span><span class="ttl">Why Soaking Helps</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

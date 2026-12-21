@@ -1,181 +1,18 @@
-// Build the Cooking Science Handbook: markdown notes -> styled HTML pages.
+// Build the Cooking Science Handbook: lesson modules in content/ -> styled HTML pages.
 // Run:  node build.mjs   (from the cook-book/ folder)
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { marked } from 'marked';
+import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SRC = join(HERE, '..', 'readme');  // markdown notes live in ../readme/
-const OUT = HERE;                        // site is written into cook-book/
-mkdirSync(join(OUT, 'pages'), { recursive: true });
+const OUT = HERE;
+mkdirSync(join(OUT, "pages"), { recursive: true });
 
-marked.setOptions({ gfm: true, breaks: true });
-
-// remote images downloaded into assets/img/ -> rewrite to local paths (offline)
-let IMG_MAP = {};
-try { IMG_MAP = JSON.parse(readFileSync(join(OUT, 'assets', 'img', 'manifest.json'), 'utf8')); }
-catch { /* no images */ }
-function localizeImages(html) {
-  for (const [url, file] of Object.entries(IMG_MAP)) {
-    html = html.split(url).join('../assets/img/' + file);
-  }
-  return html;
-}
-
-/* ---- course structure ---------------------------------------------------- */
-const SECTIONS = [
-  { id: 'intro', label: 'Introduction', accent: 'neutral', emoji: '',
-    pages: [
-      { src: '01-file.md', slug: 'approach', num: '01',
-        title: 'Learn Cooking Like Physics',
-        sub: 'A recipe-follower knows 500 dishes. A cook understands the few laws behind all of them.' },
-      { src: '02-file.md', slug: 'philosophy', num: '02',
-        title: 'The Cooking-Science Philosophy',
-        sub: 'Not “I can make 100 dishes,” but “give me anything and I’ll know what to do.”' },
-      { src: '03-file.md', slug: 'blueprint', num: '03',
-        title: 'The Course Blueprint',
-        sub: 'Volume 1 — the Science of Indian Cooking, laid out chapter by chapter.' },
-    ] },
-  { id: 'ch1', label: 'Chapter 1 · Heat', accent: 'heat', emoji: '🔥',
-    pages: [
-      { src: 'chapter-1-heat-part-1.md', slug: 'heat-1', num: '1.1',
-        title: 'The Invisible Ingredient',
-        sub: 'What heat is, how it travels, and why the food — not the clock — is in charge.' },
-      { src: 'chapter-1-heat-part-2.md', slug: 'heat-2', num: '1.2',
-        title: 'Reading Your Stove',
-        sub: 'Preheating, pan thermal mass, and recognising heat without a thermometer.' },
-    ] },
-  { id: 'ch2', label: 'Chapter 2 · Water & Moisture', accent: 'water', emoji: '💧',
-    pages: [
-      { src: 'chapter-2-water-and-moisture-part-1.md', slug: 'water-1', num: '2.1',
-        title: 'How Water Behaves',
-        sub: 'Why wet cooking softens and dry cooking browns.' },
-      { src: 'chapter-2-water-and-moisture-part-2.md', slug: 'water-2', num: '2.2',
-        title: 'Hydration, Starch & Softening',
-        sub: 'Soaking, gelatinisation, and why dal turns creamy.' },
-      { src: 'chapter-2-water-and-moisture-part-3.md', slug: 'water-3', num: '2.3',
-        title: 'Salt, Osmosis & Moisture Movement',
-        sub: 'How salt pulls water, firms texture, and seasons from the inside.' },
-      { src: 'chapter-2-water-and-moisture-part-4.md', slug: 'water-4', num: '2.4',
-        title: 'Evaporation, Reduction & Concentration',
-        sub: 'Turning thin liquid into deep, clinging gravy.' },
-      { src: 'chapter-2-water-and-moisture-part-5.md', slug: 'water-5', num: '2.5',
-        title: 'Moisture, Steam, Pressure & Texture',
-        sub: 'Steam, the pressure cooker, and the texture they build.' },
-    ] },
-  { id: 'ch3', label: 'Chapter 3 · Oils & Fats', accent: 'oil', emoji: '🫒',
-    pages: [
-      { src: 'chapter-3-oil-and-fats-part-1.md', slug: 'oil-1', num: '3.1',
-        title: 'What Oil Actually Does',
-        sub: 'Heat carrier, flavour solvent, browning agent — long before it makes food “oily”.' },
-      { src: 'chapter-3-oil-and-fats-part-2.md', slug: 'oil-2', num: '3.2',
-        title: 'When Is Oil Ready?',
-        sub: 'Reading oil temperature by sight, sound and smell.' },
-      { src: 'chapter-3-oil-and-fats-part-3.md', slug: 'oil-3', num: '3.3',
-        title: 'Why So Many Cooking Oils?',
-        sub: 'Smoke points, flavour, and choosing the right fat for the job.' },
-      { src: 'chapter-3-oil-and-fats-part-4.md', slug: 'oil-4', num: '3.4',
-        title: 'Fat + Spices — Why Tadka Works',
-        sub: 'How hot fat unlocks, dissolves and carries the aroma of spice.' },
-      { src: 'chapter-3-oil-and-fats-part-5.md', slug: 'oil-5', num: '3.5',
-        title: 'Oil + Water — Why They Don’t Mix',
-        sub: 'Emulsions: why gravy “releases oil”, and how onion, nuts and cream turn it smooth.' },
-      { src: 'chapter-3-oil-and-fats-part-6.md', slug: 'oil-6', num: '3.6',
-        title: 'Fat, Heat & Browning',
-        sub: 'How fat carries high heat into the crisping, roasting and browning of food.' },
-      { src: 'chapter-3-oil-and-fats-part-7.md', slug: 'oil-7', num: '3.7',
-        title: 'Ghee, Butter & Dairy Fats',
-        sub: 'Milk fat, milk solids, and why ghee behaves so differently from oil.' },
-      { src: 'chapter-3-oil-and-fats-part-8.md', slug: 'oil-8', num: '3.8',
-        title: 'Choosing the Right Fat for the Job',
-        sub: 'Matching oil to the dish — flavour, smoke point and technique.' },
-    ] },
-  { id: 'ch4', label: 'Chapter 4 · Vegetables', accent: 'veg', emoji: '🥕',
-    pages: [
-      { src: 'chapter-4-vegetables-part-1.md', slug: 'veg-1', num: '4.1',
-        title: 'Why Vegetables Release Water',
-        sub: 'The water hiding inside every vegetable, and where it goes when heated.' },
-      { src: 'chapter-4-vegetables-part-2.md', slug: 'veg-2', num: '4.2',
-        title: 'Why Vegetables Turn Soft',
-        sub: 'Cell walls, pectin, and the heat that breaks them down.' },
-      { src: 'chapter-4-vegetables-part-3.md', slug: 'veg-3', num: '4.3',
-        title: 'Why Cut Size Changes Cooking',
-        sub: 'Surface area — and why smaller pieces cook so much faster.' },
-      { src: 'chapter-4-vegetables-part-4.md', slug: 'veg-4', num: '4.4',
-        title: 'Why Some Vegetables Cook Faster',
-        sub: 'Density, water and starch decide the speed.' },
-      { src: 'chapter-4-vegetables-part-5.md', slug: 'veg-5', num: '4.5',
-        title: 'Why Greens Lose Their Colour',
-        sub: 'Chlorophyll, heat, and how to keep vegetables bright.' },
-      { src: 'chapter-4-vegetables-part-6.md', slug: 'veg-6', num: '4.6',
-        title: 'Onion — From Sharp to Sweet',
-        sub: 'The dramatic transformation onions make under heat.' },
-      { src: 'chapter-4-vegetables-part-7.md', slug: 'veg-7', num: '4.7',
-        title: 'Potatoes vs Onions',
-        sub: 'Why starchy potatoes behave nothing like watery onions.' },
-      { src: 'chapter-4-vegetables-part-8.md', slug: 'veg-8', num: '4.8',
-        title: 'How Tomatoes Break Down',
-        sub: 'Why tomatoes melt into the base of Indian gravies.' },
-      { src: 'chapter-4-vegetables-part-9.md', slug: 'veg-9', num: '4.9',
-        title: 'Why Leafy Vegetables Cook Fast',
-        sub: 'Thin, watery leaves and their quick collapse.' },
-      { src: 'chapter-4-vegetables-part-10.md', slug: 'veg-10', num: '4.10',
-        title: 'Mushy vs Firm',
-        sub: 'Why some vegetables hold their shape and others fall apart.' },
-      { src: 'chapter-4-vegetables-part-11.md', slug: 'veg-11', num: '4.11',
-        title: 'Salt & Vegetables',
-        sub: 'What salt does to vegetables — and exactly when to add it.' },
-      { src: 'chapter-4-vegetables-part-12.md', slug: 'veg-12', num: '4.12',
-        title: 'Why Some Vegetables Absorb Spice',
-        sub: 'Texture, water, and how flavour actually gets inside.' },
-      { src: 'chapter-4-vegetables-part-13.md', slug: 'veg-13', num: '4.13',
-        title: 'Why Vegetables Burn',
-        sub: 'How food with water inside can still scorch.' },
-    ] },
-  { id: 'ch5', label: 'Chapter 5 · Spices', accent: 'spice', emoji: '🌶️',
-    pages: [
-      { src: 'chapter-5-spices-part-1.md', slug: 'spice-1', num: '5.1',
-        title: 'Spice Meets Hot Oil',
-        sub: 'What actually happens the instant a spice hits hot oil.' },
-      { src: 'chapter-5-spices-part-2.md', slug: 'spice-2', num: '5.2',
-        title: 'Whole vs Powdered Spices',
-        sub: 'Why the form of a spice changes when you should add it.' },
-      { src: 'chapter-5-spices-part-3.md', slug: 'spice-3', num: '5.3',
-        title: 'Spice Blooming',
-        sub: 'How heat and oil unlock a spice’s aroma.' },
-      { src: 'chapter-5-spices-part-4.md', slug: 'spice-4', num: '5.4',
-        title: 'Why the Same Chilli Tastes Different',
-        sub: 'Heat, colour and variety inside a single spice.' },
-      { src: 'chapter-5-spices-part-5.md', slug: 'spice-5', num: '5.5',
-        title: 'Different Spices, Different Treatment',
-        sub: 'Why one rule can’t possibly cover every spice.' },
-      { src: 'chapter-5-spices-part-6.md', slug: 'spice-6', num: '5.6',
-        title: 'Why Spices Burn',
-        sub: 'Controlling heat so spices release their flavour, not scorch.' },
-      { src: 'chapter-5-spices-part-7.md', slug: 'spice-7', num: '5.7',
-        title: 'Why Roasting Changes Spices',
-        sub: 'The new aromas that appear when spices toast.' },
-      { src: 'chapter-5-spices-part-8.md', slug: 'spice-8', num: '5.8',
-        title: 'Why Garam Masala Goes in Last',
-        sub: 'Protecting delicate aromas from the heat.' },
-      { src: 'chapter-5-spices-part-9.md', slug: 'spice-9', num: '5.9',
-        title: 'Why Fresh-Ground Smells Stronger',
-        sub: 'What grinding releases — and why it fades so fast.' },
-      { src: 'chapter-5-spices-part-10.md', slug: 'spice-10', num: '5.10',
-        title: 'Spices in Oil vs Water',
-        sub: 'Why the same spice tastes different in each.' },
-      { src: 'chapter-5-spices-part-11.md', slug: 'spice-11', num: '5.11',
-        title: 'Grinding — Flavour vs Freshness',
-        sub: 'The trade-off every ground spice quietly makes.' },
-      { src: 'chapter-5-spices-part-12.md', slug: 'spice-12', num: '5.12',
-        title: 'Why You Add a Spice Twice',
-        sub: 'Layering the same spice at different stages.' },
-      { src: 'chapter-5-spices-part-13.md', slug: 'spice-13', num: '5.13',
-        title: 'Why Hing Is Used in Pinches',
-        sub: 'The tiny-dose spice with an outsized effect.' },
-    ] },
-];
+/* ---- course structure: one module per chapter in content/, sorted by filename ---- */
+const CONTENT = join(HERE, "content");
+const SECTIONS = [];
+for (const f of readdirSync(CONTENT).filter((f) => f.endsWith(".mjs")).sort())
+  SECTIONS.push((await import(pathToFileURL(join(CONTENT, f)))).default);
 
 /* flat ordered list for prev/next */
 const FLAT = [];
@@ -183,41 +20,6 @@ for (const s of SECTIONS) for (const p of s.pages) FLAT.push({ ...p, section: s 
 
 /* ---- helpers ------------------------------------------------------------- */
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-// remove the repetitive "Cooking Science Course / Chapter X / Part Y" banner
-// and a leading conversational filler line, so each page gets one clean header.
-// strip leading chat filler sentences ("Absolutely. Let's continue.") from the
-// first content line, whether standalone or glued to the start of a paragraph.
-const FILLER = /^\s*((Absolutely|Perfect|Great|Exactly|Sure|Okay|OK|Wonderful|Nice|Good|Alright)\b[^.!?]*[.!?]+|(Let[’']?s|Let us)\s+(continue|move|begin|start|dive|jump|go|proceed|get|pick|carry)\b[^.!?]*[.!?]+|We[’']?re\s+at\b[^.!?]*[.!?]+|(?:👍|👌|🙌|🎉|✅)\s*[^.!?]*[.!?]+)\s*/i;
-function stripFiller(lines) {
-  if (!lines.length || /^[#>*\-|`]/.test(lines[0].trim())) return; // skip headings/lists/quotes
-  let first = lines[0], guard = 0;
-  while (guard++ < 4) { const m = first.match(FILLER); if (!m) break; first = first.slice(m[0].length); }
-  lines[0] = first;
-  if (!lines[0].trim()) lines.shift();
-}
-
-function cleanMarkdown(md) {
-  let lines = md.replace(/\r\n/g, '\n').split('\n');
-  const dropBlank = () => { while (lines.length && !lines[0].trim()) lines.shift(); };
-  dropBlank();
-  stripFiller(lines);                         // filler before the banner (Ch.1 style)
-  const isBanner = (l) =>
-    /^#{1,4}\s/.test(l) &&
-    /(Cooking Science Course|Chapter\s*\d|Part\s*\d|Lesson\s*\d)/i.test(l);
-  let moved = true;
-  while (moved) { moved = false; dropBlank();
-    if (lines.length && isBanner(lines[0])) { lines.shift(); moved = true; } }
-  dropBlank();
-  // strip a leading descriptive subtitle heading ("## Why Onion Changes…") — but
-  // keep real numbered section headings ("# 1. What is heat?").
-  if (lines.length && /^##\s+(?!\d)/.test(lines[0])) lines.shift();
-  dropBlank();
-  if (lines.length && /^\*\*.+\*\*$/.test(lines[0].trim())) lines.shift();
-  dropBlank();
-  stripFiller(lines);                         // filler after the banner (Ch.3 style)
-  return lines.join('\n').trim();
-}
 
 // sets the theme before first paint (no flash): stored choice, else system pref
 const THEME_INIT = `<script>(function(){try{var t=localStorage.getItem('cshb-theme');` +
@@ -308,8 +110,7 @@ const SCRIPT = `<script>
 /* ---- shared nav + chapter pages ----------------------------------------- */
 writeNav();
 FLAT.forEach((page, i) => {
-  const raw = readFileSync(join(SRC, page.src), 'utf8');
-  const body = localizeImages(marked.parse(cleanMarkdown(raw)));
+  const body = page.body;
   const prev = FLAT[i - 1], next = FLAT[i + 1];
 
   const pager = `<nav class="pager">
@@ -353,41 +154,21 @@ ${SCRIPT}
 });
 
 /* ---- index / cover ------------------------------------------------------- */
-const progressRows = [
-  ['1', '🔥 Heat', 'The language of cooking', 'done', 'Completed'],
-  ['2', '💧 Water & Moisture', 'How energy behaves in food', 'wip', 'In progress'],
-  ['3', '🫒 Oils & Fats', 'Heat, flavour & browning', 'wip', 'In progress'],
-  ['4', '🥕 Vegetables', 'Every one has a personality', 'done', 'Completed'],
-  ['5', '🌶️ Spices', 'What each spice contributes', 'done', 'Completed'],
-  ['6', '🔥 Browning', 'Maillard & caramelisation', 'todo', 'Not started'],
-  ['7', '⚖️ Flavour Balancing', 'Diagnose & fix any dish', 'todo', 'Not started'],
-  ['8', '🍽️ Texture', 'Crisp, creamy, chewy, juicy', 'todo', 'Not started'],
-  ['9', '🫘 Proteins', 'Paneer, milk, yogurt, dal', 'todo', 'Not started'],
-  ['10', '🌾 Starches', 'Rice, flour, potato, cornflour', 'todo', 'Not started'],
-  ['11', '⏱️ Timing', 'The order of ingredients', 'todo', 'Not started'],
-  ['12', '🧑‍🍳 Your Own Dishes', 'Cook without recipes', 'todo', 'Not started'],
-];
-
-const ledger = progressRows.map(([n, c, s, cls, lbl]) => `
-    <div class="ledger__row">
-      <span class="rn">${n}</span>
-      <span class="rc">${c}<small>${s}</small></span>
-      <span class="pill ${cls}">${lbl}</span>
-    </div>`).join('');
-
+const figOf = (s) => {
+  const p = s.pages.find((p) => p.slug === s.cover) || s.pages[0];
+  return (p.body.match(/<svg[\s\S]*?<\/svg>/) || [""])[0];
+};
 const contents = SECTIONS.map((s) => {
-  const cards = s.pages.map((p) => `
-      <a class="card" href="pages/${p.slug}.html" style="--ca:var(--${s.accent === 'heat' ? 'hot' : s.accent === 'water' ? 'cool' : s.accent === 'oil' ? 'warm' : s.accent === 'veg' ? 'veg' : s.accent === 'spice' ? 'spice' : 'accent'})">
-        <div class="card__ey">${p.num} · ${esc(s.label)}</div>
-        <div class="card__t">${esc(p.title)}</div>
-        <p class="card__s">${esc(p.sub)}</p>
-      </a>`).join('');
+  const list = s.pages.map((p) => `<li><a href="pages/${p.slug}.html"><span class="n">${p.num}</span>${esc(p.title)}</a></li>`).join("");
   return `
-    <div>
-      <h3><span class="cx">${s.emoji}</span>${esc(s.label)}</h3>
-      <div class="cards">${cards}</div>
-    </div>`;
-}).join('');
+    <article class="chap" data-accent="${s.accent}">
+      <a class="chap__fig" href="pages/${s.pages[0].slug}.html" aria-hidden="true" tabindex="-1">${figOf(s)}</a>
+      <div class="chap__ey">${s.n ? "Chapter " + s.n : "Start here"} · ${s.pages.length} lessons</div>
+      <h3 class="chap__t"><a href="pages/${s.pages[0].slug}.html">${s.emoji ? s.emoji + " " : ""}${esc(s.name || s.label)}</a></h3>
+      ${s.blurb ? `<p class="chap__s">${esc(s.blurb)}</p>` : ""}
+      <details><summary>Lessons</summary><ol>${list}</ol></details>
+    </article>`;
+}).join("");
 
 const indexHtml = `<!doctype html>
 <html lang="en">
@@ -418,28 +199,23 @@ ${THEME_BTN}
 
 <section class="band">
   <div class="band__head">The Course · Contents</div>
-  <div class="chapter-cards">
+  <div class="chaps">
     ${contents}
   </div>
-</section>
-
-<section class="band">
-  <div class="band__head">Progress Ledger</div>
-  <div class="ledger">${ledger}</div>
 </section>
 
 <section class="band">
   <div class="band__head">How Every Lesson Works</div>
   <div class="two">
     <ul class="framework">
-      <li><strong>What is happening?</strong> — the science inside the food.</li>
-      <li><strong>Why does it happen?</strong> — the cause, not the step.</li>
-      <li><strong>How do I recognise it?</strong> — sight, sound, smell, touch, taste.</li>
+      <li><strong>Big idea</strong> — the lesson in one sentence.</li>
+      <li><strong>Picture</strong> — a simple diagram of what happens.</li>
+      <li><strong>What’s happening</strong> — a few short bullets.</li>
     </ul>
     <ul class="framework">
-      <li><strong>Common mistakes</strong> — and why they happen.</li>
-      <li><strong>Kitchen experiment</strong> — a small test you run yourself.</li>
-      <li><strong>Real dishes</strong> — where the principle shows up.</li>
+      <li><strong>How to spot it &amp; Avoid</strong> — signs and common mistakes.</li>
+      <li><strong>Try it</strong> — a small test you run yourself.</li>
+      <li><strong>Remember</strong> — one line to keep.</li>
     </ul>
   </div>
 </section>

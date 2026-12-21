@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling and Shaping · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 11 · Doughs &amp; Batters</span>Rolling and Shaping</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.5</span>
+      <div class="eyebrow">🫓 Chapter 11 · Doughs &amp; Batters</div>
+      <h1>Rolling and Shaping</h1>
+      <p class="lede">Even thickness means even cooking.</p>
+    </header>
+    <div class="prose">
+<p class="key">Even thickness cooks evenly. Thin spots dry out or burn; thick spots stay undercooked.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Uneven versus even thickness">
+<path d="M40 120 L120 120 L120 90 L180 90 L180 130 L240 130" stroke="var(--spice)" stroke-width="5" fill="none"/><text x="140" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">Uneven: burns and raw</text>
+<line x1="340" y1="110" x2="560" y2="110" stroke="var(--veg)" stroke-width="5"/><text x="450" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">Even: cooks well</text>
+</svg><figcaption>Even thickness gives even results.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Thin areas lose water fast and turn dry or burnt.</li><li>Thick areas need longer, so the centre stays raw.</li><li>Steady pressure and turning the dough keep it round and even.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Roti puffs fully when evenly rolled.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Pressing hard on one side. Use even pressure and turn the dough.</li><li>Too much dry flour. It burns on the pan; dust lightly.</li></ul>
+<div class="try"><strong>Try it</strong><p>Roll one roti deliberately thick at the middle and one even. Cook both and compare.</p></div>
+<p class="remember">Roll evenly, turn often.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-4.html"><span class="dir">← Previous</span><span class="ttl">Resting</span></a>
+    <a class="next" href="dough-6.html"><span class="dir">Next →</span><span class="ttl">Batter Viscosity</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

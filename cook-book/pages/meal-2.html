@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooking Order · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 15 · Meal Planning &amp; Food Safety</span>Cooking Order</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.2</span>
+      <div class="eyebrow">🍽️ Chapter 15 · Meal Planning &amp; Food Safety</div>
+      <h1>Cooking Order</h1>
+      <p class="lede">Start the slowest job first.</p>
+    </header>
+    <div class="prose">
+<p class="key">Start long tasks first. Cook items that hold well early, and finish delicate items near serving.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Soak and rice, Dal and gravy, Dry sabzi, Roti and tadka"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Soak</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and rice</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Dal</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and gravy</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Dry</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">sabzi</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Roti</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and tadka</text></svg><figcaption>Order from slowest to quickest.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Long jobs go first: soaking, boiling grains, pressure-cooking dal.</li><li>Prep before you heat the pan, so nothing burns while you chop.</li><li>Dal and gravies hold heat well. Cook them early.</li><li>Rotis, fried items and fresh tadka are best last.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Everything finishes close together.</li><li>Hot food is hot, and crisp food is still crisp.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Making rotis first. They cool and dry. Make them last.</li><li>Starting to chop with oil already hot. Prep first.</li></ul>
+<div class="try"><strong>Try it</strong><p>Plan dal, rice, sabzi and roti. Write the order, then cook and note whether everything was ready together.</p></div>
+<p class="remember">Slow things first, delicate things last.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-1.html"><span class="dir">← Previous</span><span class="ttl">The Balanced Meal</span></a>
+    <a class="next" href="meal-3.html"><span class="dir">Next →</span><span class="ttl">Mise en Place</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

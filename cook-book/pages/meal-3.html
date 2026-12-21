@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mise en Place · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 15 · Meal Planning &amp; Food Safety</span>Mise en Place</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.3</span>
+      <div class="eyebrow">🍽️ Chapter 15 · Meal Planning &amp; Food Safety</div>
+      <h1>Mise en Place</h1>
+      <p class="lede">Have everything ready before you heat the pan.</p>
+    </header>
+    <div class="prose">
+<p class="key">Mise en place means everything is washed, cut, measured and ready before cooking. Keep raw and ready-to-eat foods apart.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Wash, Cut, Measure, Organise"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Wash</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="226" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Cut</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="374" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Measure</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="522" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Organise</text></svg><figcaption>Prep steps before heat.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>High-heat steps like tadka move in seconds. You cannot chop mid-tadka.</li><li>Wash and drain vegetables so they do not add water to hot oil.</li><li>Keep spices measured in small bowls in cooking order.</li><li>Keep raw vegetables apart from ready-to-eat foods like salad or curd.</li><li>Place spoons, lids and a plate within reach.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Counter is neat, bowls are in order.</li><li>You never search while the pan is hot.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Chopping while the tadka sits on heat. Prep first.</li><li>Wet vegetables in hot oil. Drain and pat dry.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook a simple sabzi twice: once with everything prepped, once chopping as you go. Notice the stress and the timing.</p></div>
+<p class="remember">Prep first, then cook calmly.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-2.html"><span class="dir">← Previous</span><span class="ttl">Cooking Order</span></a>
+    <a class="next" href="meal-4.html"><span class="dir">Next →</span><span class="ttl">Batch Preparation</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

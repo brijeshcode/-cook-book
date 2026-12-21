@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Storage · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 15 · Meal Planning &amp; Food Safety</span>Safe Storage</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.5</span>
+      <div class="eyebrow">🍽️ Chapter 15 · Meal Planning &amp; Food Safety</div>
+      <h1>Safe Storage</h1>
+      <p class="lede">Time, temperature and cleanliness decide safety.</p>
+    </header>
+    <div class="prose">
+<p class="key">Food safety depends on time, temperature, hygiene and the food itself. When in doubt, throw it out; never taste to test.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Cold fridge, Danger warm room, Hot reheated well"><rect x="15" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="102.66666666666667" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Cold</text><text x="102.66666666666667" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">fridge</text><polygon points="194.33333333333334,114 208.33333333333334,120 194.33333333333334,126" fill="var(--ink)"/><rect x="212.33333333333334" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--spice)" opacity=".8" stroke="var(--ink)"/><text x="300" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Danger</text><text x="300" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">warm room</text><polygon points="391.6666666666667,114 405.6666666666667,120 391.6666666666667,126" fill="var(--ink)"/><rect x="409.6666666666667" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="497.33333333333337" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Hot</text><text x="497.33333333333337" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">reheated well</text></svg><figcaption>Keep perishable food cold or hot, not warm.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Refrigerate perishables: cooked rice, dal, paneer, cut fruit, curd.</li><li>Do not leave cooked food out for long, especially in warm weather.</li><li>Moist, cooked food spoils faster than dry food.</li><li>Follow local food-safety guidance for storage times.</li><li>Cooked rice is a known risk if left warm; chill it soon.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Sour smell, slimy texture, mould or bubbles in food that should not have them.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Tasting to see if it is still fine. Discard instead.</li><li>Keeping leftovers too long. Eat or freeze early.</li><li>Dirty hands or spoons in storage containers. Use clean ones.</li></ul>
+<div class="try"><strong>Try it</strong><p>Check your fridge: label every leftover with the date. Decide what to eat soon and what to freeze.</p></div>
+<p class="remember">When in doubt, discard it.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-4.html"><span class="dir">← Previous</span><span class="ttl">Batch Preparation</span></a>
+    <a class="next" href="meal-6.html"><span class="dir">Next →</span><span class="ttl">Reheating</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

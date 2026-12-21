@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter Recap &amp; Practice · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 7 · Grains &amp; Starches</span>Chapter Recap &amp; Practice</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">7.10</span>
+      <div class="eyebrow">🌾 Chapter 7 · Grains &amp; Starches</div>
+      <h1>Chapter Recap &amp; Practice</h1>
+      <p class="lede">Review the ideas and try one test.</p>
+    </header>
+    <div class="prose">
+<p class="key">Texture depends on starch type, water, heat, time and handling. Learn each grain.</p><figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Two pots of the same grain with less water and more water, giving firm separate and soft sticky results"><rect x="80" y="60" width="150" height="120" rx="4" fill="none" stroke="var(--ink)" stroke-width="2" opacity="1"/><rect x="82" y="135" width="146" height="43" rx="0" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" opacity="0.4"/><rect x="82" y="128" width="146" height="50" rx="0" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="0.85"/><text x="155" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">Less water</text><text x="155" y="225" text-anchor="middle" font-size="13" fill="var(--ink-soft)">firm, separate</text><rect x="370" y="60" width="150" height="120" rx="4" fill="none" stroke="var(--ink)" stroke-width="2" opacity="1"/><rect x="372" y="85" width="146" height="93" rx="0" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" opacity="0.4"/><rect x="372" y="128" width="146" height="50" rx="0" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="0.85"/><text x="445" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">More water</text><text x="445" y="225" text-anchor="middle" font-size="13" fill="var(--ink-soft)">soft, sticky</text></svg><figcaption>Same grain, different water, different texture.</figcaption></figure><h2>What's happening</h2><ul><li>Starch swells with water and heat, and thickens liquids.</li><li>Wheat gluten forms with water and kneading, and rest relaxes it.</li><li>Millets are not rice and need their own water and time.</li><li>Cooled starch firms up. Reheat with moisture.</li><li>Thickeners work best as a cool slurry added while stirring.</li><li>Rice, atta, ragi and besan each behave differently, so note what works for each in your own kitchen.</li></ul><h2>How to spot it</h2><ul><li>Texture matches the dish: fluffy pulao, soft khichdi, firm idli.</li><li>Grains are cooked through, with no hard centre.</li><li>Gravies are smooth, not lumpy.</li></ul><h2>Avoid</h2><ul><li>One ratio for all grains: learn each.</li><li>Skipping rest steps: rest rice and dough.</li><li>Unsafe storage: cool and refrigerate cooked rice promptly.</li></ul><div class="try"><strong>Try it</strong><p>Cook the same grain with two water amounts. Compare texture and note your best ratio.</p></div><p class="remember">Know each grain, then adjust.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="grain-9.html"><span class="dir">← Previous</span><span class="ttl">Cooling and Retrogradation</span></a>
+    <a class="next" href="pulse-1.html"><span class="dir">Next →</span><span class="ttl">What Are Pulses?</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pungency · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 13 · Flavour Balance &amp; Seasoning</span>Pungency</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.6</span>
+      <div class="eyebrow">⚖️ Chapter 13 · Flavour Balance &amp; Seasoning</div>
+      <h1>Pungency</h1>
+      <p class="lede">Heat is a feeling, and each source differs.</p>
+    </header>
+    <div class="prose">
+<p class="key">Chilli, black pepper, mustard and ginger all feel hot, but in different ways. Heat often builds as a dish sits.</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="Different kinds of heat">
+<rect x="30" y="40" width="130" height="90" rx="8" fill="var(--spice)"/><text x="95" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">Chilli</text><text x="95" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">burns on tongue</text>
+<rect x="170" y="40" width="130" height="90" rx="8" fill="var(--char)"/><text x="235" y="80" text-anchor="middle" font-size="14" fill="var(--paper)">Pepper</text><text x="235" y="105" text-anchor="middle" font-size="12" fill="var(--paper)">sharp, throat</text>
+<rect x="310" y="40" width="130" height="90" rx="8" fill="var(--warm)"/><text x="375" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">Mustard</text><text x="375" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">hits the nose</text>
+<rect x="450" y="40" width="125" height="90" rx="8" fill="var(--hot)"/><text x="512" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">Ginger</text><text x="512" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">warm, zesty</text>
+</svg><figcaption>Different heat, different feeling.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Chilli burns the tongue and lips.</li><li>Black pepper is sharp and lingers in the throat.</li><li>Mustard and raw ginger can feel hot in the nose and mouth.</li><li>Heat builds as food rests, and seeds and membranes of chillies carry more.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Heat that is still rising after a minute will feel stronger later.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Judging heat right away. Wait a minute or two.</li><li>Adding chilli in big amounts. Add a little and wait.</li></ul>
+<div class="try"><strong>Try it</strong><p>Taste a spoon of sabzi right after adding chilli, then again after 5 minutes. Note how the heat changes.</p></div>
+<p class="remember">Add heat slowly and give it time to show.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-5.html"><span class="dir">← Previous</span><span class="ttl">Bitterness</span></a>
+    <a class="next" href="flavour-7.html"><span class="dir">Next →</span><span class="ttl">Umami</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

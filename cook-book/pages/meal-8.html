@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing a Cooking Session · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 15 · Meal Planning &amp; Food Safety</span>Managing a Cooking Session</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.8</span>
+      <div class="eyebrow">🍽️ Chapter 15 · Meal Planning &amp; Food Safety</div>
+      <h1>Managing a Cooking Session</h1>
+      <p class="lede">Follow one order from plan to leftovers.</p>
+    </header>
+    <div class="prose">
+<p class="key">A good session follows a clear order. Plan first, cook efficiently, finish delicate things last, then store leftovers.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Plan and check, Long tasks, Prep and cook, Finish and serve"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Plan</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and check</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Long</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">tasks</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Prep</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and cook</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Finish</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and serve</text></svg><figcaption>Four phases of a cooking session.</figcaption></figure>
+<h2>The order</h2>
+<ol>
+<li>Read the plan.</li>
+<li>Check ingredients and equipment.</li>
+<li>Start long components such as soaking and grains.</li>
+<li>Prep aromatics and vegetables.</li>
+<li>Cook in an efficient order.</li>
+<li>Taste and adjust.</li>
+<li>Finish delicate textures and aromas (fresh coriander, tadka, crisp toppings).</li>
+<li>Serve, then store leftovers promptly.</li>
+</ol>
+<h2>Avoid</h2>
+<ul><li>Starting without checking supplies. Check first.</li><li>Leaving leftovers on the counter. Store them soon after the meal.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook dal, rice and a sabzi using this order. Write the clock time at each step and see where you lost time.</p></div>
+<p class="remember">Plan, prep, cook in order, finish last, store promptly.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-7.html"><span class="dir">← Previous</span><span class="ttl">Cross-Contamination</span></a>
+    <a class="next" href="meal-9.html"><span class="dir">Next →</span><span class="ttl">Troubleshooting a Whole Meal</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systematic Tasting · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 13 · Flavour Balance &amp; Seasoning</span>Systematic Tasting</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.9</span>
+      <div class="eyebrow">⚖️ Chapter 13 · Flavour Balance &amp; Seasoning</div>
+      <h1>Systematic Tasting</h1>
+      <p class="lede">A simple five-step habit.</p>
+    </header>
+    <div class="prose">
+<p class="key">Taste with a method: one small change at a time, then wait and taste again.</p>
+<figure class="fig"><svg viewBox="0 0 600 150" role="img" aria-label="Five tasting steps">
+<rect x="10" y="45" width="106" height="60" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="63" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">1 Taste</text>
+<rect x="126" y="45" width="106" height="60" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="179" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">2 Identify</text>
+<rect x="242" y="45" width="106" height="60" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="295" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">3 Change one</text>
+<rect x="358" y="45" width="106" height="60" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="411" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">4 Stir, wait</text>
+<rect x="474" y="45" width="116" height="60" rx="6" fill="var(--warm)" stroke="var(--ink)"/><text x="532" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">5 Taste again</text>
+</svg><figcaption>Repeat until balanced.</figcaption></figure>
+<h2>The steps</h2>
+<ol><li>Take a small, cooled spoonful. Use a clean spoon each time and let it cool so you do not burn your mouth.</li><li>Name what is missing or too strong.</li><li>Change only one thing, in a small amount.</li><li>Stir well and wait a minute so it blends in.</li><li>Taste again and decide.</li></ol>
+<h2>Avoid</h2>
+<ul><li>Changing several things at once. You will not know what helped.</li><li>Tasting from the pot with the cooking spoon. Use a clean spoon.</li><li>Tasting to check if food is safe. Smell, look and cooking rules decide that, not a taste.</li></ul>
+<div class="try"><strong>Try it</strong><p>Use this method on your next sabzi. Write down each change and what it did.</p></div>
+<p class="remember">One change, then wait, then taste.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-8.html"><span class="dir">← Previous</span><span class="ttl">Aroma &amp; Finishing</span></a>
+    <a class="next" href="flavour-10.html"><span class="dir">Next →</span><span class="ttl">Troubleshooting</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

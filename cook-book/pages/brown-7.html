@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browning Spices and Aromatics · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="heat">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 6 · Browning</span>Browning Spices and Aromatics</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">6.7</span>
+      <div class="eyebrow">🟤 Chapter 6 · Browning</div>
+      <h1>Browning Spices and Aromatics</h1>
+      <p class="lede">Spices toast fast and burn faster.</p>
+    </header>
+    <div class="prose">
+<p class="key">Toasting or tempering deepens spice aroma. Small pieces and powders burn very quickly. See Chapter 5 for spices in depth.</p><figure class="fig"><svg viewBox="0 0 600 225" role="img" aria-label="Bar showing spices that burn slowly to fast: whole spices, then garlic and chilli, then powders"><rect x="40" y="70" width="170" height="34" rx="6" fill="var(--veg)" stroke="var(--veg)" stroke-width="2" opacity="0.6"/><rect x="215" y="70" width="170" height="34" rx="6" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="0.7"/><rect x="390" y="70" width="170" height="34" rx="6" fill="var(--char)" stroke="var(--char)" stroke-width="2" opacity="0.8"/><text x="125" y="60" text-anchor="middle" font-size="14" fill="var(--ink)">Whole spices</text><text x="300" y="60" text-anchor="middle" font-size="14" fill="var(--ink)">Garlic, chilli</text><text x="475" y="60" text-anchor="middle" font-size="14" fill="var(--ink)">Powders</text><text x="125" y="130" text-anchor="middle" font-size="13" fill="var(--ink-soft)">jeera, mustard</text><text x="300" y="130" text-anchor="middle" font-size="13" fill="var(--ink-soft)">burn in seconds</text><text x="475" y="130" text-anchor="middle" font-size="13" fill="var(--ink-soft)">haldi, chilli, dhania</text><line x1="60" y1="175" x2="540" y2="175" stroke="var(--hot)" stroke-width="3"/><polygon points="540,175 530.1,179.7 530.1,170.3" fill="var(--hot)"/><text x="60" y="205" text-anchor="start" font-size="13" fill="var(--ink-soft)">burns slowly</text><text x="540" y="205" text-anchor="end" font-size="13" fill="var(--ink-soft)">burns very fast</text></svg><figcaption>Add the fast-burning items last and keep a splash of water ready.</figcaption></figure><h2>What's happening</h2><ul><li>Whole spices like jeera and mustard release aroma in hot oil.</li><li>Garlic, curry leaves and chillies darken within seconds.</li><li>Powders such as haldi, chilli and coriander scorch fast because they are tiny and dry.</li><li>A splash of water or chopped tomato cools the pan and stops scorching.</li></ul><h2>How to spot it</h2><ul><li>A fragrant, nutty smell, not a sharp acrid one.</li><li>Mustard seeds pop and jeera turns a few shades darker.</li><li>The oil colours with the spice but does not smoke.</li></ul><h2>Avoid</h2><ul><li>Powders in dry, very hot oil: lower the heat before adding them.</li><li>Burnt garlic: it turns bitter. Start the tadka again.</li><li>Walking away: stay at the pan for tadka. It takes under a minute.</li></ul><div class="try"><strong>Try it</strong><p>Make two tadkas. Add chilli powder to very hot oil in one, and on low heat with a splash of water in the other. Compare smell and colour.</p></div><p class="remember">Small things burn fast. Watch the pan.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="brown-6.html"><span class="dir">← Previous</span><span class="ttl">Browning Onions</span></a>
+    <a class="next" href="brown-8.html"><span class="dir">Next →</span><span class="ttl">Roasting and Browning Vegetables</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

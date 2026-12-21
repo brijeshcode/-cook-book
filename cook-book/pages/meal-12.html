@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Completion Checklist · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 15 · Meal Planning &amp; Food Safety</span>Course Completion Checklist</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.12</span>
+      <div class="eyebrow">🍽️ Chapter 15 · Meal Planning &amp; Food Safety</div>
+      <h1>Course Completion Checklist</h1>
+      <p class="lede">Tick what you can explain and do.</p>
+    </header>
+    <div class="prose">
+<p class="key">You have finished when you can explain each point below in your own words and show it in your cooking.</p>
+<h2>Checklist</h2>
+<ul>
+<li>☐ Explain how heat moves through food.</li>
+<li>☐ Control moisture and evaporation.</li>
+<li>☐ Explain how fats carry flavour and affect texture.</li>
+<li>☐ Predict how vegetables will cook.</li>
+<li>☐ Use spices without burning them.</li>
+<li>☐ Tell Maillard browning from caramelisation.</li>
+<li>☐ Cook starches and grains well.</li>
+<li>☐ Cook pulses safely and tender.</li>
+<li>☐ Manage dairy and plant alternatives.</li>
+<li>☐ Understand fermentation and leavening basics.</li>
+<li>☐ Adjust dough and batter.</li>
+<li>☐ Build and troubleshoot gravies.</li>
+<li>☐ Balance flavour and texture.</li>
+<li>☐ Plan, store and reheat food safely.</li>
+</ul>
+<div class="try"><strong>Try it</strong><p>Pick any unticked item. Cook one dish that practises it and write what you learned.</p></div>
+<p class="remember">Keep cooking, keep observing, keep adjusting.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-11.html"><span class="dir">← Previous</span><span class="ttl">Final Course Project</span></a>
+    <a class="next spacer" href="#">.</a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

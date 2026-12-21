@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dal Texture · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 8 · Pulses &amp; Legumes</span>Dal Texture</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.6</span>
+      <div class="eyebrow">🫘 Chapter 8 · Pulses &amp; Legumes</div>
+      <h1>Dal Texture</h1>
+      <p class="lede">Each dal breaks down at its own pace.</p>
+    </header>
+    <div class="prose">
+<p class="key">Some dals melt into cream. Others hold their shape. Mashing, whisking and blending change the final texture.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Dals by texture"><rect x="50" y="50" width="220" height="70" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="160" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">Creamy</text><text x="160" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">masoor, toor</text><rect x="330" y="50" width="220" height="70" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="440" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">Holds shape</text><text x="440" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">chana dal, whole urad</text><text x="300" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">Whisk or mash to make it smoother</text></svg><figcaption>Creamy dals break down; others stay in shape.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Soft dals release starch and thicken the pot.</li><li>Chana dal and whole urad have firmer cells and stay distinct.</li><li>Whisking or a wooden masher breaks seeds and blends the dal.</li><li>A blender makes it fully smooth, as for soups.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Creamy dal clings to a spoon. Shape-holding dal shows separate grains.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Over-whisking a dal meant to stay whole. Fix: stir gently.</li><li>Dal too thick. Fix: add hot water, then simmer.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook toor dal until soft. Serve half as is and whisk the other half. Compare mouthfeel.</p></div>
+<p class="remember">Choose the dal for the texture you want.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-5.html"><span class="dir">← Previous</span><span class="ttl">Pressure Cooking</span></a>
+    <a class="next" href="pulse-7.html"><span class="dir">Next →</span><span class="ttl">Foam and Scum</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

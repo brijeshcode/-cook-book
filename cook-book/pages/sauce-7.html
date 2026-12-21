@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coconut &amp; Nut Gravies · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12 · Sauces, Gravies &amp; Emulsions</span>Coconut &amp; Nut Gravies</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.7</span>
+      <div class="eyebrow">🍛 Chapter 12 · Sauces, Gravies &amp; Emulsions</div>
+      <h1>Coconut &amp; Nut Gravies</h1>
+      <p class="lede">Fat and solids make rich, creamy gravies.</p>
+    </header>
+    <div class="prose">
+<p class="key">Coconut, cashew and almond bring both fat and fine solids. Blend them smooth and cook gently so they stay together.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Soak, blend, add liquid, simmer gently">
+<rect x="20" y="60" width="115" height="60" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="77" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">Soak</text>
+<rect x="165" y="60" width="115" height="60" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="222" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">Blend</text>
+<rect x="310" y="60" width="115" height="60" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="367" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">Add liquid</text>
+<rect x="455" y="60" width="125" height="60" rx="8" fill="var(--warm)" stroke="var(--ink)"/><text x="517" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">Gentle heat</text>
+<path d="M135 90 L165 90 M280 90 L310 90 M425 90 L455 90" stroke="var(--ink)" stroke-width="2"/>
+</svg><figcaption>A simple path to a smooth nut gravy.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Soaking softens cashews and seeds so they blend finer.</li><li>The paste holds fat and solids, giving richness.</li><li>Add water gradually while blending for the thickness you want.</li><li>Hard boiling can make the fat separate from the solids.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>A good paste is smooth with no grit.</li><li>A split gravy shows oil on top and a grainy base.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Blending dry nuts. Soak in hot water first, 15 to 20 minutes.</li><li>Too much liquid at once. Add a little, blend, repeat.</li><li>Vigorous boiling after adding coconut milk. Simmer gently.</li></ul>
+<div class="try"><strong>Try it</strong><p>Blend soaked and unsoaked cashews with the same water. Rub each between fingers to feel the difference.</p></div>
+<p class="remember">Soak, blend smooth, add liquid slowly, simmer softly.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-6.html"><span class="dir">← Previous</span><span class="ttl">Curd-Based Gravies</span></a>
+    <a class="next" href="sauce-8.html"><span class="dir">Next →</span><span class="ttl">Fixing Consistency</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

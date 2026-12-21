@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat and Softening · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 8 · Pulses &amp; Legumes</span>Heat and Softening</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.3</span>
+      <div class="eyebrow">🫘 Chapter 8 · Pulses &amp; Legumes</div>
+      <h1>Heat and Softening</h1>
+      <p class="lede">Heat and water loosen the structure, so give them time.</p>
+    </header>
+    <div class="prose">
+<p class="key">Heat, plenty of water and time soften pulses. Rajma must always be boiled thoroughly and never eaten undercooked.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Timeline of cooking a pulse"><rect x="40" y="90" width="520" height="30" rx="6" fill="var(--card)" stroke="var(--ink-soft)"/><rect x="40" y="90" width="110" height="30" rx="6" fill="var(--hot)" opacity="0.5"/><rect x="150" y="90" width="410" height="30" rx="6" fill="var(--warm)" opacity="0.4"/><text x="95" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">Hard boil</text><text x="355" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">Gentle, steady simmer</text><text x="300" y="160" font-size="14" text-anchor="middle" fill="var(--ink)">Tender when pressed</text></svg><figcaption>Boil first, then keep a steady simmer until tender.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Heat loosens the cell walls and swells starch.</li><li>Seeds need enough water, topped up if it drops.</li><li>After the first boil, a gentle simmer cooks evenly. Violent boiling can split skins.</li><li>Raw or undercooked kidney beans (rajma) contain a natural toxin that thorough boiling destroys. Boil them hard and fully, until soft all through.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>A pulse is done when it mashes easily between fingers.</li><li>No chalky or hard centre remains.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Letting the pot run dry. Fix: keep water above the pulses.</li><li>Serving firm rajma. Fix: cook longer until fully soft.</li></ul>
+<div class="try"><strong>Try it</strong><p>Every 10 minutes, press a bean from the pot. Note when it turns from hard to chalky to creamy.</p></div>
+<p class="remember">Fully soft means fully cooked.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-2.html"><span class="dir">← Previous</span><span class="ttl">Why Soaking Helps</span></a>
+    <a class="next" href="pulse-4.html"><span class="dir">Next →</span><span class="ttl">Salt, Acid and Texture</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

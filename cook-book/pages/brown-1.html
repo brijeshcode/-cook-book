@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Browning · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="heat">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 6 · Browning</span>Understanding Browning</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">6.1</span>
+      <div class="eyebrow">🟤 Chapter 6 · Browning</div>
+      <h1>Understanding Browning</h1>
+      <p class="lede">Browning builds colour, aroma and flavour on a food's surface.</p>
+    </header>
+    <div class="prose">
+<p class="key">Browning is a group of heat-driven changes that darken a food's surface and create new roasted, nutty and savoury flavours. The two main ones are the Maillard reaction and caramelisation.</p><figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Onion slices going from raw to golden to brown to burnt"><circle cx="90" cy="85" r="45" fill="var(--card)" stroke="var(--ink-faint)" stroke-width="2" opacity="1"/><text x="90" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">Raw</text><text x="90" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">pale, watery</text><circle cx="230" cy="85" r="45" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><text x="230" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">Golden</text><text x="230" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">sweet, mild</text><circle cx="370" cy="85" r="45" fill="var(--hot)" stroke="var(--hot)" stroke-width="2" opacity="1"/><text x="370" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">Brown</text><text x="370" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">rich, roasted</text><circle cx="510" cy="85" r="45" fill="var(--char)" stroke="var(--char)" stroke-width="2" opacity="1"/><text x="510" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">Burnt</text><text x="510" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">bitter</text><line x1="60" y1="208" x2="540" y2="208" stroke="var(--hot)" stroke-width="3"/><polygon points="540,208 530.1,212.7 530.1,203.3" fill="var(--hot)"/><text x="300" y="226" text-anchor="middle" font-size="13" fill="var(--ink-soft)">more heat and time</text></svg><figcaption>Colour deepens with heat and time. Stop before burnt.</figcaption></figure><h2>What's happening</h2><ul><li>Maillard: amino compounds (from proteins) react with reducing sugars to make brown pigments and many new aromas.</li><li>Caramelisation: sugars break down with heat into sweet, nutty notes.</li><li>Both need a hot, fairly dry surface, so browning happens on the outside first.</li><li>You taste it in fried onions in sabzi, toasted papad, roasted jeera and the dark crust on a tawa roti.</li></ul><h2>How to spot it</h2><ul><li>Colour moves from pale to golden to brown.</li><li>A toasty, roasted smell appears in the kitchen.</li><li>Food gets a slightly crisp, savoury edge.</li></ul><h2>Avoid</h2><ul><li>Overcrowding the pan: food steams instead of browning. Cook in smaller batches.</li><li>Wet surfaces: pat vegetables and paneer dry first.</li><li>Heat too high: the outside burns before the inside cooks. Lower the flame.</li></ul><div class="try"><strong>Try it</strong><p>Slice onions evenly and split them between two pans. Stir one often. Let the other sit between stirs. Compare colour, aroma, sweetness and texture.</p></div><p class="remember">Browning needs heat, a dry surface and patience.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="spice-13.html"><span class="dir">← Previous</span><span class="ttl">Why Hing Is Used in Pinches</span></a>
+    <a class="next" href="brown-2.html"><span class="dir">Next →</span><span class="ttl">The Maillard Reaction</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

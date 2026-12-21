@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 13 · Flavour Balance &amp; Seasoning</span>Troubleshooting</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.10</span>
+      <div class="eyebrow">⚖️ Chapter 13 · Flavour Balance &amp; Seasoning</div>
+      <h1>Troubleshooting</h1>
+      <p class="lede">Match the fix to the problem.</p>
+    </header>
+    <div class="prose">
+<p class="key">Most flavour problems have a quick fix. Find the problem first, then adjust carefully.</p>
+<figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Problem and fix table">
+<text x="35" y="35" font-size="15" fill="var(--ink)">Problem</text><text x="260" y="35" font-size="15" fill="var(--ink)">Fix</text>
+<line x1="20" y1="45" x2="580" y2="45" stroke="var(--ink)"/>
+<text x="35" y="72" font-size="14" fill="var(--ink)">Too salty</text><text x="260" y="72" font-size="14" fill="var(--ink)">Dilute with water or plain base</text>
+<text x="35" y="104" font-size="14" fill="var(--ink)">Too sour</text><text x="260" y="104" font-size="14" fill="var(--ink)">Pinch sweet, fat or dilute</text>
+<text x="35" y="136" font-size="14" fill="var(--ink)">Too rich</text><text x="260" y="136" font-size="14" fill="var(--ink)">Add acid or a lighter part</text>
+<text x="35" y="168" font-size="14" fill="var(--ink)">Too hot</text><text x="260" y="168" font-size="14" fill="var(--ink)">Dilute, add dairy or fat</text>
+<text x="35" y="200" font-size="14" fill="var(--ink)">Flat</text><text x="260" y="200" font-size="14" fill="var(--ink)">Salt, acid, aroma, depth</text>
+</svg><figcaption>Quick fixes for common problems.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Too salty: add more of the unsalted base, such as extra dal or boiled potato. Potato does not remove salt but dilutes the dish.</li><li>Too sour: add a little sweetness or richness, or dilute.</li><li>Too rich: add acid, or serve with something light like raita or salad.</li><li>Too hot: dilute, or add curd or cream if the dish suits it.</li><li>Flat: check salt, acid, aroma and depth before adding more chilli.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Fixing one problem and creating another. Go slowly and re-taste.</li></ul>
+<div class="try"><strong>Try it</strong><p>Over-salt a small bowl of dal on purpose. Fix it by diluting and adding a little lemon. Taste how it recovers.</p></div>
+<p class="remember">Name the problem, then use the matching fix.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-9.html"><span class="dir">← Previous</span><span class="ttl">Systematic Tasting</span></a>
+    <a class="next" href="flavour-11.html"><span class="dir">Next →</span><span class="ttl">Recap &amp; Practice</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

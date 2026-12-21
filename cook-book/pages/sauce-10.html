@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recap &amp; Practice · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12 · Sauces, Gravies &amp; Emulsions</span>Recap &amp; Practice</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.10</span>
+      <div class="eyebrow">🍛 Chapter 12 · Sauces, Gravies &amp; Emulsions</div>
+      <h1>Recap &amp; Practice</h1>
+      <p class="lede">A sauce is a system.</p>
+    </header>
+    <div class="prose">
+<p class="key">A sauce is a system of liquid, solids, fat, starch and heat. Know where body comes from before you adjust.</p>
+<figure class="fig"><svg viewBox="0 0 600 180" role="img" aria-label="Two thickening methods compared">
+<rect x="40" y="30" width="230" height="100" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="155" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">Reduction</text><text x="155" y="100" text-anchor="middle" font-size="13" fill="var(--ink-soft)">strong, concentrated</text>
+<rect x="330" y="30" width="230" height="100" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="445" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">Starch slurry</text><text x="445" y="100" text-anchor="middle" font-size="13" fill="var(--ink-soft)">glossy, milder</text>
+<text x="300" y="85" text-anchor="middle" font-size="16" fill="var(--ink)">vs</text>
+</svg><figcaption>Same gravy, two methods.</figcaption></figure>
+<h2>What to remember</h2>
+<ul><li>Body comes from blends, nuts, dairy, starch, reduction and particles.</li><li>Reduce for flavour, thicken with starch for speed.</li><li>Keep heat gentle with curd and nuts.</li><li>Fix consistency gradually and re-taste.</li></ul>
+<div class="try"><strong>Practice</strong><p>Make a basic tomato-onion gravy and divide it in two. Thicken one by reduction and the other with a small starch slurry. Compare flavour, shine and texture.</p></div>
+<p class="remember">Understand the system, then adjust one thing at a time.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-9.html"><span class="dir">← Previous</span><span class="ttl">Layering a Gravy</span></a>
+    <a class="next" href="flavour-1.html"><span class="dir">Next →</span><span class="ttl">Taste Dimensions</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -34,12 +34,12 @@
 }
 
 /* per-section accent, set via data-accent on <body> */
-body[data-accent="neutral"] { --accent:#6B5D49; --accent-tint:#ECE3CE; }
-body[data-accent="heat"]    { --accent:#DB5A1B; --accent-tint:#F6E1CE; }
-body[data-accent="water"]   { --accent:#2F7E82; --accent-tint:#DCEAE4; }
-body[data-accent="oil"]     { --accent:#C8891A; --accent-tint:#F3E7C9; }
-body[data-accent="veg"]     { --accent:#5B8C3E; --accent-tint:#E4EDD6; }
-body[data-accent="spice"]   { --accent:#B23A2B; --accent-tint:#F5DDD6; }
+[data-accent="neutral"] { --accent:#6B5D49; --accent-tint:#ECE3CE; }
+[data-accent="heat"]    { --accent:#DB5A1B; --accent-tint:#F6E1CE; }
+[data-accent="water"]   { --accent:#2F7E82; --accent-tint:#DCEAE4; }
+[data-accent="oil"]     { --accent:#C8891A; --accent-tint:#F3E7C9; }
+[data-accent="veg"]     { --accent:#5B8C3E; --accent-tint:#E4EDD6; }
+[data-accent="spice"]   { --accent:#B23A2B; --accent-tint:#F5DDD6; }
 
 /* ---- dark mode: warm dark-roast, soft ink (low eye strain) ---- */
 html[data-theme="dark"] {
@@ -53,12 +53,12 @@ html[data-theme="dark"] {
   --line-soft:#2A2318;
 }
 /* accents brightened for contrast on dark; tints become translucent panels */
-html[data-theme="dark"] body[data-accent="neutral"] { --accent:#B9A788; --accent-tint:rgba(185,167,136,.14); }
-html[data-theme="dark"] body[data-accent="heat"]    { --accent:#EE7333; --accent-tint:rgba(238,115,51,.15); }
-html[data-theme="dark"] body[data-accent="water"]   { --accent:#4FAEB3; --accent-tint:rgba(79,174,179,.15); }
-html[data-theme="dark"] body[data-accent="oil"]     { --accent:#DAA130; --accent-tint:rgba(218,161,48,.15); }
-html[data-theme="dark"] body[data-accent="veg"]     { --accent:#7CB65A; --accent-tint:rgba(124,182,90,.15); }
-html[data-theme="dark"] body[data-accent="spice"]   { --accent:#E0614E; --accent-tint:rgba(224,97,78,.15); }
+html[data-theme="dark"] [data-accent="neutral"] { --accent:#B9A788; --accent-tint:rgba(185,167,136,.14); }
+html[data-theme="dark"] [data-accent="heat"]    { --accent:#EE7333; --accent-tint:rgba(238,115,51,.15); }
+html[data-theme="dark"] [data-accent="water"]   { --accent:#4FAEB3; --accent-tint:rgba(79,174,179,.15); }
+html[data-theme="dark"] [data-accent="oil"]     { --accent:#DAA130; --accent-tint:rgba(218,161,48,.15); }
+html[data-theme="dark"] [data-accent="veg"]     { --accent:#7CB65A; --accent-tint:rgba(124,182,90,.15); }
+html[data-theme="dark"] [data-accent="spice"]   { --accent:#E0614E; --accent-tint:rgba(224,97,78,.15); }
 
 html[data-theme="dark"] body::before {
   background-image: radial-gradient(rgba(255,240,220,.035) 1px, transparent 1.4px);
@@ -508,3 +508,29 @@ a:focus-visible, button:focus-visible {
   .doc, .cover, .band { animation: rise .5s ease both; }
   @keyframes rise { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
 }
+
+/* ---- lesson building blocks ---------------------------------------------- */
+.prose .key { font-family: var(--display); font-size: 1.3rem; line-height: 1.4; padding: 1rem 1.2rem; border-left: 4px solid var(--accent); background: var(--accent-tint); border-radius: 0 10px 10px 0; }
+.prose .fig { margin: 1.6rem 0; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.prose .fig svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.prose .fig figcaption { margin-top: .6rem; font-size: .9rem; color: var(--ink-soft); text-align: center; }
+.prose .try { margin: 1.6rem 0; padding: 1rem 1.2rem; border: 2px dashed var(--accent); border-radius: 12px; }
+.prose .try > strong:first-child { display: block; font-family: var(--sans); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+.prose .remember { font-weight: 600; padding: .9rem 1.2rem; background: var(--ink); color: var(--paper); border-radius: 10px; }
+.prose .remember::before { content: "★ Remember — "; color: var(--warm); }
+
+/* ---- index chapter grid --------------------------------------------------- */
+.chaps { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.chap { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; }
+.chap__fig { display: block; background: var(--paper); border-radius: 8px; padding: .5rem; margin-bottom: .8rem; }
+.chap__fig svg { display: block; width: 100%; height: 9rem; font-family: var(--sans); }
+.chap__ey { font-family: var(--sans); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.chap__t { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: .3rem 0; }
+.chap__t a { color: inherit; text-decoration: none; }
+.chap__s { color: var(--ink-soft); margin: 0 0 .6rem; }
+.chap details { margin-top: auto; font-size: .95rem; }
+.chap summary { cursor: pointer; font-family: var(--sans); font-size: .75rem; color: var(--ink-faint); }
+.chap ol { list-style: none; padding: 0; margin: .5rem 0 0; }
+.chap li a { display: flex; gap: .6rem; padding: .2rem 0; color: var(--ink); text-decoration: none; }
+.chap li a:hover { color: var(--accent); }
+.chap li .n { font-family: var(--sans); font-size: .75rem; color: var(--ink-faint); min-width: 2.2rem; }

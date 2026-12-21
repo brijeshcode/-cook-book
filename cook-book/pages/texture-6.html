@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graininess · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 14 · Texture &amp; Mouthfeel</span>Graininess</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">14.6</span>
+      <div class="eyebrow">🍘 Chapter 14 · Texture &amp; Mouthfeel</div>
+      <h1>Graininess</h1>
+      <p class="lede">Gritty food has particles that did not dissolve or break down.</p>
+    </header>
+    <div class="prose">
+<p class="key">Graininess comes from undissolved particles, coarse grinding or ingredients that have separated.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Soak, Cook, Grind, Strain"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Soak</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="226" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Cook</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="374" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Grind</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="522" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Strain</text></svg><figcaption>Four steps that remove grit.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Hard seeds, nuts and dry spices stay coarse if not soaked or ground fine.</li><li>Undercooked starch or flour feels raw and powdery.</li><li>Boiling curd or milk can split it into curds and watery liquid.</li><li>Sometimes texture is meant, such as rava upma or coarse chutney.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Specks on the tongue or teeth.</li><li>Liquid separating from solid bits.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Skipping the soak for cashews or poppy seeds. Soak 20 minutes in warm water.</li><li>Adding besan or flour dry. Mix to a smooth paste first.</li><li>Boiling curd hard. Whisk it and add on low heat.</li></ul>
+<div class="try"><strong>Try it</strong><p>Grind dry cashews, then soaked cashews, with the same water. Compare smoothness.</p></div>
+<p class="remember">First check if the texture is meant to be there.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="texture-5.html"><span class="dir">← Previous</span><span class="ttl">Chewiness &amp; Elasticity</span></a>
+    <a class="next" href="texture-7.html"><span class="dir">Next →</span><span class="ttl">Managing Contrast</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixing and Gluten · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 11 · Doughs &amp; Batters</span>Mixing and Gluten</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.3</span>
+      <div class="eyebrow">🫓 Chapter 11 · Doughs &amp; Batters</div>
+      <h1>Mixing and Gluten</h1>
+      <p class="lede">More mixing builds strength in wheat doughs.</p>
+    </header>
+    <div class="prose">
+<p class="key">Mixing builds gluten, which gives strength and stretch. Too much mixing can toughen some foods.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Gluten strands forming with mixing">
+<path d="M40 100 L100 90 L160 105" stroke="var(--ink-faint)" stroke-width="3" fill="none"/><text x="100" y="150" text-anchor="middle" font-size="14" fill="var(--ink)">Little mixing</text>
+<path d="M230 70 Q300 120 370 70 M230 100 Q300 150 370 100 M230 130 Q300 180 370 130" stroke="var(--hot)" stroke-width="3" fill="none"/><text x="300" y="195" text-anchor="middle" font-size="14" fill="var(--ink)">Kneaded: strong net</text>
+<text x="500" y="100" text-anchor="middle" font-size="14" fill="var(--ink)">Besan, rice, millet:</text><text x="500" y="120" text-anchor="middle" font-size="14" fill="var(--ink)">no gluten net</text>
+</svg><figcaption>Kneading links gluten; gluten-free flours do not.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Wheat proteins link into stretchy strands when wet and worked.</li><li>Roti and puri doughs need kneading for elasticity.</li><li>Pakora or cheela batter should be mixed lightly to avoid chewiness.</li><li>Besan, rice and millet flours lack this gluten network and behave differently.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Well-kneaded dough is smooth and springs back when poked.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Heavy kneading of batter. Mix until just combined.</li><li>Expecting millet dough to stretch. Pat it by hand.</li></ul>
+<div class="try"><strong>Try it</strong><p>Knead one wheat dough for 2 minutes and another for 8. Roll both and compare stretch.</p></div>
+<p class="remember">Knead wheat dough; stir batters gently.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-2.html"><span class="dir">← Previous</span><span class="ttl">Hydration</span></a>
+    <a class="next" href="dough-4.html"><span class="dir">Next →</span><span class="ttl">Resting</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

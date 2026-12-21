@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste Dimensions · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 13 · Flavour Balance &amp; Seasoning</span>Taste Dimensions</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.1</span>
+      <div class="eyebrow">⚖️ Chapter 13 · Flavour Balance &amp; Seasoning</div>
+      <h1>Taste Dimensions</h1>
+      <p class="lede">Taste is more than five tastes.</p>
+    </header>
+    <div class="prose">
+<p class="key">Your tongue detects sweet, sour, salty, bitter and umami. Aroma, temperature, texture and pungency shape the whole experience.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Five tastes and four other influences">
+<text x="300" y="25" text-anchor="middle" font-size="15" fill="var(--ink)">Tongue: five tastes</text>
+<rect x="20" y="40" width="100" height="40" rx="6" fill="var(--warm)"/><text x="70" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">Sweet</text>
+<rect x="130" y="40" width="100" height="40" rx="6" fill="var(--veg)"/><text x="180" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">Sour</text>
+<rect x="240" y="40" width="100" height="40" rx="6" fill="var(--cool)"/><text x="290" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">Salty</text>
+<rect x="350" y="40" width="100" height="40" rx="6" fill="var(--char)"/><text x="400" y="65" text-anchor="middle" font-size="14" fill="var(--paper)">Bitter</text>
+<rect x="460" y="40" width="120" height="40" rx="6" fill="var(--hot)"/><text x="520" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">Umami</text>
+<text x="300" y="125" text-anchor="middle" font-size="15" fill="var(--ink)">Also shape flavour</text>
+<rect x="40" y="140" width="115" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="97" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">Aroma</text>
+<rect x="170" y="140" width="125" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="232" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">Temperature</text>
+<rect x="310" y="140" width="115" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="367" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">Texture</text>
+<rect x="440" y="140" width="120" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="500" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">Pungency</text>
+</svg><figcaption>Flavour combines taste, smell and feel.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Aroma does most of the work: a blocked nose makes food taste bland.</li><li>Hot food smells stronger, and cold dulls sweetness and saltiness.</li><li>Texture changes how long flavour stays in the mouth.</li><li>Chilli and pepper give burning pungency, which is a feeling, not a taste.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>When a dish tastes off, ask which dimension is missing or too loud.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Judging only by salt and spice. Check sourness, sweetness and aroma too.</li></ul>
+<div class="try"><strong>Try it</strong><p>Pinch your nose and eat a bite of masala chai or sabzi. Release and notice what comes back.</p></div>
+<p class="remember">Flavour is taste plus smell plus feel.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-10.html"><span class="dir">← Previous</span><span class="ttl">Recap &amp; Practice</span></a>
+    <a class="next" href="flavour-2.html"><span class="dir">Next →</span><span class="ttl">Salt</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

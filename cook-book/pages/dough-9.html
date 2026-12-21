@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recap and Practice · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 11 · Doughs &amp; Batters</span>Recap and Practice</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.9</span>
+      <div class="eyebrow">🫓 Chapter 11 · Doughs &amp; Batters</div>
+      <h1>Recap and Practice</h1>
+      <p class="lede">Flour, water, mixing, rest, thickness and heat.</p>
+    </header>
+    <div class="prose">
+<p class="key">Results depend on flour, hydration, mixing, rest, thickness and cooking method.</p>
+<figure class="fig"><svg viewBox="0 0 600 180" role="img" aria-label="Six factors">
+<rect x="20" y="60" width="85" height="50" rx="6" fill="var(--warm)"/><text x="62" y="90" text-anchor="middle" font-size="13" fill="var(--ink)">Flour</text>
+<rect x="115" y="60" width="85" height="50" rx="6" fill="var(--cool)"/><text x="157" y="90" text-anchor="middle" font-size="13" fill="var(--ink)">Water</text>
+<rect x="210" y="60" width="85" height="50" rx="6" fill="var(--hot)"/><text x="252" y="90" text-anchor="middle" font-size="13" fill="var(--ink)">Mixing</text>
+<rect x="305" y="60" width="85" height="50" rx="6" fill="var(--veg)"/><text x="347" y="90" text-anchor="middle" font-size="13" fill="var(--paper)">Rest</text>
+<rect x="400" y="60" width="85" height="50" rx="6" fill="var(--warm)"/><text x="442" y="90" text-anchor="middle" font-size="13" fill="var(--ink)">Thickness</text>
+<rect x="495" y="60" width="85" height="50" rx="6" fill="var(--spice)"/><text x="537" y="90" text-anchor="middle" font-size="13" fill="var(--paper)">Heat</text>
+</svg><figcaption>Six things that shape the result.</figcaption></figure>
+<div class="try"><strong>Try it</strong><p>Make two small wheat doughs with slightly different water. Rest both equally. Compare kneading feel, rolling and cooked texture.</p></div>
+<p class="remember">Change one thing at a time and note the result.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-8.html"><span class="dir">← Previous</span><span class="ttl">Troubleshooting</span></a>
+    <a class="next" href="sauce-1.html"><span class="dir">Next →</span><span class="ttl">What Gives a Gravy Body</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

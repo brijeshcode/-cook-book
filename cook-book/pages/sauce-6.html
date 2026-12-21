@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curd-Based Gravies · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12 · Sauces, Gravies &amp; Emulsions</span>Curd-Based Gravies</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.6</span>
+      <div class="eyebrow">🍛 Chapter 12 · Sauces, Gravies &amp; Emulsions</div>
+      <h1>Curd-Based Gravies</h1>
+      <p class="lede">Curd adds tang and body but can split.</p>
+    </header>
+    <div class="prose">
+<p class="key">Curd gives acidity and creaminess, but its proteins clump under harsh heat. Whisk smooth and heat gently.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Gentle heat gives smooth, harsh heat splits curd">
+<rect x="60" y="40" width="200" height="110" rx="8" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="160" y="105" text-anchor="middle" font-size="15" fill="var(--ink)">Smooth</text>
+<text x="160" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">Moderate heat</text>
+<rect x="340" y="40" width="200" height="110" rx="8" fill="var(--cool)" stroke="var(--ink)"/>
+<circle cx="390" cy="80" r="10" fill="var(--paper)"/><circle cx="450" cy="110" r="12" fill="var(--paper)"/><circle cx="500" cy="75" r="9" fill="var(--paper)"/><circle cx="410" cy="125" r="8" fill="var(--paper)"/>
+<text x="440" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">Harsh heat: curdled</text>
+</svg><figcaption>Heat control decides the result.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Curd proteins tighten and clump when heated hard or fast.</li><li>Whisking breaks lumps so the curd mixes evenly.</li><li>Sudden contact with a hot pan can curdle it.</li><li>In kadhi, besan helps hold the curd stable.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Smooth, uniform gravy means it is holding.</li><li>Tiny white grains and watery liquid mean it has split.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Adding cold, lumpy curd to a hot pan. Whisk it and bring to room temperature.</li><li>Boiling hard. Temper by adding hot gravy to the curd a spoon at a time, then return it to the pan on low heat.</li></ul>
+<div class="try"><strong>Try it</strong><p>Make kadhi twice. Add the curd mix to a hot pan once, and gradually on low heat the other time. Compare smoothness.</p></div>
+<p class="remember">Whisk, warm gradually, keep the heat moderate.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-5.html"><span class="dir">← Previous</span><span class="ttl">Emulsions</span></a>
+    <a class="next" href="sauce-7.html"><span class="dir">Next →</span><span class="ttl">Coconut &amp; Nut Gravies</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

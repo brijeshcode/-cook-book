@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baking Powder · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 10 · Fermentation &amp; Leavening</span>Baking Powder</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.7</span>
+      <div class="eyebrow">🫧 Chapter 10 · Fermentation &amp; Leavening</div>
+      <h1>Baking Powder</h1>
+      <p class="lede">A ready mix of base and acid that makes gas when wet and warm.</p>
+    </header>
+    <div class="prose">
+<p class="key">Baking powder contains a base and acid components. Moisture and heat trigger the gas, depending on the formulation.</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Baking powder timeline">
+<line x1="60" y1="110" x2="540" y2="110" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="100" cy="110" r="9" fill="var(--warm)"/><text x="100" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">Mix in water</text><text x="100" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">some gas</text>
+<circle cx="300" cy="110" r="9" fill="var(--hot)"/><text x="300" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">Standing</text><text x="300" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">gas is lost</text>
+<circle cx="500" cy="110" r="9" fill="var(--spice)"/><text x="500" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">Heat</text><text x="500" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">more gas, sets</text>
+</svg><figcaption>Cook soon after mixing, before the gas escapes.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Dry powder stays calm; water starts the reaction.</li><li>Some types react more when heated.</li><li>Gas becomes trapped as the food sets, giving a soft rise.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Tiny bubbles after mixing; an even, light crumb after cooking.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Heaping or guessing. Measure accurately.</li><li>Letting mixed batter stand too long. Cook it soon.</li></ul>
+<div class="try"><strong>Try it</strong><p>Mix pancake batter with baking powder. Cook half at once and half after 30 minutes. Compare height.</p></div>
+<p class="remember">Measure carefully and cook soon after mixing.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-6.html"><span class="dir">← Previous</span><span class="ttl">Baking Soda and Acidity</span></a>
+    <a class="next" href="ferment-8.html"><span class="dir">Next →</span><span class="ttl">Troubleshooting Batter</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

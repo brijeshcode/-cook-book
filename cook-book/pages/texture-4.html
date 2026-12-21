@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creaminess · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 14 · Texture &amp; Mouthfeel</span>Creaminess</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">14.4</span>
+      <div class="eyebrow">🍘 Chapter 14 · Texture &amp; Mouthfeel</div>
+      <h1>Creaminess</h1>
+      <p class="lede">Creamy food feels smooth and full.</p>
+    </header>
+    <div class="prose">
+<p class="key">Creaminess comes from tiny fat droplets, fine particles and starch, all blended smooth.</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Coarse lumps versus fine blended particles"><rect x="30" y="50" width="240" height="140" rx="10" fill="var(--card)" stroke="var(--ink)"/><circle cx="80" cy="100" r="18" fill="var(--hot)"/><circle cx="160" cy="130" r="22" fill="var(--hot)"/><circle cx="220" cy="90" r="14" fill="var(--hot)"/><circle cx="110" cy="160" r="12" fill="var(--hot)"/><text x="150" y="30" text-anchor="middle" font-size="14" fill="var(--ink)">Coarse: not creamy</text><rect x="330" y="50" width="240" height="140" rx="10" fill="var(--card)" stroke="var(--ink)"/><g fill="var(--warm)"><circle cx="370" cy="90" r="3"/><circle cx="410" cy="120" r="3"/><circle cx="450" cy="80" r="3"/><circle cx="490" cy="130" r="3"/><circle cx="530" cy="100" r="3"/><circle cx="390" cy="160" r="3"/><circle cx="470" cy="165" r="3"/><circle cx="520" cy="155" r="3"/><circle cx="430" cy="100" r="3"/><circle cx="360" cy="130" r="3"/></g><text x="450" y="30" text-anchor="middle" font-size="14" fill="var(--ink)">Fine and even: creamy</text></svg><figcaption>Smaller, evenly spread particles feel smoother.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>Fat droplets coat the tongue and feel rich.</li><li>Starch swells in water and thickens the liquid.</li><li>Blending cashews, onion or tomato into gravy gives fine particles.</li><li>Starch plus fat gives a fuller feel, as in shahi paneer or kheer.</li><li>Thicker is not always better. Too thick feels heavy and pasty.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>Gravy coats the spoon in a smooth layer.</li><li>No lumps or specks when you stir.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Under-blending. Blend longer, adding a little water.</li><li>Too much starch or flour. It turns gluey; thin with hot water.</li><li>Boiling cream or curd hard. It can split; keep heat gentle.</li></ul>
+<div class="try"><strong>Try it</strong><p>Blend soaked cashews with water for 30 seconds, then 2 minutes. Rub a drop between your fingers each time.</p></div>
+<p class="remember">Fine particles, a little fat and starch make creamy.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="texture-3.html"><span class="dir">← Previous</span><span class="ttl">Tenderness</span></a>
+    <a class="next" href="texture-5.html"><span class="dir">Next →</span><span class="ttl">Chewiness &amp; Elasticity</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

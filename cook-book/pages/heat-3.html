@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pans, Preheating and Thermal Mass · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="heat">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 1 · Heat</span>Pans, Preheating and Thermal Mass</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">1.3</span>
+      <div class="eyebrow">🔥 Chapter 1 · Heat</div>
+      <h1>Pans, Preheating and Thermal Mass</h1>
+      <p class="lede">A pan stores heat like a battery.</p>
+    </header>
+    <div class="prose">
+<p class="key">A heavy pan stores more heat. Adding cold food drains it. Preheat so food meets a hot surface, but do not overheat.</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Thin pan versus heavy pan temperature drop">
+<text x="150" y="25" text-anchor="middle" font-size="15" fill="var(--ink)">Thin pan</text>
+<rect x="50" y="90" width="200" height="12" rx="3" fill="var(--hot)"/>
+<rect x="100" y="60" width="100" height="26" rx="4" fill="var(--veg)"/>
+<text x="150" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">heats fast, cools fast</text>
+<text x="150" y="152" text-anchor="middle" font-size="13" fill="var(--ink-soft)">big drop with cold food</text>
+<text x="450" y="25" text-anchor="middle" font-size="15" fill="var(--ink)">Heavy pan</text>
+<rect x="350" y="80" width="200" height="30" rx="3" fill="var(--hot)"/>
+<rect x="400" y="50" width="100" height="26" rx="4" fill="var(--veg)"/>
+<text x="450" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">heats slowly, holds heat</text>
+<text x="450" y="152" text-anchor="middle" font-size="13" fill="var(--ink-soft)">small drop with cold food</text>
+<line x1="300" y1="20" x2="300" y2="170" stroke="var(--line)"/>
+<text x="300" y="205" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Overcrowding drops pan heat: steaming, not browning</text>
+</svg><figcaption>Thicker metal holds more stored energy.</figcaption></figure>
+<h2>What's happening</h2>
+<ul><li>A hot pan hands energy to cold food and gets cooler. The stove must refill it.</li><li>Preheated pan: surface moisture flashes off fast, so potatoes brown. Cold pan: moisture lingers and browning is weak.</li><li>Indian dishes often go high, then medium, then low. High heats the pan and browns. Medium cooks masala. Low develops flavour.</li></ul>
+<h2>How to spot it</h2>
+<ul><li>A drop of water dances and vanishes on a properly hot pan.</li><li>Crowded food hisses, then goes quiet and wet.</li></ul>
+<h2>Avoid</h2>
+<ul><li>Dumping all vegetables at once. Cook in batches.</li><li>A pan so hot spices burn. Lower the flame before adding them.</li></ul>
+<div class="try"><strong>Try it</strong><p>Roast potato cubes in a cold pan, then in a preheated pan. Compare browning and sound.</p></div>
+<p class="remember">Preheat for browning, but never past smoking.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="heat-2.html"><span class="dir">← Previous</span><span class="ttl">Flame Is Not Temperature</span></a>
+    <a class="next" href="heat-4.html"><span class="dir">Next →</span><span class="ttl">Reading Heat Without a Thermometer</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>
