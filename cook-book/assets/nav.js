@@ -7,7 +7,7 @@
     if (!mount) return;
     var L = NAV[document.documentElement.lang] || NAV.en;
     var here = (location.pathname.split('/').pop() || '').toLowerCase();
-    var rd = []; try { rd = JSON.parse(localStorage.getItem('cshb-read')) || []; } catch (e) {}
+    var rd = []; try { if (localStorage.getItem('cshb-read-off') !== '1') rd = JSON.parse(localStorage.getItem('cshb-read')) || []; } catch (e) {}
     var h = '<div class="srch"><input type="search" placeholder="' + (document.documentElement.lang === 'hi' ? 'खोजें…' : 'Search lessons…') + '"><div class="srch__res"></div></div><a class="toc__home" href="../index' + L.suf + '.html">' + esc(L.home) + '</a>';
     L.sections.forEach(function (s) {
       var items = '', open = false;

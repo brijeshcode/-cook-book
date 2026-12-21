@@ -7,3 +7,4 @@
 .srch--cover{max-width:30rem;margin:1.2rem auto 0;padding:0}
 .toc__item .ck{margin-left:auto;color:var(--veg,#4a7c3a);font-weight:700;padding-left:.4rem}
 .readcount{margin-top:.8rem;font-size:.9rem;color:var(--ink-soft,#777)}
+.readcount button{font:inherit;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:999px;padding:.1rem .7rem;cursor:pointer}.readcount button:hover{background:var(--accent);color:var(--paper)}

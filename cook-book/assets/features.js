@@ -3,6 +3,8 @@
   var root = location.pathname.indexOf('/pages/') > -1 ? '../' : '';
   var lang = document.documentElement.lang === 'hi' ? 'hi' : 'en', suf = lang === 'hi' ? '.hi' : '';
   var KEY = 'cshb-read';
+  var OFF = 'cshb-read-off';
+  function isOff() { try { return localStorage.getItem(OFF) === '1'; } catch (e) { return false; } }
   function getRead() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function slugOf(h) { return h.split('/').pop().replace(/(\.hi)?\.html$/, ''); }
   function bind(box) {
@@ -35,9 +37,27 @@
       var d = document.createElement('div'); d.className = 'srch srch--cover';
       d.innerHTML = '<input type="search" placeholder="' + ph + '" aria-label="' + ph + '"><div class="srch__res"></div>';
       cover.parentNode.insertBefore(d, cover.nextSibling); bind(d);
-      var n = document.querySelectorAll('.chap li a').length, r = getRead().length;
+      var n = document.querySelectorAll('.chap li a').length;
       var p = document.createElement('p'); p.className = 'readcount';
-      p.textContent = '✓ ' + r + ' / ' + n + (lang === 'hi' ? ' पढ़े' : ' read');
+      var T = lang === 'hi'
+        ? { read: ' पढ़े', clear: 'मिटाएँ', off: 'बंद करें', on: 'चालू करें', offMsg: 'पढ़ाई का हिसाब बंद है', ask: 'सभी ✓ निशान मिटाएँ?' }
+        : { read: ' read', clear: 'Clear', off: 'Turn off', on: 'Turn on', offMsg: 'Read tracking is off', ask: 'Clear all read marks?' };
+      function paint() {
+        p.innerHTML = isOff()
+          ? T.offMsg + ' · <button type="button" data-a="on">' + T.on + '</button>'
+          : '✓ ' + getRead().length + ' / ' + n + T.read + ' · <button type="button" data-a="clear">' + T.clear + '</button> · <button type="button" data-a="off">' + T.off + '</button>';
+      }
+      p.addEventListener('click', function (e) {
+        var a = e.target.getAttribute && e.target.getAttribute('data-a');
+        if (!a || (a === 'clear' && !confirm(T.ask))) return;
+        try {
+          if (a === 'clear') localStorage.removeItem(KEY);
+          if (a === 'off') localStorage.setItem(OFF, '1');
+          if (a === 'on') localStorage.removeItem(OFF);
+        } catch (e2) {}
+        paint();
+      });
+      paint();
       d.parentNode.insertBefore(p, d.nextSibling);
     }
     document.querySelectorAll('.srch:not(.srch--cover)').forEach(bind);
@@ -46,7 +66,7 @@
       var slug = slugOf(location.pathname);
       function check() {
         var h = document.documentElement;
-        if (h.scrollTop + h.clientHeight < h.scrollHeight - 40) return;
+        if (isOff() || h.scrollTop + h.clientHeight < h.scrollHeight - 40) return;
         var r = getRead();
         if (r.indexOf(slug) < 0) { r.push(slug); try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} }
         document.querySelectorAll('.toc__item').forEach(function (a) {
