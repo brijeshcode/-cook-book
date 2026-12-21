@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>झाग और मैल · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="pulse-7.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 8 · दालें और फलियाँ</span>झाग और मैल</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.7</span>
+      <div class="eyebrow">🫘 अध्याय 8 · दालें और फलियाँ</div>
+      <h1>झाग और मैल</h1>
+      <p class="lede">झाग ज़्यादातर पानी में आए प्रोटीन और स्टार्च का होता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">दालें प्रोटीन और स्टार्च छोड़ती हैं जिनसे झाग बनता है। झाग हटाना ज़्यादातर दिखावे के लिए है। प्रेशर कुकर को कभी ज़्यादा न भरें।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="बर्तन में उठता झाग"><path d="M200 90 V180 H400 V90" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="240" cy="85" r="14" fill="var(--paper)" stroke="var(--ink-soft)"/><circle cx="280" cy="75" r="18" fill="var(--paper)" stroke="var(--ink-soft)"/><circle cx="330" cy="82" r="15" fill="var(--paper)" stroke="var(--ink-soft)"/><circle cx="370" cy="88" r="12" fill="var(--paper)" stroke="var(--ink-soft)"/><text x="300" y="40" font-size="14" text-anchor="middle" fill="var(--ink)">झाग / मैल</text><text x="300" y="140" font-size="14" text-anchor="middle" fill="var(--ink)">दाल और पानी</text></svg><figcaption>झाग चढ़कर वेंट बंद कर सकता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>प्रोटीन और स्टार्च पानी में आकर बुलबुले रोक लेते हैं।</li><li>झाग नुकसानदायक नहीं है। उसे हटाना वैकल्पिक है और ज़्यादातर दिखावे के लिए।</li><li>झाग प्रेशर कुकर के वेंट से बाहर उछल सकता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>पहले उबाल में ऊपर भूरा-सफ़ेद झाग।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>कुकर को निशान से ऊपर भरना, ख़ासकर झाग वाली दाल के साथ। उपाय: निशान से नीचे रखें।</li><li>खुले बर्तन में उबाल उफनना। उपाय: आँच कम करें या बड़ा बर्तन लें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>धुली और बिना धुली दाल साथ-साथ उबालें। देखें किसमें कितना झाग बनता है।</p></div>
+<p class="remember">चाहें तो झाग हटाएँ; कुकर कभी ज़्यादा न भरें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-6.hi.html"><span class="dir">← पिछला</span><span class="ttl">दाल की बनावट</span></a>
+    <a class="next" href="pulse-8.hi.html"><span class="dir">अगला →</span><span class="ttl">दालें मिलाना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

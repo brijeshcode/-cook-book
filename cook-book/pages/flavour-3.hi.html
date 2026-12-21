@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>खटास · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="flavour-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 13 · स्वाद संतुलन और नमक-मसाला</span>खटास</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.3</span>
+      <div class="eyebrow">⚖️ अध्याय 13 · स्वाद संतुलन और नमक-मसाला</div>
+      <h1>खटास</h1>
+      <p class="lede">खटास ताज़गी लाती है और भारीपन संतुलित करती है।</p>
+    </header>
+    <div class="prose">
+<p class="key">नींबू, इमली, टमाटर, दही और सिरका खटास देते हैं, जो भारी या फीके खाने को हल्का करती है। खटास धीरे-धीरे डालें।</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="खटास भारी खाने को हल्का करती है">
+<rect x="60" y="50" width="200" height="90" rx="8" fill="var(--warm)" stroke="var(--ink)"/>
+<text x="160" y="90" text-anchor="middle" font-size="15" fill="var(--ink)">रिच और भारी</text>
+<text x="160" y="115" text-anchor="middle" font-size="13" fill="var(--ink)">पनीर, घी</text>
+<path d="M280 95 L340 95 M328 85 L340 95 L328 105" stroke="var(--ink)" stroke-width="2" fill="none"/>
+<text x="310" y="75" text-anchor="middle" font-size="14" fill="var(--veg)">+ खटास</text>
+<rect x="360" y="50" width="200" height="90" rx="8" fill="var(--veg)" stroke="var(--ink)"/>
+<text x="460" y="100" text-anchor="middle" font-size="15" fill="var(--ink)">ताज़ा, संतुलित</text>
+</svg><figcaption>थोड़ी खटास रिचनेस को हल्का करती है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>खटास से मुँह में पानी आता है और चिकनाई के बाद ताज़गी मिलती है।</li><li>यह मक्खन वाली ग्रेवी और तली चीज़ों का भारीपन संतुलित करती है।</li><li>नींबू का रस और ताज़ा धनिया ज़्यादा पकाने पर ताज़गी खो देते हैं, इसलिए आख़िर में डालें।</li><li>इमली और टमाटर पकने पर नरम और गहरे हो जाते हैं।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>भारी या फीका पकवान जो नींबू निचोड़ने से जाग जाए, उसे खटास चाहिए थी।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>एक साथ बहुत न डालें। आधा चम्मच डालें, चखें, फिर दोहराएँ।</li><li>नींबू का रस देर तक न पकाएँ। वह कड़वा और बेस्वाद हो जाता है।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>रिच पनीर ग्रेवी का एक चम्मच लें। नींबू की कुछ बूँदें डालकर चलाएँ और सादे चम्मच से तुलना करें।</p></div>
+<p class="remember">खटास भारीपन उठाती है। ताज़ी खटास आख़िर में डालें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">नमक</span></a>
+    <a class="next" href="flavour-4.hi.html"><span class="dir">अगला →</span><span class="ttl">मिठास</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

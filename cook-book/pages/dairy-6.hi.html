@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दूध-दही को फटने से बचाना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dairy-6.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 9 · डेयरी और प्लांट विकल्प</span>दूध-दही को फटने से बचाना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">9.6</span>
+      <div class="eyebrow">🥛 अध्याय 9 · डेयरी और प्लांट विकल्प</div>
+      <h1>दूध-दही को फटने से बचाना</h1>
+      <p class="lede">हल्की आँच, धीरे-धीरे खटाई और टेम्पर करने से डेयरी चिकनी रहती है।</p>
+    </header>
+    <div class="prose">
+<p class="key">प्रोटीन जुड़ने या फैट अलग होने से डेयरी फटती है। मध्यम आँच रखें, खटाई धीरे-धीरे डालें और ठंडे दूध-दही को गर्म तरल से टेम्पर करें।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="टेम्पर करना"><rect x="40" y="60" width="150" height="80" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="115" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">ठंडा दूध/दही</text><line x1="205" y1="100" x2="285" y2="100" stroke="var(--ink)" stroke-width="2"/><polygon points="285,100 276,95 276,105" fill="var(--ink)"/><text x="245" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">गर्म मिलाएँ</text><rect x="300" y="60" width="130" height="80" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="365" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">गुनगुना मिश्रण</text><line x1="445" y1="100" x2="495" y2="100" stroke="var(--ink)" stroke-width="2"/><polygon points="495,100 486,95 486,105" fill="var(--ink)"/><rect x="500" y="60" width="80" height="80" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="540" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">कड़ाही</text></svg><figcaption>पहले ठंडे दूध-दही में थोड़ा गर्म तरल मिलाएँ, फिर सब डाल दें।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>अचानक गर्मी या खटाई से प्रोटीन जुड़ जाता है।</li><li>बहुत ज़्यादा गर्मी या खटाई से फैट अलग हो सकती है।</li><li>टेम्पर करने से दूध-दही का तापमान धीरे-धीरे बढ़ता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>दानेदार, फटे कण या तेल की धारियाँ दिखें तो वह फट गया है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>दही डालने के बाद तेज़ आँच। उपाय: डालने से पहले आँच धीमी करें।</li><li>खट्टी ग्रेवी में ठंडा दूध डालना। उपाय: पहले टेम्पर करें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>फेंटे दही में एक चम्मच गर्म ग्रेवी मिलाएँ, दो बार दोहराएँ, फिर कड़ाही में डालें। सीधे दही डालने से तुलना करें।</p></div>
+<p class="remember">टेम्पर करें, हल्की आँच रखें, खटाई धीरे डालें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dairy-5.hi.html"><span class="dir">← पिछला</span><span class="ttl">क्रीम और फैट</span></a>
+    <a class="next" href="dairy-7.hi.html"><span class="dir">अगला →</span><span class="ttl">प्लांट विकल्प</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

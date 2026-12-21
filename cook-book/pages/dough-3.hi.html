@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गूँधना और ग्लूटेन · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dough-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 11 · आटा और घोल</span>गूँधना और ग्लूटेन</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.3</span>
+      <div class="eyebrow">🫓 अध्याय 11 · आटा और घोल</div>
+      <h1>गूँधना और ग्लूटेन</h1>
+      <p class="lede">ज़्यादा गूँधने से गेहूँ के आटे में ताक़त आती है।</p>
+    </header>
+    <div class="prose">
+<p class="key">गूँधने से ग्लूटेन (gluten) बनता है, जो आटे को ताक़त और खिंचाव देता है। कुछ चीज़ों में ज़्यादा गूँधना उन्हें सख़्त कर सकता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="गूँधने से ग्लूटेन की डोरियाँ बनना">
+<path d="M40 100 L100 90 L160 105" stroke="var(--ink-faint)" stroke-width="3" fill="none"/><text x="100" y="150" text-anchor="middle" font-size="14" fill="var(--ink)">थोड़ा मिलाया</text>
+<path d="M230 70 Q300 120 370 70 M230 100 Q300 150 370 100 M230 130 Q300 180 370 130" stroke="var(--hot)" stroke-width="3" fill="none"/><text x="300" y="195" text-anchor="middle" font-size="14" fill="var(--ink)">गूँधा: मज़बूत जाल</text>
+<text x="500" y="100" text-anchor="middle" font-size="14" fill="var(--ink)">बेसन, चावल, बाजरा:</text><text x="500" y="120" text-anchor="middle" font-size="14" fill="var(--ink)">ग्लूटेन का जाल नहीं</text>
+</svg><figcaption>गूँधने से ग्लूटेन जुड़ता है; ग्लूटेन-फ्री आटों में नहीं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गीला करके मेहनत करने पर गेहूँ के प्रोटीन लचीली डोरियों में जुड़ जाते हैं।</li><li>रोटी और पूरी के आटे को लचीलेपन के लिए गूँधना पड़ता है।</li><li>पकोड़े या चीले के घोल को हल्का मिलाएँ, वरना वह चबड़ा हो जाता है।</li><li>बेसन, चावल और बाजरे के आटे में यह ग्लूटेन का जाल नहीं होता और वे अलग व्यवहार करते हैं।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>अच्छा गुँधा आटा चिकना होता है और उँगली से दबाने पर वापस उभर आता है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>घोल को ज़ोर से फेंटना। बस मिल जाने तक मिलाएँ।</li><li>बाजरे के आटे से खिंचाव की उम्मीद करना। उसे हाथ से थपथपाकर बनाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>गेहूँ का एक आटा 2 मिनट और दूसरा 8 मिनट गूँधें। दोनों बेलकर खिंचाव की तुलना करें।</p></div>
+<p class="remember">गेहूँ का आटा गूँधें; घोल हल्के से मिलाएँ।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">पानी की मात्रा</span></a>
+    <a class="next" href="dough-4.hi.html"><span class="dir">अगला →</span><span class="ttl">आटे को रखना (रेस्ट)</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

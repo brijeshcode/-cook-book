@@ -1,6 +1,8 @@
 // Build the Cooking Science Handbook: lesson modules in content/ -> styled HTML pages.
+// English lessons live in content/, Hindi translations in content/hi/ (same filenames).
+// Output: index.html + pages/<slug>.html (English), index.hi.html + pages/<slug>.hi.html (Hindi).
 // Run:  node build.mjs   (from the cook-book/ folder)
-import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -8,15 +10,63 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = HERE;
 mkdirSync(join(OUT, "pages"), { recursive: true });
 
-/* ---- course structure: one module per chapter in content/, sorted by filename ---- */
+/* ---- course structure: one module per chapter, sorted by filename ---------- */
 const CONTENT = join(HERE, "content");
-const SECTIONS = [];
-for (const f of readdirSync(CONTENT).filter((f) => f.endsWith(".mjs")).sort())
-  SECTIONS.push((await import(pathToFileURL(join(CONTENT, f)))).default);
+const FILES = readdirSync(CONTENT).filter((f) => f.endsWith(".mjs")).sort();
+const load = async (p) => (await import(pathToFileURL(p))).default;
 
-/* flat ordered list for prev/next */
-const FLAT = [];
-for (const s of SECTIONS) for (const p of s.pages) FLAT.push({ ...p, section: s });
+const LANGS = [
+  { code: "en", suf: "" },
+  { code: "hi", suf: ".hi" },
+];
+// a missing translation falls back to English, so the Hindi site always builds
+for (const L of LANGS) {
+  L.sections = [];
+  for (const f of FILES) {
+    const tr = join(CONTENT, L.code, f);
+    L.sections.push(await load(L.code !== "en" && existsSync(tr) ? tr : join(CONTENT, f)));
+  }
+}
+
+/* ---- UI strings -------------------------------------------------------------- */
+const UI = {
+  en: {
+    site: "Cooking Science Handbook", prev: "← Previous", next: "Next →", back: "← Back",
+    contents: "Contents", openToc: "Open contents", tocLabel: "Chapter contents",
+    chapter: "Chapter", startHere: "Start here", lessons: "lessons", lessonsBtn: "Lessons",
+    switchTo: "हिंदी", switchLabel: "हिंदी में पढ़ें",
+    indexTitle: "The Cooking Science Handbook",
+    kicker: "A Kitchen Lab Notebook · Indian Vegetarian Cooking",
+    h1: "Understand <em>why</em><br>cooking works.",
+    sub: "Not another pile of recipes. Learn the handful of <b>laws</b> — heat, water, fat, salt, aroma — that sit behind every dish, and you can walk into any kitchen and know what to do.",
+    scale: ["Raw", "Soft", "Golden", "Brown", "Burnt"],
+    scaleNote: "One onion, one flame — every stage is just heat over time. That is the whole course in a single line.",
+    courseHead: "The Course · Contents", howHead: "How Every Lesson Works",
+    how: [["Big idea", "the lesson in one sentence."], ["Picture", "a simple diagram of what happens."], ["What’s happening", "a few short bullets."],
+          ["How to spot it &amp; Avoid", "signs and common mistakes."], ["Try it", "a small test you run yourself."], ["Remember", "one line to keep."]],
+    resHead: "Recommended Resources", watch: "Watch", read: "Read",
+    watchList: [["Ranveer Brar", "Indian cooking science"], ["Ethan Chlebowski", "Cooking science"], ["Helen Rennie", "Fundamentals"], ["America’s Test Kitchen", "Technique"], ["Adam Ragusea", "Food science"]],
+    footGoal: "Goal — cook by understanding, not by memory.",
+  },
+  hi: {
+    site: "कुकिंग साइंस हैंडबुक", prev: "← पिछला", next: "अगला →", back: "← वापस",
+    contents: "विषय-सूची", openToc: "विषय-सूची खोलें", tocLabel: "अध्याय सूची",
+    chapter: "अध्याय", startHere: "यहाँ से शुरू करें", lessons: "पाठ", lessonsBtn: "पाठ",
+    switchTo: "EN", switchLabel: "Read in English",
+    indexTitle: "कुकिंग साइंस हैंडबुक",
+    kicker: "रसोई की प्रयोगशाला · भारतीय शाकाहारी खाना",
+    h1: "समझिए खाना <em>क्यों</em><br>ऐसे बनता है।",
+    sub: "यह रेसिपी का ढेर नहीं है। कुछ गिने-चुने <b>नियम</b> सीखिए — आँच, पानी, तेल, नमक, खुशबू — जो हर व्यंजन के पीछे हैं, फिर आप किसी भी रसोई में जाकर जान जाएँगे कि क्या करना है।",
+    scale: ["कच्चा", "नरम", "सुनहरा", "भूरा", "जला"],
+    scaleNote: "एक प्याज़, एक आँच — हर अवस्था बस समय के साथ गर्मी है। पूरा कोर्स एक लाइन में।",
+    courseHead: "कोर्स · विषय-सूची", howHead: "हर पाठ कैसे बना है",
+    how: [["मुख्य बात", "पूरा पाठ एक वाक्य में।"], ["चित्र", "क्या होता है, उसका सरल चित्र।"], ["क्या हो रहा है", "कुछ छोटे बिंदु।"],
+          ["कैसे पहचानें और क्या न करें", "संकेत और आम गलतियाँ।"], ["करके देखें", "खुद करने वाला छोटा प्रयोग।"], ["याद रखें", "एक लाइन जो याद रखनी है।"]],
+    resHead: "सुझाए गए संसाधन", watch: "देखें", read: "पढ़ें",
+    watchList: [["Ranveer Brar", "भारतीय खाने का विज्ञान"], ["Ethan Chlebowski", "कुकिंग साइंस"], ["Helen Rennie", "बुनियादी बातें"], ["America’s Test Kitchen", "तकनीक"], ["Adam Ragusea", "फ़ूड साइंस"]],
+    footGoal: "लक्ष्य — याद करके नहीं, समझकर पकाना।",
+  },
+};
 
 /* ---- helpers ------------------------------------------------------------- */
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -27,6 +77,7 @@ const THEME_INIT = `<script>(function(){try{var t=localStorage.getItem('cshb-the
   `document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>`;
 
 const THEME_BTN = `<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>`;
+const LANG_BTN = (T, href) => `<a class="lang-toggle" href="${href}" aria-label="${T.switchLabel}">${T.switchTo}</a>`;
 
 const THEME_JS = `var tb=document.getElementById('themeToggle');
   function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
@@ -37,14 +88,14 @@ const THEME_JS = `var tb=document.getElementById('themeToggle');
     document.documentElement.setAttribute('data-theme',t);
     try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});`;
 
-const HEAD = (title, accent) => `<!doctype html>
-<html lang="en">
+const HEAD = (lang, title, accent, css) => `<!doctype html>
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${THEME_INIT}
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="${css}">
 </head>
 <body data-accent="${accent}">`;
 
@@ -53,34 +104,42 @@ const PROGRESS = `<div class="progress"><div class="progress__fill" id="pf"></di
 // One shared sidebar for every page (PHP-include style). Instead of baking the
 // nav into each file, we emit it once as assets/nav.js and every page mounts it
 // at runtime — edit the nav in one place and all pages update.
+// Chapters are collapsible; the one holding the current page opens, is marked
+// current, and its lesson is scrolled into view.
 function writeNav() {
-  const data = SECTIONS.map((s) => ({
-    label: s.label, emoji: s.emoji,
-    pages: s.pages.map((p) => ({ slug: p.slug, num: p.num, title: p.title })),
-  }));
-  const js = `/* Shared sidebar navigation — generated by build.mjs (single source of
-   truth: the SECTIONS list). Every chapter page loads this one file, so editing
-   the nav here (or in build.mjs) updates all pages at once. */
+  const data = {};
+  for (const L of LANGS) data[L.code] = {
+    suf: L.suf, home: UI[L.code].site,
+    sections: L.sections.map((s) => ({
+      label: s.label, emoji: s.emoji,
+      pages: s.pages.map((p) => ({ slug: p.slug, num: p.num, title: p.title })),
+    })),
+  };
+  const js = `/* Shared sidebar navigation — generated by build.mjs from content/. */
 (function () {
-  var SECTIONS = ${JSON.stringify(data)};
+  var NAV = ${JSON.stringify(data)};
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function render() {
     var mount = document.getElementById('toc');
     if (!mount) return;
+    var L = NAV[document.documentElement.lang] || NAV.en;
     var here = (location.pathname.split('/').pop() || '').toLowerCase();
-    var h = '<a class="toc__home" href="../index.html">Cooking Science<span>Handbook</span></a>';
-    SECTIONS.forEach(function (s) {
-      h += '<nav class="toc__group"><div class="toc__label">' + (s.emoji ? esc(s.emoji) + ' ' : '') + esc(s.label) + '</div>';
+    var h = '<a class="toc__home" href="../index' + L.suf + '.html">' + esc(L.home) + '</a>';
+    L.sections.forEach(function (s) {
+      var items = '', open = false;
       s.pages.forEach(function (p) {
-        var cur = (p.slug + '.html').toLowerCase() === here ? ' aria-current="page"' : '';
-        h += '<a class="toc__item" href="' + p.slug + '.html"' + cur + '><span class="n">' + esc(p.num) + '</span><span>' + esc(p.title) + '</span></a>';
+        var href = p.slug + L.suf + '.html', cur = href.toLowerCase() === here;
+        if (cur) open = true;
+        items += '<a class="toc__item" href="' + href + '"' + (cur ? ' aria-current="page"' : '') + '><span class="n">' + esc(p.num) + '</span><span>' + esc(p.title) + '</span></a>';
       });
-      h += '</nav>';
+      h += '<details class="toc__group' + (open ? ' is-current' : '') + '"' + (open ? ' open' : '') + '><summary class="toc__label">' + (s.emoji ? esc(s.emoji) + ' ' : '') + esc(s.label) + '</summary>' + items + '</details>';
     });
     mount.innerHTML = h;
     mount.querySelectorAll('.toc__item').forEach(function (a) {
       a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
     });
+    var cur = mount.querySelector('[aria-current="page"]');
+    if (cur) mount.scrollTop = cur.offsetTop - mount.clientHeight / 3;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
   else render();
@@ -107,28 +166,33 @@ const SCRIPT = `<script>
 })();
 </script>`;
 
-/* ---- shared nav + chapter pages ----------------------------------------- */
-writeNav();
-FLAT.forEach((page, i) => {
-  const body = page.body;
-  const prev = FLAT[i - 1], next = FLAT[i + 1];
+/* ---- chapter pages ------------------------------------------------------- */
+function writePages(L, other) {
+  const T = UI[L.code];
+  const FLAT = [];
+  for (const s of L.sections) for (const p of s.pages) FLAT.push({ ...p, section: s });
 
-  const pager = `<nav class="pager">
-    ${prev ? `<a class="prev" href="${prev.slug}.html"><span class="dir">← Previous</span><span class="ttl">${esc(prev.title)}</span></a>`
-           : `<a class="prev" href="../index.html"><span class="dir">← Back</span><span class="ttl">Contents</span></a>`}
-    ${next ? `<a class="next" href="${next.slug}.html"><span class="dir">Next →</span><span class="ttl">${esc(next.title)}</span></a>`
+  FLAT.forEach((page, i) => {
+    const prev = FLAT[i - 1], next = FLAT[i + 1];
+    const href = (p) => p.slug + L.suf + '.html';
+
+    const pager = `<nav class="pager">
+    ${prev ? `<a class="prev" href="${href(prev)}"><span class="dir">${T.prev}</span><span class="ttl">${esc(prev.title)}</span></a>`
+           : `<a class="prev" href="../index${L.suf}.html"><span class="dir">${T.back}</span><span class="ttl">${T.contents}</span></a>`}
+    ${next ? `<a class="next" href="${href(next)}"><span class="dir">${T.next}</span><span class="ttl">${esc(next.title)}</span></a>`
            : `<a class="next spacer" href="#">.</a>`}
   </nav>`;
 
-  const html = `${HEAD(page.title + ' · Cooking Science Handbook', page.section.accent)}
+    const html = `${HEAD(L.code, page.title + ' · ' + T.site, page.section.accent, '../assets/style.css')}
 ${PROGRESS}
 ${THEME_BTN}
+${LANG_BTN(T, page.slug + other.suf + '.html')}
 <div class="topbar">
-  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <button class="topbar__burger" id="burger" aria-label="${T.openToc}">☰</button>
   <div class="topbar__title"><span>${esc(page.section.label)}</span>${esc(page.title)}</div>
 </div>
 <div class="shell">
-<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<aside class="toc" id="toc" aria-label="${T.tocLabel}"></aside>
 <main class="main">
   <article class="doc">
     <header class="page-head">
@@ -138,7 +202,7 @@ ${THEME_BTN}
       <p class="lede">${esc(page.sub)}</p>
     </header>
     <div class="prose">
-${body}
+${page.body}
     </div>
     ${pager}
   </article>
@@ -149,92 +213,82 @@ ${body}
 ${SCRIPT}
 </body></html>`;
 
-  writeFileSync(join(OUT, 'pages', page.slug + '.html'), html);
-  console.log('  ✓ pages/' + page.slug + '.html');
-});
+    writeFileSync(join(OUT, 'pages', href(page)), html);
+  });
+  return FLAT.length;
+}
 
 /* ---- index / cover ------------------------------------------------------- */
 const figOf = (s) => {
   const p = s.pages.find((p) => p.slug === s.cover) || s.pages[0];
   return (p.body.match(/<svg[\s\S]*?<\/svg>/) || [""])[0];
 };
-const contents = SECTIONS.map((s) => {
-  const list = s.pages.map((p) => `<li><a href="pages/${p.slug}.html"><span class="n">${p.num}</span>${esc(p.title)}</a></li>`).join("");
-  return `
-    <article class="chap" data-accent="${s.accent}">
-      <a class="chap__fig" href="pages/${s.pages[0].slug}.html" aria-hidden="true" tabindex="-1">${figOf(s)}</a>
-      <div class="chap__ey">${s.n ? "Chapter " + s.n : "Start here"} · ${s.pages.length} lessons</div>
-      <h3 class="chap__t"><a href="pages/${s.pages[0].slug}.html">${s.emoji ? s.emoji + " " : ""}${esc(s.name || s.label)}</a></h3>
-      ${s.blurb ? `<p class="chap__s">${esc(s.blurb)}</p>` : ""}
-      <details><summary>Lessons</summary><ol>${list}</ol></details>
-    </article>`;
-}).join("");
 
-const indexHtml = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Cooking Science Handbook</title>
-${THEME_INIT}
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body data-accent="heat">
+function writeIndex(L, other) {
+  const T = UI[L.code];
+  const href = (p) => `pages/${p.slug}${L.suf}.html`;
+  const contents = L.sections.map((s) => {
+    const list = s.pages.map((p) => `<li><a href="${href(p)}"><span class="n">${p.num}</span>${esc(p.title)}</a></li>`).join("");
+    return `
+    <article class="chap" data-accent="${s.accent}">
+      <a class="chap__fig" href="${href(s.pages[0])}" aria-hidden="true" tabindex="-1">${figOf(s)}</a>
+      <div class="chap__ey">${s.n ? T.chapter + " " + s.n : T.startHere} · ${s.pages.length} ${T.lessons}</div>
+      <h3 class="chap__t"><a href="${href(s.pages[0])}">${s.emoji ? s.emoji + " " : ""}${esc(s.name || s.label)}</a></h3>
+      ${s.blurb ? `<p class="chap__s">${esc(s.blurb)}</p>` : ""}
+      <details><summary>${T.lessonsBtn}</summary><ol>${list}</ol></details>
+    </article>`;
+  }).join("");
+  const how = (a) => a.map(([k, v]) => `<li><strong>${k}</strong> — ${v}</li>`).join("\n      ");
+
+  const indexHtml = `${HEAD(L.code, T.indexTitle, 'heat', 'assets/style.css')}
 <div class="progress"><div class="progress__fill" id="pf"></div></div>
 ${THEME_BTN}
+${LANG_BTN(T, 'index' + other.suf + '.html')}
 
 <header class="cover">
-  <div class="kicker">A Kitchen Lab Notebook · Indian Vegetarian Cooking</div>
-  <h1>Understand <em>why</em><br>cooking works.</h1>
-  <p class="sub">Not another pile of recipes. Learn the handful of <b>laws</b> — heat, water, fat, salt, aroma — that sit behind every dish, and you can walk into any kitchen and know what to do.</p>
+  <div class="kicker">${T.kicker}</div>
+  <h1>${T.h1}</h1>
+  <p class="sub">${T.sub}</p>
 
   <div class="heatscale" aria-hidden="true">
     <div class="heatscale__bar"></div>
     <div class="heatscale__labels">
-      <span>Raw</span><span>Soft</span><span>Golden</span><span>Brown</span><span>Burnt</span>
+      ${T.scale.map((x) => `<span>${x}</span>`).join("")}
     </div>
-    <p class="heatscale__note">One onion, one flame — every stage is just heat over time. That is the whole course in a single line.</p>
+    <p class="heatscale__note">${T.scaleNote}</p>
   </div>
 </header>
 
 <section class="band">
-  <div class="band__head">The Course · Contents</div>
+  <div class="band__head">${T.courseHead}</div>
   <div class="chaps">
     ${contents}
   </div>
 </section>
 
 <section class="band">
-  <div class="band__head">How Every Lesson Works</div>
+  <div class="band__head">${T.howHead}</div>
   <div class="two">
     <ul class="framework">
-      <li><strong>Big idea</strong> — the lesson in one sentence.</li>
-      <li><strong>Picture</strong> — a simple diagram of what happens.</li>
-      <li><strong>What’s happening</strong> — a few short bullets.</li>
+      ${how(T.how.slice(0, 3))}
     </ul>
     <ul class="framework">
-      <li><strong>How to spot it &amp; Avoid</strong> — signs and common mistakes.</li>
-      <li><strong>Try it</strong> — a small test you run yourself.</li>
-      <li><strong>Remember</strong> — one line to keep.</li>
+      ${how(T.how.slice(3))}
     </ul>
   </div>
 </section>
 
 <section class="band">
-  <div class="band__head">Recommended Resources</div>
+  <div class="band__head">${T.resHead}</div>
   <div class="two resources">
     <div>
-      <h4>Watch</h4>
+      <h4>${T.watch}</h4>
       <ul>
-        <li><b>Ranveer Brar</b><span>Indian cooking science</span></li>
-        <li><b>Ethan Chlebowski</b><span>Cooking science</span></li>
-        <li><b>Helen Rennie</b><span>Fundamentals</span></li>
-        <li><b>America’s Test Kitchen</b><span>Technique</span></li>
-        <li><b>Adam Ragusea</b><span>Food science</span></li>
+        ${T.watchList.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("\n        ")}
       </ul>
     </div>
     <div>
-      <h4>Read</h4>
+      <h4>${T.read}</h4>
       <ul>
         <li><b>Salt, Fat, Acid, Heat</b><span>Samin Nosrat</span></li>
         <li><b>On Food and Cooking</b><span>Harold McGee</span></li>
@@ -245,8 +299,8 @@ ${THEME_BTN}
 </section>
 
 <footer class="footer">
-  <span>The Cooking Science Handbook</span>
-  <span>Goal — cook by understanding, not by memory.</span>
+  <span>${T.site}</span>
+  <span>${T.footGoal}</span>
 </footer>
 
 <script>
@@ -260,6 +314,15 @@ ${THEME_BTN}
 </script>
 </body></html>`;
 
-writeFileSync(join(OUT, 'index.html'), indexHtml);
-console.log('  ✓ index.html');
-console.log('Done — ' + FLAT.length + ' chapter pages + index.');
+  writeFileSync(join(OUT, `index${L.suf}.html`), indexHtml);
+}
+
+/* ---- build ----------------------------------------------------------------- */
+writeNav();
+for (const L of LANGS) {
+  const other = LANGS.find((x) => x !== L);
+  const n = writePages(L, other);
+  writeIndex(L, other);
+  console.log(`  ✓ ${L.code}: ${n} pages + index${L.suf}.html`);
+}
+console.log('Done.');

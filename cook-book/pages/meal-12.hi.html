@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कोर्स पूरा करने की चेकलिस्ट · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="meal-12.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 15 · खाने की योजना और फ़ूड सेफ़्टी</span>कोर्स पूरा करने की चेकलिस्ट</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.12</span>
+      <div class="eyebrow">🍽️ अध्याय 15 · खाने की योजना और फ़ूड सेफ़्टी</div>
+      <h1>कोर्स पूरा करने की चेकलिस्ट</h1>
+      <p class="lede">जो समझा और कर सकते हैं उस पर निशान लगाएँ।</p>
+    </header>
+    <div class="prose">
+<p class="key">आप तब पूरा कर चुके हैं जब नीचे हर बात अपने शब्दों में समझा सकें और अपने पकाने में दिखा सकें।</p>
+<h2>चेकलिस्ट</h2>
+<ul>
+<li>☐ समझाएँ कि खाने में गर्मी कैसे चलती है।</li>
+<li>☐ नमी और भाप बनने को नियंत्रित करें।</li>
+<li>☐ समझाएँ कि चिकनाई स्वाद कैसे पहुँचाती है और टेक्सचर कैसे बदलती है।</li>
+<li>☐ अंदाज़ा लगाएँ कि सब्ज़ियाँ कैसे पकेंगी।</li>
+<li>☐ मसाले जलाए बिना इस्तेमाल करें।</li>
+<li>☐ मेयार्ड भूरापन और कैरेमलाइज़ेशन में फ़र्क़ बताएँ।</li>
+<li>☐ स्टार्च और अनाज अच्छे से पकाएँ।</li>
+<li>☐ दालें सुरक्षित और नरम पकाएँ।</li>
+<li>☐ डेयरी और पौधों से बने विकल्प संभालें।</li>
+<li>☐ किण्वन (फ़र्मेंटेशन) और फुलाने की बुनियाद समझें।</li>
+<li>☐ आटे और घोल को ठीक करें।</li>
+<li>☐ ग्रेवी बनाएँ और उसकी गड़बड़ी सुधारें।</li>
+<li>☐ स्वाद और टेक्सचर का संतुलन बनाएँ।</li>
+<li>☐ खाने की योजना बनाएँ, रखें और सुरक्षित गरम करें।</li>
+</ul>
+<div class="try"><strong>करके देखें</strong><p>कोई भी बिना निशान वाली बात चुनें। उसका अभ्यास कराने वाली एक डिश बनाएँ और लिखें कि आपने क्या सीखा।</p></div>
+<p class="remember">पकाते रहें, देखते रहें, सुधारते रहें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-11.hi.html"><span class="dir">← पिछला</span><span class="ttl">अंतिम कोर्स प्रोजेक्ट</span></a>
+    <a class="next spacer" href="#">.</a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

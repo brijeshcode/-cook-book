@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दोहराव और अभ्यास · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="flavour-11.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 13 · स्वाद संतुलन और नमक-मसाला</span>दोहराव और अभ्यास</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.11</span>
+      <div class="eyebrow">⚖️ अध्याय 13 · स्वाद संतुलन और नमक-मसाला</div>
+      <h1>दोहराव और अभ्यास</h1>
+      <p class="lede">संतुलन संदर्भ पर निर्भर करता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">संतुलन संदर्भ पर निर्भर है। नमक, खटास, मिठास, कड़वाहट, तीखापन, खुशबू और गहराई को साथ मिलकर काम करना चाहिए।</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="अलग-अलग बदलाव वाली दाल के तीन हिस्से">
+<rect x="30" y="40" width="160" height="90" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="110" y="80" text-anchor="middle" font-size="15" fill="var(--ink)">दाल A</text><text x="110" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">+ नींबू</text>
+<rect x="220" y="40" width="160" height="90" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="300" y="80" text-anchor="middle" font-size="15" fill="var(--ink)">दाल B</text><text x="300" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">+ ज़रा मीठा</text>
+<rect x="410" y="40" width="160" height="90" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="490" y="80" text-anchor="middle" font-size="15" fill="var(--ink)">दाल C</text><text x="490" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">+ और नमक</text>
+</svg><figcaption>एक ही दाल, तीन बदलाव।</figcaption></figure>
+<h2>याद रखने की बातें</h2>
+<ul><li>तरीके से चखें: एक बदलाव, रुकें, फिर चखें।</li><li>पहले नमक, फिर खटास, फिर बाकी।</li><li>गहराई सिर्फ़ मसाले से नहीं, सामग्री से आती है।</li><li>नाज़ुक खुशबू आख़िर में डालें।</li></ul>
+<div class="try"><strong>अभ्यास</strong><p>सादी दाल पकाकर तीन हिस्सों में बाँटें। एक में थोड़ा नींबू, दूसरे में एक बहुत छोटी चुटकी चीनी और तीसरे में थोड़ा और नमक डालें। तीनों की सादी दाल से तुलना करें।</p></div>
+<p class="remember">संतुलन का मतलब है हर चीज़ दूसरी का साथ दे।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-10.hi.html"><span class="dir">← पिछला</span><span class="ttl">गड़बड़ी सुधारना</span></a>
+    <a class="next" href="texture-1.hi.html"><span class="dir">अगला →</span><span class="ttl">माउथफील</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>आटा बनाम घोल · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dough-1.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 11 · आटा और घोल</span>आटा बनाम घोल</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.1</span>
+      <div class="eyebrow">🫓 अध्याय 11 · आटा और घोल</div>
+      <h1>आटा बनाम घोल</h1>
+      <p class="lede">गाढ़ेपन से तय होता है कि आकार कैसे देंगे और कैसे पकाएँगे।</p>
+    </header>
+    <div class="prose">
+<p class="key">आटा इतना सख़्त होता है कि हाथ से उठाया जा सके। घोल बहने वाला होता है, उसे डालते या गिराते हैं। गाढ़ेपन से आकार देना और पकाना तय होता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="आटे और घोल की तुलना">
+<ellipse cx="150" cy="110" rx="80" ry="45" fill="var(--warm)"/><text x="150" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">आटा</text><text x="150" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">आकार टिकता है: रोटी, पूरी</text>
+<path d="M360 80 L520 80 L500 140 L380 140 Z" fill="var(--cool)"/><text x="440" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">घोल</text><text x="440" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">बहता है: चीला, पकोड़ा</text>
+</svg><figcaption>आटा अपना आकार रखता है; घोल बहता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>आटा: कम पानी, बेला या ढाला जा सकता है।</li><li>घोल: ज़्यादा पानी, उसे उड़ेला, फैलाया या डाला जाता है।</li><li>रोटी और पूरी आटे से बनती हैं; चीला, डोसा और पकोड़े घोल से।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>आटा: उठाया जा सकता है। घोल: चम्मच से टपकता है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>घोल इतना गाढ़ा कि फैले ही नहीं। थोड़ा पानी डालें।</li><li>आटा इतना गीला कि बेला न जाए। थोड़ा सूखा आटा डालें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>1 कप बेसन लें। धीरे-धीरे पानी डालें। देखें कि वह कब भुरभुरे से आटे में और फिर बहने वाले घोल में बदलता है।</p></div>
+<p class="remember">पानी की मात्रा से तय होता है कि क्या बनेगा।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-10.hi.html"><span class="dir">← पिछला</span><span class="ttl">दोहराव और अभ्यास</span></a>
+    <a class="next" href="dough-2.hi.html"><span class="dir">अगला →</span><span class="ttl">पानी की मात्रा</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

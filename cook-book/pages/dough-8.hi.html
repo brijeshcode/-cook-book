@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गड़बड़ी सुधारना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dough-8.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 11 · आटा और घोल</span>गड़बड़ी सुधारना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.8</span>
+      <div class="eyebrow">🫓 अध्याय 11 · आटा और घोल</div>
+      <h1>गड़बड़ी सुधारना</h1>
+      <p class="lede">समस्या को उसके संभावित कारण से मिलाएँ।</p>
+    </header>
+    <div class="prose">
+<p class="key">आटे और घोल की ज़्यादातर समस्याएँ पानी की मात्रा, आराम, मोटाई, मिलाने या तवे की गर्मी से आती हैं।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="समस्या और कारण की सूची">
+<rect x="30" y="15" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="40" font-size="14" fill="var(--ink)">चिपचिपा → ज़्यादा पानी, या रखना बाकी</text>
+<rect x="30" y="60" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="85" font-size="14" fill="var(--ink)">किनारे फटना → आटा सूखा, या कम रखा</text>
+<rect x="30" y="105" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="130" font-size="14" fill="var(--ink)">भारी → फुलाव, मिलाना, मोटाई, पकाना</text>
+<rect x="30" y="150" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="175" font-size="14" fill="var(--ink)">बेढंगी रोटी → मोटाई या तवे की गर्मी</text>
+</svg><figcaption>समस्या और संभावित कारण।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>चिपचिपा आटा: ज़्यादा पानी या अभी रखा नहीं गया।</li><li>किनारे फटना: आटा बहुत सूखा या बहुत कम देर रखा।</li><li>घोल वाली चीज़ें भारी: कमज़ोर फुलाव, ज़्यादा फेंटना, मोटे टुकड़े या बहुत जल्दी पकाना।</li><li>बेढंगी रोटी: असमान बेलना या तवा बहुत गर्म या ठंडा।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>रखने के बाद आटे की सतह और किनारे देखें।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>चिपचिपे आटे में ढेर सारा आटा मिलाना। पहले उसे रखें, फिर थोड़ा डालें।</li><li>बहुत गर्म तवे पर सेंकना। मध्यम-तेज़ आँच रखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>रोटी फटे तो आटा 15 मिनट और रखें और हाथ हल्के गीले करें। फिर बेलकर तुलना करें।</p></div>
+<p class="remember">एक बार में एक ही कारण सुधारें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-7.hi.html"><span class="dir">← पिछला</span><span class="ttl">परत और कुरकुरापन</span></a>
+    <a class="next" href="dough-9.hi.html"><span class="dir">अगला →</span><span class="ttl">दोहराव और अभ्यास</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

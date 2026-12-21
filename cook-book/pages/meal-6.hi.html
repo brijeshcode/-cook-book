@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दोबारा गरम करना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="meal-6.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 15 · खाने की योजना और फ़ूड सेफ़्टी</span>दोबारा गरम करना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.6</span>
+      <div class="eyebrow">🍽️ अध्याय 15 · खाने की योजना और फ़ूड सेफ़्टी</div>
+      <h1>दोबारा गरम करना</h1>
+      <p class="lede">ऊपर से नहीं, पूरा अंदर तक गरम करें।</p>
+    </header>
+    <div class="prose">
+<p class="key">खाने को अच्छे से और बराबर गरम करें। ठंडे हिस्से हटाने के लिए चलाएँ, और सिर्फ़ उतना गरम करें जितना खाना हो।</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="बिना चलाए कटोरी का बीच ठंडा रहता है, चलाने पर बराबर गरम"><circle cx="150" cy="120" r="70" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><circle cx="150" cy="120" r="28" fill="var(--cool)" stroke="var(--ink)"/><text x="150" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">बीच में ठंडा</text><circle cx="450" cy="120" r="70" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><text x="450" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">चलाया: बराबर गरम</text></svg><figcaption>चलाने से ठंडे हिस्से मिट जाते हैं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गाढ़ी दाल और ग्रेवी बीच में धीरे गरम होती हैं।</li><li>चलाने से गर्मी बराबर फैलती है।</li><li>पूरा खाना भाप उठने तक गरम करें।</li><li>सिर्फ़ उतना गरम करें जितना खाएँगे। हर बार ठंडा-गरम करने से ख़तरा बढ़ता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>पूरी डिश से भाप उठती है।</li><li>किनारे और बीच दोनों में बुलबुले उठते हैं।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>हर दिन पूरा पतीला गरम करना। एक हिस्सा निकालें।</li><li>सिर्फ़ गुनगुना करना। पूरा गरम करें।</li><li>माइक्रोवेव में बिना चलाए गरम करना। बीच में चलाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>माइक्रोवेव या कड़ाही में एक कटोरी दाल गरम करें। बीच में चलाएँ और चम्मच से बीच को सावधानी से छूकर देखें।</p></div>
+<p class="remember">बराबर गरम करें, एक ही बार दोबारा गरम करें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-5.hi.html"><span class="dir">← पिछला</span><span class="ttl">सुरक्षित भंडारण</span></a>
+    <a class="next" href="meal-7.hi.html"><span class="dir">अगला →</span><span class="ttl">कीटाणुओं का फैलना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

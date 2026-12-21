@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पानी तापमान को काबू करता है · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="water-2.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 2 · पानी और नमी</span>पानी तापमान को काबू करता है</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">2.2</span>
+      <div class="eyebrow">💧 अध्याय 2 · पानी और नमी</div>
+      <h1>पानी तापमान को काबू करता है</h1>
+      <p class="lede">पानी डालने से कड़ाही ठंडी होती है। बहुत पानी भूरापन रोक देता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">जब तक पानी उड़ रहा है, वह ऊर्जा खा लेता है, इसलिए खाना ठंडा रहता है। पानी ख़त्म होते ही तापमान उछलता है और भूरापन शुरू होता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="पानी घटने पर सतह का तापमान बढ़ना">
+<line x1="60" y1="190" x2="560" y2="190" stroke="var(--ink)"/><line x1="60" y1="190" x2="60" y2="20" stroke="var(--ink)"/>
+<text x="310" y="212" text-anchor="middle" font-size="13" fill="var(--ink-soft)">समय</text>
+<text x="20" y="110" font-size="13" fill="var(--ink-soft)" transform="rotate(-90 20 110)">तापमान</text>
+<polyline points="60,160 120,120 200,118 300,117 380,100 450,60 520,35" fill="none" stroke="var(--hot)" stroke-width="3"/>
+<line x1="60" y1="118" x2="560" y2="118" stroke="var(--cool)" stroke-dasharray="6 5"/>
+<text x="560" y="110" text-anchor="end" font-size="12" fill="var(--cool)">लगभग 100°C</text>
+<text x="220" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">पानी उड़ रहा है</text>
+<text x="400" y="150" text-anchor="middle" font-size="13" fill="var(--ink)">पानी ख़त्म: भूरापन</text>
+</svg><figcaption>तापमान उबाल के पास रुकता है, फिर पानी ख़त्म होते ही चढ़ता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>मसाला चिपक रहा है? एक छींटा पानी आँच सोख लेता है और जलने से रोकता है। आप इसे तापमान के लिए डालते हैं, तरल के लिए नहीं।</li><li>बहुत पानी: ऊर्जा भाप बनाने में लग जाती है, इसलिए प्याज़ नरम होता है पर भूरा नहीं।</li><li>कम पानी से सतह जल्दी गर्म होती है, ज़्यादा भूरापन और कुरकुरापन आता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>भाप के साथ तेज़ छन-छन: खूब पानी है। शांत, चिपकता और गहरा होता हुआ: पानी ख़त्म हो गया।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>प्याज़ भूनने में बहुत पानी न डालें। थोड़ा डालें, या न डालें, और धैर्य रखें।</li><li>मसाले को लगने न दें। थोड़ा छींटा डालकर चलाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>कटे प्याज़ दो कड़ाहियों में भूनें। एक में शुरू में चौथाई कप पानी डालें। देखें कि कौन-सा कितनी जल्दी भूरा होता है।</p></div>
+<p class="remember">पूछिए: पानी अभी कहाँ है, और कहाँ जा रहा है?</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="water-1.hi.html"><span class="dir">← पिछला</span><span class="ttl">पानी भी पकाने का औज़ार है</span></a>
+    <a class="next" href="water-3.hi.html"><span class="dir">अगला →</span><span class="ttl">पानी सोखना, स्टार्च और नरम होना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

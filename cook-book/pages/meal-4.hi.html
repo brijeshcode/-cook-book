@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>एक साथ ज़्यादा बनाना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="meal-4.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 15 · खाने की योजना और फ़ूड सेफ़्टी</span>एक साथ ज़्यादा बनाना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">15.4</span>
+      <div class="eyebrow">🍽️ अध्याय 15 · खाने की योजना और फ़ूड सेफ़्टी</div>
+      <h1>एक साथ ज़्यादा बनाना</h1>
+      <p class="lede">ज़्यादा पकाएँ, सुरक्षित रखें।</p>
+    </header>
+    <div class="prose">
+<p class="key">एक साथ ज़्यादा पकाने से समय तभी बचता है जब ठंडा करना, रखना और दोबारा गरम करना सुरक्षित हो। जल्दी ठंडा करें, जल्दी फ़्रिज में रखें, तारीख़ लिखें, बचा हुआ फ़्रीज़ करें।</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="गहरा बर्तन धीरे ठंडा होता है, चौड़ा उथला डिब्बा जल्दी"><rect x="60" y="60" width="130" height="130" rx="6" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><text x="125" y="40" text-anchor="middle" font-size="14" fill="var(--ink)">गहरा बर्तन: धीरे</text><rect x="300" y="130" width="260" height="55" rx="6" fill="var(--cool)" opacity=".7" stroke="var(--ink)"/><text x="430" y="110" text-anchor="middle" font-size="14" fill="var(--ink)">उथला डिब्बा: जल्दी</text><text x="125" y="215" text-anchor="middle" font-size="14" fill="var(--spice)">बहुत देर गरम रहता है</text><text x="430" y="215" text-anchor="middle" font-size="14" fill="var(--veg)">जल्दी ठंडा होता है</text></svg><figcaption>उथले डिब्बों में खाना जल्दी ठंडा होता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गरम और नम पके खाने में बैक्टीरिया तेज़ी से बढ़ते हैं।</li><li>उथले डिब्बे गहरे बर्तन से जल्दी ठंडे होते हैं।</li><li>ठंडा होते ही फ़्रिज में रखें; खाना घंटों बाहर न छोड़ें।</li><li>तारीख़ लिखें। बचा हुआ हिस्सों में फ़्रीज़ करें।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>ढक्कन लगाने से पहले खाना छूने पर ठंडा है।</li><li>हर डिब्बे पर तारीख़ का लेबल है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>दाल का बड़ा पतीला रात भर बाहर छोड़ना। बाँटकर जल्दी फ़्रिज में रखें।</li><li>बिना लेबल के डिब्बे। तारीख़ लिखें।</li><li>गरम खाना फ़्रिज के दरवाज़े में रखना। पहले थोड़ा ठंडा करें, फिर फ़्रिज में रखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>एक पतीला दाल बनाएँ। उसे एक उथली ट्रे और एक छोटे गहरे बर्तन में बाँटें। 20 मिनट बाद देखें कौन-सी जल्दी ठंडी हुई।</p></div>
+<p class="remember">जल्दी ठंडा करें, जल्दी फ़्रिज में रखें, तारीख़ लिखें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="meal-3.hi.html"><span class="dir">← पिछला</span><span class="ttl">मिज़ एन प्लास (पहले से तैयारी)</span></a>
+    <a class="next" href="meal-5.hi.html"><span class="dir">अगला →</span><span class="ttl">सुरक्षित भंडारण</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

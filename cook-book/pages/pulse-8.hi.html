@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दालें मिलाना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="pulse-8.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 8 · दालें और फलियाँ</span>दालें मिलाना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.8</span>
+      <div class="eyebrow">🫘 अध्याय 8 · दालें और फलियाँ</div>
+      <h1>दालें मिलाना</h1>
+      <p class="lede">अलग-अलग दालें अलग रफ़्तार से पकती हैं।</p>
+    </header>
+    <div class="prose">
+<p class="key">जब दालों के पकने के समय में बहुत फ़र्क हो, तो उन्हें अलग पकाएँ और बाद में मिलाएँ।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="पकने का समय"><rect x="130" y="45" width="100" height="26" rx="5" fill="var(--veg)" opacity="0.5"/><text x="120" y="63" font-size="14" text-anchor="end" fill="var(--ink)">मूँग दाल</text><rect x="130" y="95" width="230" height="26" rx="5" fill="var(--warm)" opacity="0.5"/><text x="120" y="113" font-size="14" text-anchor="end" fill="var(--ink)">तूर दाल</text><rect x="130" y="145" width="380" height="26" rx="5" fill="var(--hot)" opacity="0.5"/><text x="120" y="163" font-size="14" text-anchor="end" fill="var(--ink)">राजमा</text></svg><figcaption>जल्दी और देर से पकने वाली दालें अलग समय पर तैयार होती हैं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>हर दाल अपनी रफ़्तार से नरम होती है।</li><li>एक बर्तन में जल्दी पकने वाली गल जाती हैं और धीमी वाली कड़ी रह जाती हैं।</li><li>मिलते-जुलते समय वाली दालें (मूँग और मसूर दाल) साथ पक सकती हैं।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>गली दाल में कड़े दाने हों, तो पकने के समय मेल नहीं खाए।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>चना दाल और मूँग दाल शुरू से साथ डालना। उपाय: अलग पकाएँ, फिर मिलाएँ।</li><li>बनावट पर काबू खोना। उपाय: आख़िर में मिलाएँ और थोड़ा उबालें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>मूँग दाल और चना दाल एक ही बर्तन में पकाएँ, फिर अलग बर्तनों में। हर एक की बनावट की तुलना करें।</p></div>
+<p class="remember">अलग पकाएँ, बाद में मिलाएँ।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-7.hi.html"><span class="dir">← पिछला</span><span class="ttl">झाग और मैल</span></a>
+    <a class="next" href="pulse-9.hi.html"><span class="dir">अगला →</span><span class="ttl">पकी दालें रखना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तीखापन · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="flavour-6.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 13 · स्वाद संतुलन और नमक-मसाला</span>तीखापन</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.6</span>
+      <div class="eyebrow">⚖️ अध्याय 13 · स्वाद संतुलन और नमक-मसाला</div>
+      <h1>तीखापन</h1>
+      <p class="lede">तीखापन एक एहसास है, और हर चीज़ का अलग होता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">मिर्च, काली मिर्च, सरसों और अदरक सब तीखे लगते हैं, पर अलग-अलग तरह से। पकवान रखा रहे तो तीखापन अक्सर बढ़ता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="तीखेपन के अलग-अलग प्रकार">
+<rect x="30" y="40" width="130" height="90" rx="8" fill="var(--spice)"/><text x="95" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">मिर्च</text><text x="95" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">ज़ुबान पर जलन</text>
+<rect x="170" y="40" width="130" height="90" rx="8" fill="var(--char)"/><text x="235" y="80" text-anchor="middle" font-size="14" fill="var(--paper)">काली मिर्च</text><text x="235" y="105" text-anchor="middle" font-size="12" fill="var(--paper)">तेज़, गले में</text>
+<rect x="310" y="40" width="130" height="90" rx="8" fill="var(--warm)"/><text x="375" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">सरसों</text><text x="375" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">नाक में लगे</text>
+<rect x="450" y="40" width="125" height="90" rx="8" fill="var(--hot)"/><text x="512" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">अदरक</text><text x="512" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">गरम, चटपटा</text>
+</svg><figcaption>अलग तीखापन, अलग एहसास।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>मिर्च ज़ुबान और होंठों में जलन करती है।</li><li>काली मिर्च तेज़ होती है और गले में देर तक रहती है।</li><li>सरसों और कच्चा अदरक नाक और मुँह में तेज़ लग सकते हैं।</li><li>खाना रखा रहे तो तीखापन बढ़ता है, और मिर्च के बीज व अंदर की सफ़ेद नसों में ज़्यादा होता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>एक मिनट बाद भी बढ़ता तीखापन बाद में और तेज़ लगेगा।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>तीखापन तुरंत न परखें। एक-दो मिनट रुकें।</li><li>मिर्च एक साथ ज़्यादा न डालें। थोड़ी डालें और इंतज़ार करें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>मिर्च डालते ही सब्ज़ी का एक चम्मच चखें, फिर 5 मिनट बाद दोबारा। देखें कि तीखापन कैसे बदला।</p></div>
+<p class="remember">तीखापन धीरे डालें और उसे उभरने का समय दें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-5.hi.html"><span class="dir">← पिछला</span><span class="ttl">कड़वाहट</span></a>
+    <a class="next" href="flavour-7.hi.html"><span class="dir">अगला →</span><span class="ttl">उमामी</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

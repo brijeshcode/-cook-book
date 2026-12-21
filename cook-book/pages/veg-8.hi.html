@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>टमाटर कैसे गलता है · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="veg-8.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 4 · सब्ज़ियाँ</span>टमाटर कैसे गलता है</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">4.8</span>
+      <div class="eyebrow">🥕 अध्याय 4 · सब्ज़ियाँ</div>
+      <h1>टमाटर कैसे गलता है</h1>
+      <p class="lede">पानी, खटास और गलना मिलकर ग्रेवी का आधार बनाते हैं।</p>
+    </header>
+    <div class="prose">
+<p class="key">टमाटर में पानी और खटास होती है। गरमी से वह गलकर सॉस बन जाता है, और पानी उड़ने पर गाढ़ा होता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 170" role="img" aria-label="कड़े टमाटर से गाढ़े मसाले तक की अवस्थाएँ">
+<circle cx="80" cy="70" r="35" fill="var(--spice)"/><rect x="190" y="40" width="100" height="60" fill="var(--spice)"/><rect x="330" y="40" width="100" height="60" fill="var(--hot)"/><rect x="470" y="40" width="100" height="60" fill="var(--char)"/>
+<text x="80" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">कड़ा</text><text x="240" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">गला हुआ</text><text x="380" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">गाढ़ा</text><text x="520" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">तेल अलग</text></svg><figcaption>पकाने से पानी उड़ता है और स्वाद गाढ़ा होता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>टमाटर: बहुत पानी, अम्ल (सिट्रिक, मैलिक), शक्कर, पेक्टिन।</li><li>गरमी कोशिकाओं को कमज़ोर करती है और वह गलकर सॉस बन जाता है।</li><li>प्याज़ मिठास देता है, टमाटर खटास, तेल भरापन, और मसाले ख़ुशबू।</li><li>पानी उड़ने पर मिश्रण गाढ़ा होता है और किनारों पर तेल दिखने लगता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>"तेल छोड़ना" नमी कम होने का संकेत है, पक जाने की गारंटी नहीं।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>सिर्फ़ तेल अलग होने पर न रुकें। महक, रंग, गाढ़ापन देखें और यह भी कि कच्चे टमाटर का स्वाद चला गया है।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>थोड़े तेल और नमक के साथ टमाटर पकाएँ। कच्चे, गले, गाढ़े और बहुत भुने हुए चरणों पर चखें।</p></div>
+<p class="remember">टमाटर पानी छोड़ता है, ढाँचा खोता है, फिर गाढ़ा होता है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="veg-7.hi.html"><span class="dir">← पिछला</span><span class="ttl">आलू बनाम प्याज़</span></a>
+    <a class="next" href="veg-9.hi.html"><span class="dir">अगला →</span><span class="ttl">पत्तेदार सब्ज़ियाँ जल्दी क्यों पकती हैं</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

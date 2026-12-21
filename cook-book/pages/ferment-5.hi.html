@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गैस और फुलाव · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="ferment-5.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 10 · ख़मीर और फुलाव</span>गैस और फुलाव</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.5</span>
+      <div class="eyebrow">🫧 अध्याय 10 · ख़मीर और फुलाव</div>
+      <h1>गैस और फुलाव</h1>
+      <p class="lede">फँसी गैस फैलती है और खाने को हल्का बनाती है।</p>
+    </header>
+    <div class="prose">
+<p class="key">फुलाव (leavening) यानी ऐसी गैस बनाना जो खाने के अंदर फैलकर उसे हल्का और हवादार बना दे।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="गैस बनाने के तीन तरीके">
+<rect x="30" y="40" width="160" height="110" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="110" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">जैविक</text><text x="110" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">यीस्ट, सूक्ष्मजीव</text><text x="110" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">इडली, भटूरा</text>
+<rect x="220" y="40" width="160" height="110" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="300" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">रासायनिक</text><text x="300" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">सोडा, पाउडर</text><text x="300" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">ढोकला, केक</text>
+<rect x="410" y="40" width="160" height="110" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="490" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">भाप</text><text x="490" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">पानी से भाप</text><text x="490" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">पूरी, कचौरी</text>
+</svg><figcaption>गैस जीवित सूक्ष्मजीवों, रासायनिक क्रिया या भाप से आती है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गैस के बुलबुले घोल या आटे में फँसकर उसे बाहर की ओर धकेलते हैं।</li><li>जैविक: सूक्ष्मजीव धीरे-धीरे कार्बन डाइऑक्साइड बनाते हैं।</li><li>रासायनिक: बेकिंग सोडा या पाउडर तेज़ी से कार्बन डाइऑक्साइड देता है।</li><li>भाप: गर्म तेल या ओवन में पानी भाप बनकर खाने को फुलाता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>अंदर बुलबुले, फूला हुआ आकार, नरम और हवादार अंदरूनी हिस्सा।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>बहुत पतला घोल या कमज़ोर आटा गैस रोक नहीं पाता, इसलिए सही गाढ़ापन रखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>एक पूरी ठीक से बेले आटे की और एक बहुत पतले, फटे आटे की तलें। देखें कौन-सी भाप से फूलती है।</p></div>
+<p class="remember">खाना हल्का बनाने के लिए गैस बनानी भी है और रोकनी भी।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-4.hi.html"><span class="dir">← पिछला</span><span class="ttl">ख़मीर में नमक</span></a>
+    <a class="next" href="ferment-6.hi.html"><span class="dir">अगला →</span><span class="ttl">बेकिंग सोडा और खटास</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

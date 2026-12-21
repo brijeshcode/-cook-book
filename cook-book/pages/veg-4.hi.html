@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कुछ सब्ज़ियाँ जल्दी क्यों पकती हैं · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="veg-4.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 4 · सब्ज़ियाँ</span>कुछ सब्ज़ियाँ जल्दी क्यों पकती हैं</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">4.4</span>
+      <div class="eyebrow">🥕 अध्याय 4 · सब्ज़ियाँ</div>
+      <h1>कुछ सब्ज़ियाँ जल्दी क्यों पकती हैं</h1>
+      <p class="lede">बनावट, स्टार्च और घनत्व रफ़्तार तय करते हैं।</p>
+    </header>
+    <div class="prose">
+<p class="key">सब्ज़ियों की बनावट अलग-अलग होती है, इसलिए वे अलग रफ़्तार से पकती हैं। आकार और समय ऐसे रखें कि सब साथ पकें।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="चार सब्ज़ियों के पकने के समय की पट्टियाँ">
+<text x="30" y="50" font-size="14" fill="var(--ink)">आलू</text><rect x="120" y="35" width="400" height="20" fill="var(--hot)"/>
+<text x="30" y="95" font-size="14" fill="var(--ink)">गाजर</text><rect x="120" y="80" width="320" height="20" fill="var(--warm)"/>
+<text x="30" y="140" font-size="14" fill="var(--ink)">मटर</text><rect x="120" y="125" width="180" height="20" fill="var(--veg)"/>
+<text x="30" y="185" font-size="14" fill="var(--ink)">पालक</text><rect x="120" y="170" width="70" height="20" fill="var(--veg)"/></svg><figcaption>लंबी पट्टी यानी ज़्यादा पकने का समय (मोटा अंदाज़ा)।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>घनी, स्टार्च वाली सब्ज़ियाँ (आलू, गाजर) धीरे गरम होती हैं।</li><li>पतली या कोमल सब्ज़ियाँ (पालक, मटर) जल्दी गरम होती हैं।</li><li>वज़न से ज़्यादा मोटाई मायने रखती है।</li><li>ज़्यादा पानी का मतलब जल्दी पकना नहीं है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>मिली-जुली सब्ज़ी: आलू अभी कड़ा है और मटर गल चुकी है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>सब कुछ एक साथ न डालें। देर से पकने वाली पहले, जल्दी पकने वाली आख़िर में।</li><li>पहले आँच तेज़ न करें। टुकड़ों का आकार, भरी कड़ाही, ढक्कन और नमी देखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>बड़ा आलू, मध्यम गाजर और साबुत मटर साथ पकाएँ। फिर सबको एक आकार में काटकर दोबारा पकाएँ। तुलना करें।</p></div>
+<p class="remember">देर से पकने वाली सब्ज़ी: छोटी काटें या पहले डालें। जल्दी पकने वाली: बड़ी काटें या आख़िर में डालें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="veg-3.hi.html"><span class="dir">← पिछला</span><span class="ttl">टुकड़ों का आकार पकने को कैसे बदलता है</span></a>
+    <a class="next" href="veg-5.hi.html"><span class="dir">अगला →</span><span class="ttl">हरी सब्ज़ियों का रंग क्यों उड़ जाता है</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

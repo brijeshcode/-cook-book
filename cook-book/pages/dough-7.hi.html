@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>परत और कुरकुरापन · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dough-7.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 11 · आटा और घोल</span>परत और कुरकुरापन</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.7</span>
+      <div class="eyebrow">🫓 अध्याय 11 · आटा और घोल</div>
+      <h1>परत और कुरकुरापन</h1>
+      <p class="lede">कुरकुरापन सूखी, जमी हुई बाहरी परत से आता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">सतह की नमी उड़ने और परत जमने पर कुरकुरी परत बनती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="तलने का तापमान और निथारना">
+<rect x="50" y="90" width="200" height="60" rx="8" fill="var(--warm)"/><circle cx="110" cy="115" r="14" fill="var(--hot)"/><circle cx="170" cy="115" r="14" fill="var(--hot)"/><text x="150" y="175" text-anchor="middle" font-size="14" fill="var(--ink)">गर्म तेल: परत जमती है</text>
+<line x1="360" y1="110" x2="560" y2="110" stroke="var(--ink)" stroke-width="2"/><line x1="360" y1="130" x2="560" y2="130" stroke="var(--ink)" stroke-width="2"/><circle cx="440" cy="98" r="12" fill="var(--hot)"/><circle cx="490" cy="98" r="12" fill="var(--hot)"/><text x="460" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">जाली पर निथारें</text>
+</svg><figcaption>तेल की सही गर्मी और फिर निथारने से परत कुरकुरी रहती है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गर्म तेल सतह से पानी निकालकर परत को जमा देता है।</li><li>बहुत गीली परत अंदर भाप बनाकर नरम पड़ जाती है।</li><li>बहुत ठंडा तेल अंदर समा जाता है; बहुत गर्म तेल बाहर से जला देता है।</li><li>थाली में फँसी भाप कुरकुरे खाने को नरम कर देती है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>खाने के चारों ओर लगातार बुलबुले, सुनहरा रंग, और ठंडा होने पर कड़कड़ की आवाज़।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>टपकते गीले टुकड़े तेल में डालना। फालतू घोल टपक जाने दें।</li><li>गर्म पकोड़े थाली में ढेर लगाना। जाली पर निथारें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>दो पकोड़े तलें: एक जाली पर और एक थाली में निथारें। 5 मिनट बाद कुरकुरापन देखें।</p></div>
+<p class="remember">सूखी सतह, तेल की सही गर्मी, जाली पर निथारें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-6.hi.html"><span class="dir">← पिछला</span><span class="ttl">घोल का गाढ़ापन</span></a>
+    <a class="next" href="dough-8.hi.html"><span class="dir">अगला →</span><span class="ttl">गड़बड़ी सुधारना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

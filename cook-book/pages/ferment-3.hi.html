@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तापमान और समय · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="ferment-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 10 · ख़मीर और फुलाव</span>तापमान और समय</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.3</span>
+      <div class="eyebrow">🫧 अध्याय 10 · ख़मीर और फुलाव</div>
+      <h1>तापमान और समय</h1>
+      <p class="lede">गर्म रसोई में ख़मीर जल्दी उठता है; ठंडी में धीरे।</p>
+    </header>
+    <div class="prose">
+<p class="key">गर्माहट से ख़मीर तेज़ उठता है और ठंड से धीमा। बहुत ज़्यादा गर्मी सूक्ष्मजीवों को नुकसान पहुँचाती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="ख़मीर के लिए तापमान का पैमाना">
+<rect x="40" y="80" width="170" height="40" fill="var(--cool)"/><rect x="210" y="80" width="190" height="40" fill="var(--warm)"/><rect x="400" y="80" width="160" height="40" fill="var(--char)"/>
+<text x="125" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">ठंडा: धीमा</text>
+<text x="305" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">गर्म: सक्रिय</text>
+<text x="480" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">बहुत गर्म: नुकसान</text>
+<text x="300" y="160" text-anchor="middle" font-size="14" fill="var(--ink)">तापमान बढ़ता है →</text>
+</svg><figcaption>सूक्ष्मजीव गर्माहट में सबसे अच्छा काम करते हैं और बहुत गर्मी से नुकसान होता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गर्म: सूक्ष्मजीव बढ़ते हैं और तेज़ी से गैस बनाते हैं।</li><li>ठंडा: उसी घोल को बहुत ज़्यादा समय लगता है।</li><li>बहुत गर्म: सूक्ष्मजीव ख़राब हो जाते हैं और फूलना रुक जाता है।</li><li>समय मौसम, रसोई के तापमान और घोल पर निर्भर करता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>गर्मी में घोल कुछ घंटों में तैयार हो सकता है; सर्दी में बहुत ज़्यादा समय लग सकता है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>घड़ी के हिसाब से तय समय। घंटों से नहीं, मात्रा और महक से परखें।</li><li>घोल को बहुत गर्म सतह पर रखना। हल्की गुनगुनी जगह चुनें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>एक घोल को दो साफ़ बर्तनों में बाँटें। एक गर्म जगह और एक ठंडी जगह रखें। उतने ही घंटे बाद फूलना देखकर तुलना करें।</p></div>
+<p class="remember">ख़मीर को घड़ी से नहीं, रूप और महक से परखें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">इडली-डोसा का घोल</span></a>
+    <a class="next" href="ferment-4.hi.html"><span class="dir">अगला →</span><span class="ttl">ख़मीर में नमक</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

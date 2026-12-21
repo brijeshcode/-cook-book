@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>बेकिंग पाउडर · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="ferment-7.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 10 · ख़मीर और फुलाव</span>बेकिंग पाउडर</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.7</span>
+      <div class="eyebrow">🫧 अध्याय 10 · ख़मीर और फुलाव</div>
+      <h1>बेकिंग पाउडर</h1>
+      <p class="lede">क्षार और खटाई का तैयार मिश्रण, जो गीला और गर्म होने पर गैस बनाता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">बेकिंग पाउडर में क्षार और खटाई वाले तत्व होते हैं। नमी और गर्मी से गैस बनती है, जो पाउडर के प्रकार पर निर्भर करता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="बेकिंग पाउडर की समय-रेखा">
+<line x1="60" y1="110" x2="540" y2="110" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="100" cy="110" r="9" fill="var(--warm)"/><text x="100" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">पानी में मिलाएँ</text><text x="100" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">थोड़ी गैस</text>
+<circle cx="300" cy="110" r="9" fill="var(--hot)"/><text x="300" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">रखा रहने दें</text><text x="300" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">गैस निकल जाती है</text>
+<circle cx="500" cy="110" r="9" fill="var(--spice)"/><text x="500" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">आँच</text><text x="500" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">और गैस, जम जाता है</text>
+</svg><figcaption>मिलाने के तुरंत बाद पकाएँ, गैस निकलने से पहले।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>सूखा पाउडर शांत रहता है; पानी से क्रिया शुरू होती है।</li><li>कुछ प्रकार गर्म करने पर ज़्यादा क्रिया करते हैं।</li><li>खाना जमने के साथ गैस अंदर फँस जाती है, जिससे नरम फुलाव मिलता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>मिलाने के बाद छोटे बुलबुले; पकने के बाद एक-सा, हल्का अंदरूनी हिस्सा।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>ढेर लगाकर या अंदाज़े से डालना। सही नाप लें।</li><li>मिला हुआ घोल देर तक रखना। जल्दी पका लें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>बेकिंग पाउडर के साथ पैनकेक का घोल बनाएँ। आधा तुरंत और आधा 30 मिनट बाद पकाएँ। ऊँचाई की तुलना करें।</p></div>
+<p class="remember">ध्यान से नापें और मिलाने के बाद जल्दी पकाएँ।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-6.hi.html"><span class="dir">← पिछला</span><span class="ttl">बेकिंग सोडा और खटास</span></a>
+    <a class="next" href="ferment-8.hi.html"><span class="dir">अगला →</span><span class="ttl">घोल की गड़बड़ी सुधारना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

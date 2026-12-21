@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>आटे को रखना (रेस्ट) · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dough-4.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 11 · आटा और घोल</span>आटे को रखना (रेस्ट)</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.4</span>
+      <div class="eyebrow">🫓 अध्याय 11 · आटा और घोल</div>
+      <h1>आटे को रखना (रेस्ट)</h1>
+      <p class="lede">रखने से पानी फैल जाता है और ग्लूटेन ढीला पड़ता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">आटा कुछ देर रखने से पानी बराबर फैलता है और ग्लूटेन ढीला पड़ता है, जिससे आटा नरम होता है और आसानी से बेला जाता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="आराम से पहले और बाद का आटा">
+<path d="M70 110 Q130 50 190 110 Q130 140 70 110 Z" fill="var(--warm)"/><text x="130" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">अभी गूँधा: कसा हुआ</text>
+<text x="300" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">20–30 मिनट रखें</text>
+<ellipse cx="460" cy="110" rx="75" ry="38" fill="var(--warm)"/><text x="460" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">रखा हुआ: ढीला</text>
+<rect x="395" y="60" width="130" height="8" fill="var(--card)" stroke="var(--line)"/><text x="460" y="52" text-anchor="middle" font-size="12" fill="var(--ink)">ढकें</text>
+</svg><figcaption>ढका हुआ, रखा आटा ढीला और नरम होता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>पानी आटे में फैलकर उसे पूरी तरह नरम कर देता है।</li><li>कसी हुई ग्लूटेन की डोरियाँ ढीली पड़ती हैं।</li><li>ढकने से ऊपर सूखी पपड़ी नहीं बनती।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>रखा हुआ आटा खिंचता है और ज़ोर से वापस नहीं सिकुड़ता।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>आटा खुला छोड़ देना। ढक्कन या गीला कपड़ा रखें।</li><li>गूँधते ही बेलने लगना। पहले रखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>एक लोई गूँधते ही बेलें और दूसरी 30 मिनट रखकर। देखें दोनों कैसे बेलती हैं।</p></div>
+<p class="remember">रखें, ढकें, फिर बेलें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-3.hi.html"><span class="dir">← पिछला</span><span class="ttl">गूँधना और ग्लूटेन</span></a>
+    <a class="next" href="dough-5.hi.html"><span class="dir">अगला →</span><span class="ttl">बेलना और आकार देना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

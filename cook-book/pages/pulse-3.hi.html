@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गर्मी और नरम होना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="pulse-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 8 · दालें और फलियाँ</span>गर्मी और नरम होना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.3</span>
+      <div class="eyebrow">🫘 अध्याय 8 · दालें और फलियाँ</div>
+      <h1>गर्मी और नरम होना</h1>
+      <p class="lede">गर्मी और पानी बनावट ढीली करते हैं, इसलिए समय दें।</p>
+    </header>
+    <div class="prose">
+<p class="key">गर्मी, भरपूर पानी और समय दालों को नरम करते हैं। राजमा को हमेशा अच्छी तरह उबालें और कभी कच्चा न खाएँ।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="दाल पकाने की समय-रेखा"><rect x="40" y="90" width="520" height="30" rx="6" fill="var(--card)" stroke="var(--ink-soft)"/><rect x="40" y="90" width="110" height="30" rx="6" fill="var(--hot)" opacity="0.5"/><rect x="150" y="90" width="410" height="30" rx="6" fill="var(--warm)" opacity="0.4"/><text x="95" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">तेज़ उबाल</text><text x="355" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">हल्की, लगातार आँच</text><text x="300" y="160" font-size="14" text-anchor="middle" fill="var(--ink)">दबाने पर नरम</text></svg><figcaption>पहले तेज़ उबाल, फिर नरम होने तक लगातार हल्की आँच।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गर्मी कोशिका की दीवारें ढीली करती है और स्टार्च फुलाती है।</li><li>बीजों को भरपूर पानी चाहिए, कम हो तो और डालें।</li><li>पहले उबाल के बाद हल्की आँच बराबर पकाती है। बहुत तेज़ उबाल छिलके फाड़ सकता है।</li><li>कच्चे या अधपके राजमा (kidney beans) में एक प्राकृतिक ज़हर होता है, जिसे अच्छी तरह उबालने से खत्म किया जा सकता है। उन्हें तेज़ और पूरा उबालें, जब तक अंदर तक नरम न हो जाएँ।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>दाल तब पकी है जब उँगलियों में आसानी से मसल जाए।</li><li>चॉक जैसा या कड़ा बीच नहीं बचना चाहिए।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>बर्तन का पानी सूखने देना। उपाय: पानी दाल से ऊपर रखें।</li><li>कड़ा राजमा परोसना। उपाय: पूरी तरह नरम होने तक और पकाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>हर 10 मिनट पर बर्तन से एक दाना निकालकर दबाएँ। देखें कब वह कड़े से चॉक जैसा और फिर मलाई जैसा होता है।</p></div>
+<p class="remember">पूरा नरम यानी पूरा पका।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">भिगोना क्यों फ़ायदेमंद है</span></a>
+    <a class="next" href="pulse-4.hi.html"><span class="dir">अगला →</span><span class="ttl">नमक, खटास और बनावट</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

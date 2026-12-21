@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तेल, पानी और छींटे · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="oil-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 3 · तेल और चिकनाई</span>तेल, पानी और छींटे</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">3.3</span>
+      <div class="eyebrow">🫒 अध्याय 3 · तेल और चिकनाई</div>
+      <h1>तेल, पानी और छींटे</h1>
+      <p class="lede">गीला खाना गर्म तेल को क्यों उछालता है।</p>
+    </header>
+    <div class="prose">
+
+<p class="key">गर्म तेल में पानी तुरंत भाप बनकर तेल को बाहर फेंकता है। खाने को पहले सुखा लें।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="पानी की बूँद गर्म तेल के नीचे जाती है और भाप बनकर फटती है, तेल उछलता है">
+<rect x="150" y="130" width="300" height="70" rx="8" fill="var(--warm)"/>
+<text x="300" y="190" font-size="14" text-anchor="middle" fill="var(--ink)">गर्म तेल ~180°C</text>
+<circle cx="300" cy="150" r="12" fill="var(--cool)"/>
+<text x="300" y="120" font-size="14" text-anchor="middle" fill="var(--ink)">पानी की बूँद डूबती है</text>
+<path d="M270 100 L240 60 M300 95 L300 55 M330 100 L360 60" stroke="var(--hot)" stroke-width="3" fill="none"/>
+<text x="300" y="35" font-size="14" text-anchor="middle" fill="var(--ink)">भाप फटती है, तेल उछलता है</text>
+</svg><figcaption>पानी तेल से भारी है, डूबता है और अचानक भाप बन जाता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul>
+<li>पानी तेल के नीचे डूबकर पल भर में उबल जाता है। भाप ज़ोर से फैलती है और तेल को बाहर धकेलती है।</li>
+<li>गीला खाना कुल मिलाकर तेल को ठंडा कर सकता है, फिर भी छींटे उड़ते हैं, क्योंकि धमाके छोटी जगहों पर होते हैं।</li>
+<li>सूखे मसाले गीली चीज़ों, जैसे धुले करी पत्ते या कटे टमाटर, से बहुत कम छींटे उड़ाते हैं।</li>
+</ul>
+<h2>कैसे पहचानें</h2>
+<ul>
+<li>खाना तेल में पड़ते ही तेज़ चटकने और फूटने की आवाज़।</li>
+<li>तेल का तापमान गिरता है, फिर धीरे-धीरे वापस आता है।</li>
+</ul>
+<h2>क्या न करें</h2>
+<ul>
+<li>गर्म तेल में गीले करी पत्ते या गीली सब्ज़ी न डालें: पहले पोंछकर सुखाएँ।</li>
+<li>ज़्यादा पानी वाला खाना एक साथ न डालें: धीरे-धीरे डालें, ढक्कन हाथ में रखें।</li>
+<li>तेल की आग पर पानी कभी न डालें। कड़ाही को ढक दें और आँच बंद करें।</li>
+</ul>
+<div class="try"><strong>करके देखें</strong><p>गुनगुने तेल में सूखे करी पत्ते डालें, फिर कुछ गीले पत्ते (दूर खड़े रहें, ढक्कन तैयार रखें)। छींटों की तुलना करें।</p></div>
+<p class="remember">खाना सुखाएँ, आँच कम करें, धीरे से डालें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="oil-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">तेल का तापमान</span></a>
+    <a class="next" href="oil-4.hi.html"><span class="dir">अगला →</span><span class="ttl">चिकनाई के प्रकार</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

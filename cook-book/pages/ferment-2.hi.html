@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>इडली-डोसा का घोल · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="ferment-2.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 10 · ख़मीर और फुलाव</span>इडली-डोसा का घोल</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.2</span>
+      <div class="eyebrow">🫧 अध्याय 10 · ख़मीर और फुलाव</div>
+      <h1>इडली-डोसा का घोल</h1>
+      <p class="lede">घोल में सूक्ष्मजीव एसिड और गैस बनाते हैं, इसलिए वह फूलता है और हल्का खट्टा हो जाता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">इडली-डोसा के घोल में सूक्ष्मजीव एसिड और गैस बनाते हैं। गैस घोल को फुलाती है और एसिड हल्की खटास देता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="ख़मीर उठने से पहले और बाद का घोल">
+<rect x="70" y="100" width="120" height="90" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="72" y="140" width="116" height="48" fill="var(--paper)" stroke="var(--line)"/>
+<text x="130" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">ताज़ा घोल</text>
+<text x="300" y="150" text-anchor="middle" font-size="26" fill="var(--ink)">→</text>
+<rect x="390" y="50" width="120" height="140" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="392" y="70" width="116" height="118" fill="var(--paper)" stroke="var(--line)"/>
+<circle cx="420" cy="100" r="6" fill="var(--cool)"/><circle cx="460" cy="120" r="8" fill="var(--cool)"/><circle cx="440" cy="155" r="5" fill="var(--cool)"/><circle cx="485" cy="90" r="5" fill="var(--cool)"/>
+<text x="450" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">फूला, बुलबुलेदार घोल</text>
+</svg><figcaption>ख़मीर उठा घोल फैलता है और बुलबुलों से भर जाता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>सूक्ष्मजीव चावल और दाल की शक्कर व स्टार्च पर काम करते हैं।</li><li>गाढ़े घोल में गैस फँस जाती है, इसलिए वह फूल जाता है।</li><li>गाढ़ापन ज़रूरी है: बहुत पतला हो तो गैस निकल जाती है, बहुत गाढ़ा हो तो सूक्ष्मजीव और गैस धीरे चलते हैं।</li><li>गर्माहट से काम तेज़ होता है; साफ़ बर्तन इसे सुरक्षित रखते हैं।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>घोल फूल गया है और बुलबुलेदार दिखता है।</li><li>भली-सी, हल्की खट्टी महक।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>बर्तन ऊपर तक भर देना। फूलने की जगह छोड़ें।</li><li>बिना धुली मिक्सी या बर्तन। इस्तेमाल से पहले अच्छे से धोएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>बर्तन पर घोल के स्तर का निशान लगाएँ। हर 2 घंटे में देखें कि कितना फूला।</p></div>
+<p class="remember">अच्छा घोल फूलता है, बुलबुले बनाता है और भली-सी खटास की महक देता है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-1.hi.html"><span class="dir">← पिछला</span><span class="ttl">ख़मीर उठना क्या है</span></a>
+    <a class="next" href="ferment-3.hi.html"><span class="dir">अगला →</span><span class="ttl">तापमान और समय</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

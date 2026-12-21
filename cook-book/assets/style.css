@@ -534,3 +534,30 @@ a:focus-visible, button:focus-visible {
 .chap li a { display: flex; gap: .6rem; padding: .2rem 0; color: var(--ink); text-decoration: none; }
 .chap li a:hover { color: var(--accent); }
 .chap li .n { font-family: var(--sans); font-size: .75rem; color: var(--ink-faint); min-width: 2.2rem; }
+
+/* ---- language toggle -------------------------------------------------------- */
+.lang-toggle { position: fixed; top: 11px; right: 62px; z-index: 70; height: 2.5rem; min-width: 2.5rem; padding: 0 .7rem;
+  border-radius: 1.25rem; display: grid; place-items: center; font-family: var(--sans); font-size: .85rem; font-weight: 700;
+  color: var(--ink); text-decoration: none; background: var(--card); border: 1px solid var(--line); box-shadow: 0 4px 14px -6px rgba(0,0,0,.35); }
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---- sidebar: collapsible chapters, current one highlighted -------------------- */
+details.toc__group { margin-top: .9rem; }
+details.toc__group > summary.toc__label { cursor: pointer; list-style: none; display: flex; gap: .4rem; align-items: baseline; }
+details.toc__group > summary.toc__label::-webkit-details-marker { display: none; }
+details.toc__group > summary.toc__label::after { content: "+"; margin-left: auto; color: var(--ink-faint); }
+details.toc__group[open] > summary.toc__label::after { content: "−"; }
+details.toc__group > summary.toc__label:hover { color: var(--ink); }
+details.toc__group.is-current { background: var(--accent-tint); border-radius: 10px; padding: .5rem .6rem; margin-left: -.6rem; margin-right: -.6rem; }
+details.toc__group.is-current > summary.toc__label { color: var(--accent); font-weight: 700; }
+.toc a.toc__item[aria-current="page"] { background: var(--card); border-radius: 6px; padding-left: .55rem; box-shadow: inset 3px 0 0 var(--accent); }
+
+/* ---- Hindi: Devanagari-capable fonts (system fallbacks, nothing to download) -- */
+html[lang="hi"] { --serif: 'Newsreader', 'Nirmala UI', 'Noto Serif Devanagari', 'Mangal', serif;
+  --display: 'Fraunces', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', serif;
+  --sans: 'Space Mono', 'Nirmala UI', 'Noto Sans Devanagari', monospace; }
+html[lang="hi"] .prose, html[lang="hi"] .page-head .lede { line-height: 1.8; }
+html[lang="hi"] .toc__label, html[lang="hi"] .eyebrow, html[lang="hi"] .chap__ey, html[lang="hi"] .band__head { letter-spacing: .02em; }
+html[lang="hi"] .prose .remember::before { content: "★ याद रखें — "; }
+html[lang="hi"] .prose .fig svg, html[lang="hi"] .chap__fig svg { font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif; }
+html[lang="hi"] .page-head h1, html[lang="hi"] .cover h1 { line-height: 1.3; }

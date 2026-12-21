@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>टुकड़ों का आकार पकने को कैसे बदलता है · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="veg-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 4 · सब्ज़ियाँ</span>टुकड़ों का आकार पकने को कैसे बदलता है</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">4.3</span>
+      <div class="eyebrow">🥕 अध्याय 4 · सब्ज़ियाँ</div>
+      <h1>टुकड़ों का आकार पकने को कैसे बदलता है</h1>
+      <p class="lede">छोटे टुकड़े जल्दी पकते हैं।</p>
+    </header>
+    <div class="prose">
+<p class="key">गरमी बाहर से अंदर जाती है, इसलिए छोटे टुकड़ों का बीच जल्दी गरम होता है। काटना भी पकाने का एक औज़ार है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="बड़े और छोटे टुकड़े और बीच तक गरमी की दूरी">
+<rect x="60" y="40" width="200" height="120" fill="var(--warm)" stroke="var(--ink)"/><line x1="60" y1="100" x2="160" y2="100" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="100" r="5" fill="var(--hot)"/>
+<text x="160" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">बड़ा: अंदर का रास्ता लंबा</text>
+<rect x="380" y="70" width="80" height="60" fill="var(--warm)" stroke="var(--ink)"/><line x1="380" y1="100" x2="420" y2="100" stroke="var(--ink)" stroke-width="3"/><circle cx="420" cy="100" r="5" fill="var(--hot)"/>
+<text x="420" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">छोटा: अंदर का रास्ता छोटा</text></svg><figcaption>बीच तक कम दूरी यानी जल्दी पकना।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>छोटे टुकड़े: बीच सतह के पास होता है, इसलिए जल्दी पकते हैं।</li><li>छोटे टुकड़ों में तेल, मसाले और गरमी के लिए ज़्यादा सतह भी होती है।</li><li>इसलिए वे पानी जल्दी छोड़ते हैं, जल्दी भूरे होते हैं, स्वाद जल्दी सोखते हैं, और जल्दी ज़्यादा भी पक जाते हैं।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>आलू के बड़े टुकड़े: बाहर से भूरे, अंदर से कच्चे।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>"सब एक जैसे कटें?" मत पूछिए। पूछिए "हर सब्ज़ी कैसी बननी चाहिए?" देर से पकने वाली सब्ज़ियाँ (आलू, गाजर) छोटी काटें; मटर साबुत रखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>एक आलू को एक बड़े टुकड़े, चार मध्यम और कई छोटे टुकड़ों में काटें। साथ पकाएँ और देखें कौन पहले नरम होता है।</p></div>
+<p class="remember">टुकड़े का आकार पकने की रफ़्तार तय करता है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="veg-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">सब्ज़ियाँ नरम क्यों हो जाती हैं</span></a>
+    <a class="next" href="veg-4.hi.html"><span class="dir">अगला →</span><span class="ttl">कुछ सब्ज़ियाँ जल्दी क्यों पकती हैं</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

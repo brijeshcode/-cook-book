@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>भिगोना क्यों फ़ायदेमंद है · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="pulse-2.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 8 · दालें और फलियाँ</span>भिगोना क्यों फ़ायदेमंद है</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8.2</span>
+      <div class="eyebrow">🫘 अध्याय 8 · दालें और फलियाँ</div>
+      <h1>भिगोना क्यों फ़ायदेमंद है</h1>
+      <p class="lede">पानी बीज में उतरता है, इसलिए वह जल्दी और बराबर पकता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">भिगोने से सूखे बीज में गर्मी आने से पहले पानी घुस जाता है। नतीजा: कम समय में पकना और बराबर नरमी।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="सूखा और भिगोया हुआ राजमा"><rect x="60" y="50" width="120" height="100" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="120" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">सूखा</text><line x1="200" y1="100" x2="380" y2="100" stroke="var(--ink)" stroke-width="2"/><polygon points="380,100 371,95 371,105" fill="var(--ink)"/><text x="290" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">पानी 6-12 घंटे</text><ellipse cx="480" cy="100" rx="75" ry="55" fill="var(--cool)" opacity="0.4" stroke="var(--ink)" stroke-width="2"/><text x="480" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">फूला हुआ</text><text x="300" y="200" font-size="14" text-anchor="middle" fill="var(--ink)">बड़ा, नरम, जल्दी पकता है</text></svg><figcaption>भिगोने से बीज फूलता है, इसलिए बीच कड़ा नहीं रहता।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>सूखे बीज छिलके से पानी सोखते हैं, फूलते हैं और उनका स्टार्च नरम होता है।</li><li>पहले से पानी सोखे बीज बराबर पकते हैं, बीच में कड़ापन कम रहता है।</li><li>पुरानी दालें ज़्यादा सूखी होती हैं और भिगोने के बाद भी देर से नरम होती हैं।</li><li>भिगोने का पानी कुछ स्टार्च और धूल ले लेता है। उसे फेंक दें और दाल धो लें।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>भिगोया राजमा या छोले मोटे और लगभग दोगुने हो जाते हैं।</li><li>भिगोया दाना काटें: रंग बीच तक एक जैसा होना चाहिए।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>गर्म कमरे में बहुत देर भिगोना। उपाय: ठंडी जगह भिगोएँ या गर्मी में फ्रिज में रखें।</li><li>बिना सोचे भिगोने वाले पानी में ही पकाना। उपाय: पानी निकालें, दाल धोएँ, ताज़ा पानी डालें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>आधा कप छोले रात भर भिगोएँ और आधा कप सूखा रखें। दोनों को अलग बर्तन में पकाएँ और नरम होने का समय लिखें।</p></div>
+<p class="remember">भिगोएँ, पानी निकालें, धोएँ, फिर पकाएँ।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-1.hi.html"><span class="dir">← पिछला</span><span class="ttl">दालें क्या हैं?</span></a>
+    <a class="next" href="pulse-3.hi.html"><span class="dir">अगला →</span><span class="ttl">गर्मी और नरम होना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

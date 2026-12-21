@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पनीर बनाना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dairy-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 9 · डेयरी और प्लांट विकल्प</span>पनीर बनाना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">9.3</span>
+      <div class="eyebrow">🥛 अध्याय 9 · डेयरी और प्लांट विकल्प</div>
+      <h1>पनीर बनाना</h1>
+      <p class="lede">गर्म दूध, थोड़ी खटाई, फिर छानना और दबाना।</p>
+    </header>
+    <div class="prose">
+<p class="key">गर्म दूध में खटाई धीरे-धीरे डालें, जब तक छेना अलग न हो जाए। कितना दबाते हैं, उससे पनीर की सख़्ती तय होती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="पनीर के चरण"><rect x="30" y="60" width="110" height="70" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="85" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">दूध गर्म करें</text><line x1="145" y1="95" x2="185" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="185,95 176,90 176,100" fill="var(--ink)"/><rect x="190" y="60" width="110" height="70" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="245" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">खटाई डालें</text><line x1="305" y1="95" x2="345" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="345,95 336,90 336,100" fill="var(--ink)"/><rect x="350" y="60" width="110" height="70" rx="8" fill="var(--veg)" opacity="0.35" stroke="var(--ink-soft)"/><text x="405" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">छानें</text><line x1="465" y1="95" x2="495" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="495,95 486,90 486,100" fill="var(--ink)"/><rect x="500" y="60" width="80" height="70" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="540" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">दबाएँ</text></svg><figcaption>गर्म करें, फाड़ें, छानें, दबाएँ।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गर्म दूध में थोड़ी खटाई से छेना और पानी अलग हो जाते हैं।</li><li>ज़्यादा खटाई से पनीर खट्टा और सख़्त हो जाता है।</li><li>दबाने से पानी निकलता है। जितना ज़्यादा दबाएँ, उतना सख़्त टुकड़ा बनता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>नरम, भुरभुरा छेना: हल्का दबाया है। सख़्त, कटने लायक टुकड़ा: ज़्यादा देर दबाया है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>बहुत ज़्यादा नींबू। उपाय: धीरे-धीरे डालें और पानी साफ़ होते ही रुक जाएँ।</li><li>धोना छोड़ देना। उपाय: खटास हटाने के लिए छेने को हल्का धो लें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>दो बार पनीर बनाएँ। एक को 15 मिनट और दूसरे को एक घंटा दबाएँ। सख़्ती की तुलना करें और दोनों के टुकड़े काटें।</p></div>
+<p class="remember">जितना ज़्यादा दबाया, उतना सख़्त पनीर।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dairy-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">प्रोटीन और फटना</span></a>
+    <a class="next" href="dairy-4.hi.html"><span class="dir">अगला →</span><span class="ttl">दही</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

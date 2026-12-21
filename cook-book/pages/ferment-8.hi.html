@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>घोल की गड़बड़ी सुधारना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="ferment-8.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 10 · ख़मीर और फुलाव</span>घोल की गड़बड़ी सुधारना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.8</span>
+      <div class="eyebrow">🫧 अध्याय 10 · ख़मीर और फुलाव</div>
+      <h1>घोल की गड़बड़ी सुधारना</h1>
+      <p class="lede">समस्या को उसके संभावित कारण से मिलाएँ।</p>
+    </header>
+    <div class="prose">
+<p class="key">घोल की ज़्यादातर समस्याएँ तापमान, समय, गाढ़ेपन, पिसाई या पानी की मात्रा से आती हैं।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="समस्या और कारण की तालिका">
+<rect x="30" y="20" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="45" font-size="14" fill="var(--ink)">फूला नहीं → ठंड, कमज़ोर जामन, बहुत गाढ़ा</text>
+<rect x="30" y="65" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="90" font-size="14" fill="var(--ink)">बहुत खट्टा → बहुत देर या बहुत गर्मी</text>
+<rect x="30" y="110" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="135" font-size="14" fill="var(--ink)">बनावट ख़राब → पिसाई, पानी, अनाज की क्वालिटी</text>
+<rect x="30" y="155" width="540" height="40" fill="var(--card)" stroke="var(--spice)" stroke-width="2"/><text x="50" y="180" font-size="14" fill="var(--ink)">फफूँद, अजीब रंग, सड़ी महक → फेंक दें</text>
+</svg><figcaption>घोल की आम समस्याएँ और उनके कारण।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>फूला नहीं: कम तापमान, कमज़ोर जामन या बहुत गाढ़ा घोल।</li><li>बहुत खट्टा: बहुत देर या बहुत गर्मी में ख़मीर उठा।</li><li>बनावट ख़राब: पिसाई, पानी का अनुपात, अनाज की क्वालिटी या ख़मीर।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>अजीब रंग, फफूँद या सड़ी महक मतलब घोल ख़राब हो गया है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>जाँचने के लिए ख़राब घोल चखना। उसे फेंक दें।</li><li>एक साथ कई चीज़ें बदलना। एक बदलें और नतीजा देखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>हर बार के घोल का छोटा रिकॉर्ड रखें: तापमान, घंटे, पानी की मात्रा, नतीजा। अगली बार एक चीज़ सुधारें।</p></div>
+<p class="remember">फफूँद या सड़ी महक हो तो फेंक दें, कभी न चखें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-7.hi.html"><span class="dir">← पिछला</span><span class="ttl">बेकिंग पाउडर</span></a>
+    <a class="next" href="ferment-9.hi.html"><span class="dir">अगला →</span><span class="ttl">ख़मीर और खाने की सुरक्षा</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दोहराव और अभ्यास · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="sauce-10.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 12 · सॉस, ग्रेवी और इमल्शन</span>दोहराव और अभ्यास</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.10</span>
+      <div class="eyebrow">🍛 अध्याय 12 · सॉस, ग्रेवी और इमल्शन</div>
+      <h1>दोहराव और अभ्यास</h1>
+      <p class="lede">सॉस एक पूरा तंत्र है।</p>
+    </header>
+    <div class="prose">
+<p class="key">सॉस तरल, ठोस कण, चिकनाई, स्टार्च और आँच का एक तंत्र है। बदलने से पहले जानें कि बॉडी कहाँ से आती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 180" role="img" aria-label="गाढ़ा करने के दो तरीकों की तुलना">
+<rect x="40" y="30" width="230" height="100" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="155" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">सुखाकर गाढ़ा</text><text x="155" y="100" text-anchor="middle" font-size="13" fill="var(--ink-soft)">तेज़ स्वाद, गाढ़ा</text>
+<rect x="330" y="30" width="230" height="100" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="445" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">स्टार्च का घोल</text><text x="445" y="100" text-anchor="middle" font-size="13" fill="var(--ink-soft)">चमकदार, हल्का</text>
+<text x="300" y="85" text-anchor="middle" font-size="16" fill="var(--ink)">बनाम</text>
+</svg><figcaption>एक ही ग्रेवी, दो तरीके।</figcaption></figure>
+<h2>याद रखने की बातें</h2>
+<ul><li>बॉडी पिसी चीज़ों, मेवों, दूध-दही, स्टार्च, पानी सुखाने और कणों से आती है।</li><li>स्वाद के लिए सुखाएँ, जल्दी के लिए स्टार्च से गाढ़ा करें।</li><li>दही और मेवों के साथ आँच धीमी रखें।</li><li>गाढ़ापन धीरे-धीरे ठीक करें और दोबारा चखें।</li></ul>
+<div class="try"><strong>अभ्यास</strong><p>सादी टमाटर-प्याज़ की ग्रेवी बनाकर दो हिस्सों में बाँटें। एक को सुखाकर और दूसरी को थोड़े स्टार्च के घोल से गाढ़ा करें। स्वाद, चमक और बनावट की तुलना करें।</p></div>
+<p class="remember">तंत्र को समझें, फिर एक बार में एक ही चीज़ बदलें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-9.hi.html"><span class="dir">← पिछला</span><span class="ttl">ग्रेवी की परतें</span></a>
+    <a class="next" href="flavour-1.hi.html"><span class="dir">अगला →</span><span class="ttl">स्वाद के आयाम</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

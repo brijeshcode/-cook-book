@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>रिडक्शन (गाढ़ा करना) · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="sauce-2.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 12 · सॉस, ग्रेवी और इमल्शन</span>रिडक्शन (गाढ़ा करना)</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.2</span>
+      <div class="eyebrow">🍛 अध्याय 12 · सॉस, ग्रेवी और इमल्शन</div>
+      <h1>रिडक्शन (गाढ़ा करना)</h1>
+      <p class="lede">पानी उबालकर सुखाने से ग्रेवी गाढ़ी होती है।</p>
+    </header>
+    <div class="prose">
+<p class="key">पानी भाप बनकर उड़ता है तो बची चीज़ ज़्यादा गाढ़ी और तेज़ हो जाती है। स्वाद और नमक भी गाढ़े हो जाते हैं।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="संकरे और चौड़े बर्तन में भाप बनने की तुलना">
+<rect x="60" y="90" width="120" height="90" fill="var(--card)" stroke="var(--ink)"/><rect x="61" y="110" width="118" height="69" fill="var(--cool)"/>
+<text x="120" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">संकरा: धीमा</text>
+<path d="M120 80 L120 40 M105 55 L120 40 L135 55" stroke="var(--ink-soft)" stroke-width="2" fill="none"/>
+<rect x="290" y="130" width="260" height="50" fill="var(--card)" stroke="var(--ink)"/><rect x="291" y="150" width="258" height="29" fill="var(--cool)"/>
+<text x="420" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">चौड़ा: तेज़</text>
+<path d="M330 120 L330 60 M315 75 L330 60 L345 75 M420 120 L420 60 M405 75 L420 60 L435 75 M510 120 L510 60 M495 75 L510 60 L525 75" stroke="var(--ink-soft)" stroke-width="2" fill="none"/>
+</svg><figcaption>सतह जितनी बड़ी, भाप उतनी तेज़।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>भाप उड़ जाती है, पर नमक, चीनी और स्वाद के कण रह जाते हैं।</li><li>चौड़े बर्तन में सतह ज़्यादा होती है, इसलिए पानी जल्दी सूखता है।</li><li>गाढ़ी होने पर ग्रेवी ज़्यादा नमकीन और तेज़ स्वाद की हो जाती है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>ग्रेवी कलछी की पीठ पर चिपकती है।</li><li>कलछी से कड़ाही में खींची लकीर कुछ पल खुली रहती है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>गाढ़ा करने से पहले पूरा नमक न डालें। हल्का नमक डालें, आख़िर में ठीक करें।</li><li>छोड़कर न जाएँ। गाढ़ी ग्रेवी चिपककर जल जाती है, इसलिए आख़िर में बार-बार चलाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>दो कप टमाटर की प्यूरी को 5 मिनट उबालें: एक संकरे और एक चौड़े बर्तन में। गाढ़ापन और नमकीनपन देखें।</p></div>
+<p class="remember">गाढ़ा करने से सब कुछ तेज़ हो जाता है, नमक भी।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-1.hi.html"><span class="dir">← पिछला</span><span class="ttl">ग्रेवी में बॉडी कहाँ से आती है</span></a>
+    <a class="next" href="sauce-3.hi.html"><span class="dir">अगला →</span><span class="ttl">पिसी हुई सामग्री</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

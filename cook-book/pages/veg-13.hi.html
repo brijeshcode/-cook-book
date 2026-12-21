@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सब्ज़ियाँ जलती क्यों हैं · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="veg-13.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 4 · सब्ज़ियाँ</span>सब्ज़ियाँ जलती क्यों हैं</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">4.13</span>
+      <div class="eyebrow">🥕 अध्याय 4 · सब्ज़ियाँ</div>
+      <h1>सब्ज़ियाँ जलती क्यों हैं</h1>
+      <p class="lede">पानी ख़त्म होते ही तापमान अचानक बढ़ता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">पानी सतह को बहुत गरम होने से रोकता है। ख़त्म होते ही सतह तेज़ी से गरम होकर जल जाती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 210" role="img" aria-label="पानी ख़त्म होने पर तापमान कम रहकर फिर बढ़ता है">
+<line x1="60" y1="170" x2="560" y2="170" stroke="var(--ink)"/><line x1="60" y1="170" x2="60" y2="20" stroke="var(--ink)"/>
+<polyline points="60,150 250,140 330,120 400,70 460,35" fill="none" stroke="var(--hot)" stroke-width="4"/>
+<text x="150" y="125" text-anchor="middle" font-size="14" fill="var(--cool)">गीली: तापमान स्थिर</text><text x="560" y="95" text-anchor="end" font-size="14" fill="var(--char)">सूखी: जल्दी जलती है</text>
+<text x="310" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">समय</text></svg><figcaption>पानी ख़त्म होने के बाद तापमान तेज़ी से चढ़ता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गरमी पानी उड़ाने में लगती है, इसलिए सतह लगभग उबाल के तापमान पर रहती है।</li><li>पानी ख़त्म होते ही गरमी सतह का तापमान तेज़ी से बढ़ाती है।</li><li>भूरे से गहरा भूरा और फिर काला होने में कम समय लगता है, ख़ासकर गरम तेल में।</li><li>चलाने से टुकड़े घूमते हैं और गरमी फैलती है। बहुत चलाने से भूरापन रुकता है; बहुत कम चलाने से कुछ जगह जल जाती है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>छन-छन की आवाज़ तेज़ और सूखी हो जाए: अब ध्यान से देखें।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>कड़ाही सूखते ही वहाँ से न हटें। आँच धीमी करें और चलाएँ।</li><li>जलने की महक को पानी डालकर ठीक करने की कोशिश न करें। बिना जला हिस्सा नई कड़ाही में निकाल लें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>थोड़े तेल में आलू के टुकड़े तलें और आवाज़ सुनें। नमी से सुनहरे और फिर गहरे रंग तक आवाज़ और रंग देखें।</p></div>
+<p class="remember">आवाज़ बताती है कि कितना पानी बचा है। सूखा मतलब ख़तरा।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="veg-12.hi.html"><span class="dir">← पिछला</span><span class="ttl">कुछ सब्ज़ियाँ मसाला क्यों सोखती हैं</span></a>
+    <a class="next" href="spice-1.hi.html"><span class="dir">अगला →</span><span class="ttl">मसाला और गरम तेल</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>टेक्सचर की गड़बड़ी सुधारें · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="texture-8.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 14 · टेक्सचर और माउथफील</span>टेक्सचर की गड़बड़ी सुधारें</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">14.8</span>
+      <div class="eyebrow">🍘 अध्याय 14 · टेक्सचर और माउथफील</div>
+      <h1>टेक्सचर की गड़बड़ी सुधारें</h1>
+      <p class="lede">पहले कारण खोजें, फिर टेक्सचर ठीक करें।</p>
+    </header>
+    <div class="prose">
+<p class="key">गड़बड़ी को उसके कारण से मिलाएँ। ज़्यादातर टेक्सचर की समस्या समय, पानी या आँच से आती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="समस्या और उसका हल"><g font-size="14" fill="var(--ink)"><rect x="20" y="15" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="40" text-anchor="middle">गला हुआ</text><text x="170" y="40">कम समय व पानी, बड़े टुकड़े</text><rect x="20" y="65" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="90" text-anchor="middle">रबड़ जैसा</text><text x="170" y="90">कम पकाएँ, आटे को आराम दें</text><rect x="20" y="115" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="140" text-anchor="middle">पनीला</text><text x="170" y="140">पानी घटाएँ, छान लें</text><rect x="20" y="165" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="190" text-anchor="middle">तैलीय</text><text x="170" y="190">कम तेल, सही आँच, तेल निकालें</text></g></svg><figcaption>टेक्सचर की आम समस्याएँ और उनके हल।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गला हुआ: समय या पानी ज़्यादा, या टुकड़े बहुत छोटे। कम पकाएँ, कम पानी डालें, बड़ा काटें।</li><li>रबड़ जैसा: प्रोटीन ज़्यादा पका या आटा ज़्यादा गूँधा। कम पकाएँ, आटे को आराम दें।</li><li>पनीला: पानी ज़्यादा। खुला उबालें या छान लें।</li><li>तैलीय: तेल ज़्यादा, आँच कम या तेल निकाला नहीं। कम तेल लें, अच्छे से गरम करें, तेल निकालें।</li><li>किरकिरा: भिगोएँ, पकाएँ, पीसें और छानें।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>खाकर और दबाकर देखें। बहुत नरम, सख़्त, ढीला या तैलीय तो नहीं?</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>एक साथ कई चीज़ें बदलना। एक बदलें और नतीजा लिखें।</li><li>हर चीज़ ठीक करने के लिए पानी डालना। अक्सर कम पानी बेहतर होता है।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>कोई एक बिगड़ी डिश चुनें। टेक्सचर की समस्या का नाम लें, एक चीज़ बदलें और दोबारा बनाएँ।</p></div>
+<p class="remember">समस्या का नाम लें, कारण खोजें, एक चीज़ बदलें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="texture-7.hi.html"><span class="dir">← पिछला</span><span class="ttl">अलग-अलग टेक्सचर का मेल</span></a>
+    <a class="next" href="texture-9.hi.html"><span class="dir">अगला →</span><span class="ttl">दोहराव और अभ्यास</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

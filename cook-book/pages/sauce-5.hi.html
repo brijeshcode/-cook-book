@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>इमल्शन · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="sauce-5.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 12 · सॉस, ग्रेवी और इमल्शन</span>इमल्शन</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.5</span>
+      <div class="eyebrow">🍛 अध्याय 12 · सॉस, ग्रेवी और इमल्शन</div>
+      <h1>इमल्शन</h1>
+      <p class="lede">तेल और पानी बूँदों के रूप में साथ टिके रहते हैं।</p>
+    </header>
+    <div class="prose">
+<p class="key">इमल्शन (emulsion) में एक तरल की बहुत छोटी बूँदें दूसरे तरल में फैली होती हैं, जैसे पानी में तेल। इमल्सीफ़ायर उन्हें अलग होने से रोकते हैं।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="अलग हुए और इमल्शन बने तेल-पानी की तुलना">
+<rect x="50" y="30" width="200" height="120" fill="var(--cool)" stroke="var(--ink)"/><rect x="50" y="30" width="200" height="40" fill="var(--warm)"/>
+<text x="150" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">अलग-अलग</text>
+<rect x="350" y="30" width="200" height="120" fill="var(--cool)" stroke="var(--ink)"/>
+<circle cx="390" cy="60" r="8" fill="var(--warm)"/><circle cx="440" cy="90" r="8" fill="var(--warm)"/><circle cx="500" cy="55" r="8" fill="var(--warm)"/><circle cx="410" cy="120" r="8" fill="var(--warm)"/><circle cx="500" cy="115" r="8" fill="var(--warm)"/><circle cx="465" cy="130" r="8" fill="var(--warm)"/>
+<text x="450" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">इमल्शन</text>
+</svg><figcaption>पानी में बिखरी तेल की बूँदें।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>चलाने या पीसने से तेल छोटी-छोटी बूँदों में टूट जाता है।</li><li>मदद के बिना बूँदें आपस में जुड़कर फिर ऊपर आ जाती हैं।</li><li>इमल्सीफ़ायर तेल और पानी के बीच बैठते हैं। जैसे दूध और दही का प्रोटीन, और प्याज़ व मेवों के पेस्ट के तत्व।</li><li>कुछ इमल्शन थोड़ी देर के होते हैं, जैसे पानी में डाला तड़का। कुछ टिकाऊ होते हैं, जैसे मलाईदार पनीर की ग्रेवी।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>टिकाऊ ग्रेवी एक-सी और चमकदार दिखती है।</li><li>टूटी ग्रेवी में ऊपर तेल जमा दिखता है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>तेल या गर्म तरल एक साथ न डालें। चलाते हुए धीरे-धीरे डालें।</li><li>तेज़ उबाल न दें, इससे इमल्शन टूट सकता है।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>जार में तेल और पानी हिलाएँ और अलग होते देखें। फिर एक चम्मच दही डालकर दोहराएँ और तुलना करें।</p></div>
+<p class="remember">इमल्सीफ़ायर और हल्का चलाना तेल-पानी को साथ रखते हैं।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-4.hi.html"><span class="dir">← पिछला</span><span class="ttl">स्टार्च से गाढ़ा करना</span></a>
+    <a class="next" href="sauce-6.hi.html"><span class="dir">अगला →</span><span class="ttl">दही वाली ग्रेवी</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

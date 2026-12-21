@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>उमामी · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="flavour-7.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 13 · स्वाद संतुलन और नमक-मसाला</span>उमामी</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.7</span>
+      <div class="eyebrow">⚖️ अध्याय 13 · स्वाद संतुलन और नमक-मसाला</div>
+      <h1>उमामी</h1>
+      <p class="lede">खाने की गहरी, नमकीन-सी लज़्ज़त।</p>
+    </header>
+    <div class="prose">
+<p class="key">उमामी (umami) ग्लूटामेट और कुछ न्यूक्लियोटाइड से आने वाला गहरा, लज़ीज़ स्वाद है। इसे ज़्यादा मसाले से नहीं, सामग्री और तरीके से बनाएँ।</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="उमामी से भरपूर चीज़ें">
+<circle cx="300" cy="95" r="40" fill="var(--hot)"/><text x="300" y="100" text-anchor="middle" font-size="15" fill="var(--ink)">उमामी</text>
+<rect x="30" y="30" width="130" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="95" y="54" text-anchor="middle" font-size="14" fill="var(--ink)">पका टमाटर</text>
+<rect x="30" y="125" width="130" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="95" y="149" text-anchor="middle" font-size="14" fill="var(--ink)">मशरूम</text>
+<rect x="440" y="30" width="140" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="510" y="54" text-anchor="middle" font-size="14" fill="var(--ink)">खमीरी चीज़ें</text>
+<rect x="440" y="125" width="140" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="510" y="149" text-anchor="middle" font-size="14" fill="var(--ink)">पुराना चीज़</text>
+</svg><figcaption>गहरे स्वाद के आम स्रोत।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>ग्लूटामेट पके टमाटर, मशरूम, मटर और पुराने चीज़ में मिलता है।</li><li>इडली का घोल, दही और अचार जैसी खमीरी चीज़ों में यह ज़्यादा होता है।</li><li>प्याज़ और टमाटर को धीमे भूनने और सुनहरा करने से गहराई बनती है।</li><li>उमामी से नमक पूरा लगता है, इसलिए कम नमक काफ़ी होता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>नमक ठीक हो फिर भी पकवान पतला या खाली लगे तो उमामी की कमी हो सकती है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>खालीपन दूर करने के लिए और मिर्च-मसाला न डालें। एक पका टमाटर डालें या आधार को ज़्यादा देर पकाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>दाल एक बार अच्छे भुने पके टमाटर के साथ और एक बार उसके बिना बनाएँ। दोनों चखकर भरापन देखें।</p></div>
+<p class="remember">गहराई सामग्री और धीमी पकाई से आती है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-6.hi.html"><span class="dir">← पिछला</span><span class="ttl">तीखापन</span></a>
+    <a class="next" href="flavour-8.hi.html"><span class="dir">अगला →</span><span class="ttl">खुशबू और आख़िरी तड़का</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कड़वाहट · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="flavour-5.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 13 · स्वाद संतुलन और नमक-मसाला</span>कड़वाहट</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.5</span>
+      <div class="eyebrow">⚖️ अध्याय 13 · स्वाद संतुलन और नमक-मसाला</div>
+      <h1>कड़वाहट</h1>
+      <p class="lede">थोड़ी अच्छी है, जली हुई नहीं।</p>
+    </header>
+    <div class="prose">
+<p class="key">थोड़ी मात्रा में कड़वाहट स्वाद में गहराई लाती है। ज़्यादा भूनने से आई जली कड़वाहट गलती है, खूबी नहीं।</p>
+<figure class="fig"><svg viewBox="0 0 600 180" role="img" aria-label="अच्छी कड़वाहट और जली कड़वाहट की तुलना">
+<rect x="50" y="40" width="210" height="80" rx="8" fill="var(--veg)"/>
+<text x="155" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">अच्छी</text><text x="155" y="98" text-anchor="middle" font-size="13" fill="var(--ink)">मेथी, करेला, साग</text>
+<rect x="340" y="40" width="210" height="80" rx="8" fill="var(--char)"/>
+<text x="445" y="75" text-anchor="middle" font-size="15" fill="var(--paper)">बेकार</text><text x="445" y="98" text-anchor="middle" font-size="13" fill="var(--paper)">जला लहसुन, मसाले</text>
+</svg><figcaption>दो बिल्कुल अलग कड़वे स्वाद।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>मेथी, करेला और कुछ साग स्वभाव से कड़वे होते हैं, और यह पकवान का हिस्सा है।</li><li>जला लहसुन, मसाले या ज़्यादा भुना मसाला कसैला और तीखा लगता है।</li><li>चिकनाई, नमक और मिठास कड़वाहट को नरम करते हैं।</li><li>पतला करने से भी कड़वाहट फैलकर कम लगती है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>अच्छी कड़वाहट देर तक रहती है पर संतुलित लगती है।</li><li>जली कड़वाहट में धुएँ जैसी तीखी गंध होती है और मुँह में चिपकती है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>तड़का न जलाएँ। आँच धीमी करें, मसाले थोड़ी देर डालें और जल्दी आगे बढ़ें।</li><li>जले खाने को चीनी से छिपाने की कोशिश न करें। सच में जला हो तो दोबारा बनाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>मेथी के पत्ते सादे पकाएँ, फिर एक चम्मच में चुटकी नमक और थोड़ा गुड़ डालें। देखें कि कड़वाहट कैसे नरम होती है।</p></div>
+<p class="remember">थोड़ी कड़वाहट अच्छी है। जली कड़वाहट गलती है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-4.hi.html"><span class="dir">← पिछला</span><span class="ttl">मिठास</span></a>
+    <a class="next" href="flavour-6.hi.html"><span class="dir">अगला →</span><span class="ttl">तीखापन</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

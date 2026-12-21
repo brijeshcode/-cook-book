@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>आँच क्या है? · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="heat">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="heat-1.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 1 · आँच</span>आँच क्या है?</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">1.1</span>
+      <div class="eyebrow">🔥 अध्याय 1 · आँच</div>
+      <h1>आँच क्या है?</h1>
+      <p class="lede">आँच यानी गर्म से ठंडे की ओर जाती ऊर्जा।</p>
+    </header>
+    <div class="prose">
+<p class="key">आँच वह ऊर्जा है जो गर्म चीज़ से ठंडी चीज़ की ओर जाती है। लौ खाने को सीधे नहीं छूती। ऊर्जा एक कड़ी से होकर पहुँचती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="लौ से कड़ाही, तेल और प्याज़ तक आँच की कड़ी">
+<g font-size="15" text-anchor="middle" fill="var(--paper)">
+<rect x="10" y="60" width="110" height="60" rx="10" fill="var(--spice)"/><text x="65" y="96">लौ</text>
+<rect x="165" y="60" width="110" height="60" rx="10" fill="var(--hot)"/><text x="220" y="96">कड़ाही</text>
+<rect x="320" y="60" width="110" height="60" rx="10" fill="var(--warm)"/><text x="375" y="96" fill="var(--ink)">तेल</text>
+<rect x="475" y="60" width="110" height="60" rx="10" fill="var(--veg)"/><text x="530" y="96">प्याज़</text>
+</g>
+<g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M122 90h40M277 90h40M432 90h40"/></g>
+<g fill="var(--ink)"><polygon points="162,84 174,90 162,96"/><polygon points="317,84 329,90 317,96"/><polygon points="472,84 484,90 472,96"/></g>
+<text x="300" y="160" text-anchor="middle" font-size="14" fill="var(--ink-soft)">ऊर्जा गर्म से ठंडे की ओर, कदम दर कदम</text>
+</svg><figcaption>लौ, कड़ाही, तेल, प्याज़: हर कदम ऊर्जा आगे बढ़ाता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li><strong>कंडक्शन (सीधा संपर्क):</strong> कड़ाही से प्याज़ तक। तलने, तवे की रोटी और पराठे में यही काम करता है।</li><li><strong>कन्वेक्शन (बहाव):</strong> बहता पानी या हवा। उबलती दाल में गर्म पानी ऊपर उठता है और ठंडा नीचे जाता है, इसलिए आँच घूमती रहती है।</li><li><strong>रेडिएशन (विकिरण):</strong> अदृश्य तरंगों की आँच। गर्म तवे को छुए बिना भी पास में गर्मी महसूस होती है।</li><li>इसीलिए कड़ाही का इतना महत्व है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>गर्म तवे के ऊपर हाथ रखें: यह रेडिएशन है।</li><li>दाल को उबलते देखें: कन्वेक्शन से वह घूमती दिखती है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>यह न मानें कि लौ खाना पकाती है। कड़ाही और उसके अंदर की चीज़ें भी देखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>खाली कड़ाही को एक मिनट गर्म करें, फिर थोड़ा तेल डालें। देखिए वह कैसे पतला होकर चमकता है। यही कड़ाही से तेल में जाती ऊर्जा है।</p></div>
+<p class="remember">लौ, फिर कड़ाही, फिर तेल या पानी, फिर खाना।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="blueprint.hi.html"><span class="dir">← पिछला</span><span class="ttl">कोर्स का नक्शा</span></a>
+    <a class="next" href="heat-2.hi.html"><span class="dir">अगला →</span><span class="ttl">लौ तापमान नहीं है</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

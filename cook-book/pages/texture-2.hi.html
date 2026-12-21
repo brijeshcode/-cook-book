@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कुरकुरापन · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="texture-2.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 14 · टेक्सचर और माउथफील</span>कुरकुरापन</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">14.2</span>
+      <div class="eyebrow">🍘 अध्याय 14 · टेक्सचर और माउथफील</div>
+      <h1>कुरकुरापन</h1>
+      <p class="lede">कुरकुरा खाना सूखा और कड़क होता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">कुरकुरे खाने की बनावट सूखी और कड़क होती है, जो काटने पर टूटती है। सतह की नमी और फँसी भाप इसकी दुश्मन हैं।</p>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="खुली जाली पर कुरकुरा रहता है, ढकी प्लेट में नरम पड़ जाता है"><rect x="40" y="110" width="200" height="22" rx="4" fill="var(--warm)" stroke="var(--ink)"/><line x1="60" y1="140" x2="60" y2="190" stroke="var(--ink)" stroke-width="3"/><line x1="220" y1="140" x2="220" y2="190" stroke="var(--ink)" stroke-width="3"/><text x="140" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">खुली जाली: भाप निकलती है</text><text x="140" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">कुरकुरा रहता है</text><path d="M330 140 Q430 40 530 140 Z" fill="var(--card)" stroke="var(--ink)"/><rect x="350" y="140" width="160" height="22" rx="4" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><path d="M380 130 q10 -15 0 -30 M430 130 q10 -15 0 -30 M480 130 q10 -15 0 -30" fill="none" stroke="var(--cool)" stroke-width="2"/><text x="430" y="30" text-anchor="middle" font-size="14" fill="var(--ink)">ढका: भाप फँसती है</text><text x="430" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">नरम पड़ जाता है</text></svg><figcaption>ढक्कन के नीचे फँसी भाप कुरकुरी परत को नरम कर देती है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>कुरकुरा यानी सूखा और कड़क; काटने पर टूट जाता है।</li><li>सतह का पानी भाप बनकर परत को नरम कर देता है।</li><li>गरम पकौड़े और समोसे भाप छोड़ते हैं। फँसी भाप से वे सीले हो जाते हैं।</li><li>सूखी, अच्छी भूरी परत ज़्यादा देर कुरकुरी रहती है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>आवाज़: साफ़ कुरकुर या कड़क की।</li><li>देखने में: सूखी, एक-सी भूरी सतह।</li><li>छूने पर: कड़क, मुड़ता नहीं।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>गरम तला खाना प्लेट में एक के ऊपर एक रखना। जाली या कागज़ पर निकालें।</li><li>गरम तले खाने को कसकर ढकना। खुला या हल्का ढका रखें।</li><li>तेल कम गरम होने से खाना तेल सोख लेता है। तेल गरम रखें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>दो पकौड़े तलें। एक जाली पर रखें, दूसरा बंद डिब्बे में। 10 मिनट बाद दोनों देखें।</p></div>
+<p class="remember">भाप निकलने दें तो कुरकुरा खाना कुरकुरा रहता है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="texture-1.hi.html"><span class="dir">← पिछला</span><span class="ttl">माउथफील</span></a>
+    <a class="next" href="texture-3.hi.html"><span class="dir">अगला →</span><span class="ttl">नरमी</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

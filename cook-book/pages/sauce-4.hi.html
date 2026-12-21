@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>स्टार्च से गाढ़ा करना · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="sauce-4.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 12 · सॉस, ग्रेवी और इमल्शन</span>स्टार्च से गाढ़ा करना</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.4</span>
+      <div class="eyebrow">🍛 अध्याय 12 · सॉस, ग्रेवी और इमल्शन</div>
+      <h1>स्टार्च से गाढ़ा करना</h1>
+      <p class="lede">स्टार्च पानी और गर्मी से फूलता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">स्टार्च के दाने पानी सोखकर गर्म होने पर फूलते हैं और तरल को गाढ़ा करते हैं। गाँठ से बचने के लिए पहले ठंडे पानी में घोलें।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="गर्मी से स्टार्च के दानों का फूलना">
+<circle cx="110" cy="100" r="14" fill="var(--warm)"/><circle cx="150" cy="80" r="14" fill="var(--warm)"/><circle cx="140" cy="125" r="14" fill="var(--warm)"/><circle cx="90" cy="135" r="14" fill="var(--warm)"/>
+<text x="120" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">ठंडा: छोटे दाने</text>
+<path d="M230 100 L350 100 M338 90 L350 100 L338 110" stroke="var(--ink)" stroke-width="2" fill="none"/>
+<text x="290" y="85" text-anchor="middle" font-size="14" fill="var(--hot)">गर्मी + पानी</text>
+<circle cx="430" cy="100" r="30" fill="var(--warm)"/><circle cx="500" cy="80" r="30" fill="var(--warm)"/><circle cx="490" cy="130" r="30" fill="var(--warm)"/>
+<text x="470" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">गर्म: फूले, गाढ़ा</text>
+</svg><figcaption>दाने फूलकर तरल में भर जाते हैं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>कॉर्नफ़्लोर, बेसन, आटा और चावल का आटा सब में स्टार्च होता है।</li><li>स्टार्च तभी ठीक से फूलता है जब वह गर्म और गीला हो।</li><li>सूखा स्टार्च गर्म तरल में डालें तो बाहर से गुठली बन जाती है।</li><li>गाढ़ापन एक-दो मिनट तक बढ़ता रहता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>ग्रेवी चमकदार हो जाती है और कलछी पर चढ़ती है।</li><li>कच्चा स्टार्च किरकिरा लगता है, इसलिए दो-तीन मिनट उबालें।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>सूखा आटा सीधे न डालें। पहले ठंडे पानी का घोल बनाएँ।</li><li>एक साथ न डालें। चलाते हुए धीरे-धीरे डालें, फिर इंतज़ार करें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>1 छोटा चम्मच कॉर्नफ़्लोर 2 बड़े चम्मच ठंडे पानी में घोलें। इसे एक कप उबलती पतली ग्रेवी में चलाते हुए डालें और जाँचने से पहले 2 मिनट रुकें।</p></div>
+<p class="remember">पहले घोल, फिर धीरे-धीरे डालें, और समय दें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-3.hi.html"><span class="dir">← पिछला</span><span class="ttl">पिसी हुई सामग्री</span></a>
+    <a class="next" href="sauce-5.hi.html"><span class="dir">अगला →</span><span class="ttl">इमल्शन</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

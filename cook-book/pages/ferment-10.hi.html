@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दोहराव और अभ्यास · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="ferment-10.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 10 · ख़मीर और फुलाव</span>दोहराव और अभ्यास</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">10.10</span>
+      <div class="eyebrow">🫧 अध्याय 10 · ख़मीर और फुलाव</div>
+      <h1>दोहराव और अभ्यास</h1>
+      <p class="lede">तापमान, समय, पानी और सफ़ाई को काबू में रखें।</p>
+    </header>
+    <div class="prose">
+<p class="key">ख़मीर में जीवित सूक्ष्मजीव काम करते हैं। फुलाव यानी गैस बनाना और रोकना। तापमान, समय, पानी की मात्रा और सफ़ाई को काबू में रखें।</p>
+<figure class="fig"><svg viewBox="0 0 600 180" role="img" aria-label="चार नियंत्रण">
+<rect x="30" y="50" width="120" height="70" rx="8" fill="var(--warm)"/><text x="90" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">तापमान</text>
+<rect x="170" y="50" width="120" height="70" rx="8" fill="var(--cool)"/><text x="230" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">समय</text>
+<rect x="310" y="50" width="120" height="70" rx="8" fill="var(--veg)"/><text x="370" y="92" text-anchor="middle" font-size="14" fill="var(--paper)">पानी</text>
+<rect x="450" y="50" width="120" height="70" rx="8" fill="var(--hot)"/><text x="510" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">सफ़ाई</text>
+</svg><figcaption>चार चीज़ें जो आपके हाथ में हैं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>सूक्ष्मजीव एसिड, गैस और ख़ुशबू बनाते हैं।</li><li>सोडा और पाउडर रासायनिक तरीके से गैस बनाते हैं।</li><li>भाप भी खाने को फुलाती है।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>इडली के घोल का छोटा हिस्सा ख़मीर उठने रखें। तय अंतराल पर मात्रा, महक और बनावट लिखें। ख़राब दिखने वाला घोल कभी न चखें।</p></div>
+<p class="remember">देखें, लिखें, और ख़राब हो तो फेंक दें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="ferment-9.hi.html"><span class="dir">← पिछला</span><span class="ttl">ख़मीर और खाने की सुरक्षा</span></a>
+    <a class="next" href="dough-1.hi.html"><span class="dir">अगला →</span><span class="ttl">आटा बनाम घोल</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

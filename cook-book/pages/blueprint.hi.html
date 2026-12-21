@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कोर्स का नक्शा · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="neutral">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="blueprint.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>परिचय</span>कोर्स का नक्शा</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">03</span>
+      <div class="eyebrow">परिचय</div>
+      <h1>कोर्स का नक्शा</h1>
+      <p class="lede">पंद्रह अध्याय, बुनियाद से शुरू।</p>
+    </header>
+    <div class="prose">
+<p class="key">हर अध्याय पिछले पर टिका है। आँच सबसे पहले आती है क्योंकि बाक़ी सब उसी पर निर्भर है।</p>
+<figure class="fig"><svg viewBox="0 0 600 180" role="img" aria-label="कोर्स के चरण">
+<g font-size="14" text-anchor="middle" fill="var(--ink)">
+<rect x="15" y="50" width="170" height="80" rx="10" fill="var(--hot)"/><text x="100" y="86" fill="var(--paper)">बुनियाद</text><text x="100" y="108" font-size="12" fill="var(--paper)">अध्याय 1-3</text>
+<rect x="215" y="50" width="170" height="80" rx="10" fill="var(--veg)"/><text x="300" y="86" fill="var(--paper)">सामग्री</text><text x="300" y="108" font-size="12" fill="var(--paper)">अध्याय 4-11</text>
+<rect x="415" y="50" width="170" height="80" rx="10" fill="var(--spice)"/><text x="500" y="86" fill="var(--paper)">सब मिलाकर</text><text x="500" y="108" font-size="12" fill="var(--paper)">अध्याय 12-15</text>
+</g>
+<path d="M185 90h30M385 90h30" stroke="var(--ink)" stroke-width="2"/>
+</svg><figcaption>बुनियादी नियमों से सामग्री तक, फिर पूरे भोजन तक।</figcaption></figure>
+<h2>15 अध्याय</h2>
+<ol>
+<li><strong>आँच</strong></li>
+<li><strong>पानी और नमी</strong></li>
+<li><strong>तेल और चिकनाई</strong></li>
+<li><strong>सब्ज़ियाँ</strong></li>
+<li><strong>मसाले</strong></li>
+<li><strong>भूरापन</strong></li>
+<li><strong>अनाज और स्टार्च</strong></li>
+<li><strong>दालें और फलियाँ</strong></li>
+<li><strong>डेयरी और पौधों से बने विकल्प</strong></li>
+<li><strong>खमीर उठाना और फर्मेंटेशन</strong></li>
+<li><strong>आटा और बैटर</strong></li>
+<li><strong>सॉस, ग्रेवी और इमल्शन</strong></li>
+<li><strong>स्वाद का संतुलन और नमक-मसाला</strong></li>
+<li><strong>बनावट और मुँह में एहसास</strong></li>
+<li><strong>भोजन की योजना, तैयारी और खाने की सुरक्षा</strong></li>
+</ol>
+<p class="remember">पहली बार क्रम से पढ़ें। जब भी सोचें "ऐसा क्यों हुआ?", वापस आ जाएँ।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="philosophy.hi.html"><span class="dir">← पिछला</span><span class="ttl">कुकिंग-साइंस की सोच</span></a>
+    <a class="next" href="heat-1.hi.html"><span class="dir">अगला →</span><span class="ttl">आँच क्या है?</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

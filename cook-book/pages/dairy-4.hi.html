@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दही · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dairy-4.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 9 · डेयरी और प्लांट विकल्प</span>दही</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">9.4</span>
+      <div class="eyebrow">🥛 अध्याय 9 · डेयरी और प्लांट विकल्प</div>
+      <h1>दही</h1>
+      <p class="lede">बैक्टीरिया लैक्टोज़ को खटास में बदलते हैं, जिससे दूध गाढ़ा जम जाता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">अच्छे बैक्टीरिया लैक्टोज़ को लैक्टिक एसिड में बदलते हैं। यह एसिड प्रोटीन को जमा देता है और दूध दही बन जाता है। दही को सीधे गर्म करने पर वह फट सकता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="दूध से दही"><rect x="50" y="60" width="150" height="80" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="125" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">गुनगुना दूध</text><line x1="215" y1="100" x2="385" y2="100" stroke="var(--ink)" stroke-width="2"/><polygon points="385,100 376,95 376,105" fill="var(--ink)"/><text x="300" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">बैक्टीरिया + समय</text><rect x="400" y="60" width="150" height="80" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="475" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">जमा दही</text></svg><figcaption>बैक्टीरिया खटास बनाते हैं; प्रोटीन का जाल जम जाता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>बैक्टीरिया लैक्टोज़ खाते हैं और लैक्टिक एसिड बनाते हैं।</li><li>एसिड से प्रोटीन आपस में जुड़कर जम जाता है।</li><li>दही पर सीधी तेज़ आँच से प्रोटीन गुँथ जाता है और पानी अलग हो जाता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>अच्छा जमा दही साफ़ कटता है और उसकी खट्टी-सी महक भली लगती है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>ठंडा दही गर्म कड़ाही में डालना (कढ़ी, ग्रेवी)। उपाय: पहले फेंटकर चिकना करें, फिर चलाते हुए धीरे-धीरे डालें।</li><li>तेज़ उबालना। उपाय: हल्की आँच पर पकाएँ।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>दो चम्मच फेंटा दही हल्की आँच पर और दो चम्मच तेज़ आँच पर गर्म करें। चिकनापन देखकर तुलना करें।</p></div>
+<p class="remember">दही फेंटें, चलाते हुए मिलाएँ, हल्की आँच पर पकाएँ।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dairy-3.hi.html"><span class="dir">← पिछला</span><span class="ttl">पनीर बनाना</span></a>
+    <a class="next" href="dairy-5.hi.html"><span class="dir">अगला →</span><span class="ttl">क्रीम और फैट</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

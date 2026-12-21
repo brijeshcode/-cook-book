@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>डेयरी का स्वाद और भूरापन · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dairy-8.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 9 · डेयरी और प्लांट विकल्प</span>डेयरी का स्वाद और भूरापन</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">9.8</span>
+      <div class="eyebrow">🥛 अध्याय 9 · डेयरी और प्लांट विकल्प</div>
+      <h1>डेयरी का स्वाद और भूरापन</h1>
+      <p class="lede">भुने हुए दूध के ठोस तत्व भुना-सा स्वाद देते हैं।</p>
+    </header>
+    <div class="prose">
+<p class="key">दूध के ठोस तत्व भूरे होने पर भुना-सा स्वाद बनता है, जो सिर्फ़ पानी सुखाने से नहीं आता। भारी बर्तन और काबू की आँच से जलना रुकता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="पहले गाढ़ा करें, फिर भूनें"><rect x="40" y="90" width="520" height="30" rx="6" fill="var(--card)" stroke="var(--ink-soft)"/><rect x="40" y="90" width="260" height="30" rx="6" fill="var(--cool)" opacity="0.4"/><rect x="300" y="90" width="150" height="30" rx="6" fill="var(--warm)" opacity="0.5"/><rect x="450" y="90" width="110" height="30" rx="6" fill="var(--char)" opacity="0.6"/><text x="170" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">पानी उड़ता है</text><text x="375" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">भूरा होता है</text><text x="505" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">जलता है</text></svg><figcaption>पहले पानी उड़ता है, फिर ठोस तत्व भूरे होते हैं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>पानी उड़ने पर दूध के ठोस तत्व गाढ़े होते हैं (रबड़ी, खोया)।</li><li>और आँच देने पर प्रोटीन और शक्कर भूरे होकर भुना स्वाद देते हैं।</li><li>घी की तली में जमा भूरा हिस्सा भी भुने हुए दूध के ठोस तत्व ही हैं।</li><li>भूरे के बाद जला हुआ और कड़वा स्वाद आता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>नटी-सी महक और सुनहरा-भूरा रंग भूरेपन का संकेत हैं। तीखी, कड़वी महक जलने का संकेत है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>पतला बर्तन और तेज़ आँच। उपाय: भारी बर्तन और धीमी-मध्यम आँच लें।</li><li>चलाना बंद कर देना। उपाय: तली को बार-बार खुरचें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>घी को हल्की आँच पर तब तक गर्म करें जब तक तली के कण हल्के भूरे न हो जाएँ। थोड़ा ठंडा होने पर चम्मच में एक बूँद सूँघें और चखें। जला हुआ कुछ भी फेंक दें।</p></div>
+<p class="remember">धीरे-धीरे भूनें; जला हुआ कड़वा होता है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dairy-7.hi.html"><span class="dir">← पिछला</span><span class="ttl">प्लांट विकल्प</span></a>
+    <a class="next" href="dairy-9.hi.html"><span class="dir">अगला →</span><span class="ttl">दोहराव और अभ्यास</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

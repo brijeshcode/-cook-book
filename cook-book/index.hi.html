@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-accent="heat">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="index.html" aria-label="Read in English">EN</a>
+
+<header class="cover">
+  <div class="kicker">रसोई की प्रयोगशाला · भारतीय शाकाहारी खाना</div>
+  <h1>समझिए खाना <em>क्यों</em><br>ऐसे बनता है।</h1>
+  <p class="sub">यह रेसिपी का ढेर नहीं है। कुछ गिने-चुने <b>नियम</b> सीखिए — आँच, पानी, तेल, नमक, खुशबू — जो हर व्यंजन के पीछे हैं, फिर आप किसी भी रसोई में जाकर जान जाएँगे कि क्या करना है।</p>
+
+  <div class="heatscale" aria-hidden="true">
+    <div class="heatscale__bar"></div>
+    <div class="heatscale__labels">
+      <span>कच्चा</span><span>नरम</span><span>सुनहरा</span><span>भूरा</span><span>जला</span>
+    </div>
+    <p class="heatscale__note">एक प्याज़, एक आँच — हर अवस्था बस समय के साथ गर्मी है। पूरा कोर्स एक लाइन में।</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="band__head">कोर्स · विषय-सूची</div>
+  <div class="chaps">
+    
+    <article class="chap" data-accent="neutral">
+      <a class="chap__fig" href="pages/approach.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 200" role="img" aria-label="रेसिपी बनाम नियम">
+<rect x="20" y="20" width="250" height="150" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text x="145" y="48" text-anchor="middle" font-size="15" fill="var(--ink)">रेसिपी देखकर बनाने वाला</text>
+<g fill="var(--ink-faint)"><rect x="45" y="68" width="60" height="22" rx="4"/><rect x="115" y="68" width="60" height="22" rx="4"/><rect x="185" y="68" width="60" height="22" rx="4"/><rect x="45" y="100" width="60" height="22" rx="4"/><rect x="115" y="100" width="60" height="22" rx="4"/><rect x="185" y="100" width="60" height="22" rx="4"/></g>
+<text x="145" y="150" text-anchor="middle" font-size="13" fill="var(--ink-soft)">500 अलग-अलग रेसिपी</text>
+<rect x="330" y="20" width="250" height="150" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<text x="455" y="48" text-anchor="middle" font-size="15" fill="var(--ink)">विज्ञान समझने वाला</text>
+<circle cx="400" cy="100" r="26" fill="var(--hot)"/><text x="400" y="105" text-anchor="middle" font-size="13" fill="var(--paper)">आँच</text>
+<circle cx="455" cy="100" r="26" fill="var(--cool)"/><text x="455" y="105" text-anchor="middle" font-size="13" fill="var(--paper)">पानी</text>
+<circle cx="510" cy="100" r="26" fill="var(--warm)"/><text x="510" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">तेल</text>
+<text x="455" y="150" text-anchor="middle" font-size="13" fill="var(--ink-soft)">कुछ नियम, कोई भी व्यंजन</text>
+</svg></a>
+      <div class="chap__ey">यहाँ से शुरू करें · 3 पाठ</div>
+      <h3 class="chap__t"><a href="pages/approach.hi.html">परिचय</a></h3>
+      
+      <details><summary>पाठ</summary><ol><li><a href="pages/approach.hi.html"><span class="n">01</span>खाना पकाना फिज़िक्स की तरह सीखें</a></li><li><a href="pages/philosophy.hi.html"><span class="n">02</span>कुकिंग-साइंस की सोच</a></li><li><a href="pages/blueprint.hi.html"><span class="n">03</span>कोर्स का नक्शा</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="heat">
+      <a class="chap__fig" href="pages/heat-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 220" role="img" aria-label="धीमी, मध्यम और तेज़ आँच पर समय के साथ प्याज़ का भूरा होना">
+<g font-size="14" fill="var(--ink)"><text x="10" y="40">धीमी</text><text x="10" y="110">मध्यम</text><text x="10" y="180">तेज़</text></g>
+<g>
+<rect x="90" y="20" width="490" height="30" rx="6" fill="var(--warm)" opacity="0.5"/>
+<rect x="90" y="90" width="260" height="30" rx="6" fill="var(--warm)"/><rect x="350" y="90" width="110" height="30" rx="6" fill="var(--hot)"/><rect x="460" y="90" width="120" height="30" rx="6" fill="var(--char)"/>
+<rect x="90" y="160" width="80" height="30" rx="6" fill="var(--hot)"/><rect x="170" y="160" width="410" height="30" rx="6" fill="var(--char)"/>
+</g>
+<text x="335" y="40" text-anchor="middle" font-size="12" fill="var(--ink)">धीरे-धीरे नरम होना</text>
+<text x="220" y="110" text-anchor="middle" font-size="12" fill="var(--ink)">सुनहरा</text>
+<text x="520" y="110" text-anchor="middle" font-size="12" fill="var(--paper)">जला</text>
+<text x="375" y="180" text-anchor="middle" font-size="12" fill="var(--paper)">बाहर जला, अंदर कच्चा</text>
+<text x="90" y="212" font-size="12" fill="var(--ink-soft)">शुरू</text><text x="580" y="212" text-anchor="end" font-size="12" fill="var(--ink-soft)">समय</text>
+</svg></a>
+      <div class="chap__ey">अध्याय 1 · 4 पाठ</div>
+      <h3 class="chap__t"><a href="pages/heat-1.hi.html">🔥 आँच</a></h3>
+      <p class="chap__s">खाना पकाने की भाषा</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/heat-1.hi.html"><span class="n">1.1</span>आँच क्या है?</a></li><li><a href="pages/heat-2.hi.html"><span class="n">1.2</span>लौ तापमान नहीं है</a></li><li><a href="pages/heat-3.hi.html"><span class="n">1.3</span>कड़ाही, प्रीहीटिंग और ताप-भार</a></li><li><a href="pages/heat-4.hi.html"><span class="n">1.4</span>थर्मामीटर के बिना आँच पढ़ना</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="water">
+      <a class="chap__fig" href="pages/water-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 220" role="img" aria-label="पानी घटने पर सतह का तापमान बढ़ना">
+<line x1="60" y1="190" x2="560" y2="190" stroke="var(--ink)"/><line x1="60" y1="190" x2="60" y2="20" stroke="var(--ink)"/>
+<text x="310" y="212" text-anchor="middle" font-size="13" fill="var(--ink-soft)">समय</text>
+<text x="20" y="110" font-size="13" fill="var(--ink-soft)" transform="rotate(-90 20 110)">तापमान</text>
+<polyline points="60,160 120,120 200,118 300,117 380,100 450,60 520,35" fill="none" stroke="var(--hot)" stroke-width="3"/>
+<line x1="60" y1="118" x2="560" y2="118" stroke="var(--cool)" stroke-dasharray="6 5"/>
+<text x="560" y="110" text-anchor="end" font-size="12" fill="var(--cool)">लगभग 100°C</text>
+<text x="220" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">पानी उड़ रहा है</text>
+<text x="400" y="150" text-anchor="middle" font-size="13" fill="var(--ink)">पानी ख़त्म: भूरापन</text>
+</svg></a>
+      <div class="chap__ey">अध्याय 2 · 7 पाठ</div>
+      <h3 class="chap__t"><a href="pages/water-1.hi.html">💧 पानी और नमी</a></h3>
+      <p class="chap__s">खाने में ऊर्जा कैसे चलती है</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/water-1.hi.html"><span class="n">2.1</span>पानी भी पकाने का औज़ार है</a></li><li><a href="pages/water-2.hi.html"><span class="n">2.2</span>पानी तापमान को काबू करता है</a></li><li><a href="pages/water-3.hi.html"><span class="n">2.3</span>पानी सोखना, स्टार्च और नरम होना</a></li><li><a href="pages/water-4.hi.html"><span class="n">2.4</span>नमक और ऑस्मोसिस</a></li><li><a href="pages/water-5.hi.html"><span class="n">2.5</span>भाप बनकर उड़ना और गाढ़ा करना</a></li><li><a href="pages/water-6.hi.html"><span class="n">2.6</span>भाप और प्रेशर कुकर</a></li><li><a href="pages/water-7.hi.html"><span class="n">2.7</span>नमी और बनावट</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="oil">
+      <a class="chap__fig" href="pages/oil-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 200" role="img" aria-label="तेल के तीन चरण: ठंडा, चमकता और तैयार, धुआँ उठता और बहुत गर्म">
+<rect x="20" y="40" width="170" height="90" rx="8" fill="var(--cool)"/>
+<text x="105" y="80" font-size="15" text-anchor="middle" fill="var(--ink)">ठंडा</text>
+<text x="105" y="104" font-size="13" text-anchor="middle" fill="var(--ink)">शांत, लहरें नहीं</text>
+<rect x="215" y="40" width="170" height="90" rx="8" fill="var(--warm)"/>
+<text x="300" y="80" font-size="15" text-anchor="middle" fill="var(--ink)">चमकता</text>
+<text x="300" y="104" font-size="13" text-anchor="middle" fill="var(--ink)">इस्तेमाल के लिए तैयार</text>
+<rect x="410" y="40" width="170" height="90" rx="8" fill="var(--char)"/>
+<text x="495" y="80" font-size="15" text-anchor="middle" fill="var(--paper)">धुआँ उठता</text>
+<text x="495" y="104" font-size="13" text-anchor="middle" fill="var(--paper)">बहुत गर्म, कड़वा</text>
+<text x="20" y="170" font-size="14" fill="var(--ink-soft)">चमकना धुआँ नहीं है।</text>
+</svg></a>
+      <div class="chap__ey">अध्याय 3 · 10 पाठ</div>
+      <h3 class="chap__t"><a href="pages/oil-1.hi.html">🫒 तेल और चिकनाई</a></h3>
+      <p class="chap__s">आँच, स्वाद और भूरापन</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/oil-1.hi.html"><span class="n">3.1</span>तेल क्या करता है</a></li><li><a href="pages/oil-2.hi.html"><span class="n">3.2</span>तेल का तापमान</a></li><li><a href="pages/oil-3.hi.html"><span class="n">3.3</span>तेल, पानी और छींटे</a></li><li><a href="pages/oil-4.hi.html"><span class="n">3.4</span>चिकनाई के प्रकार</a></li><li><a href="pages/oil-5.hi.html"><span class="n">3.5</span>भारतीय खाना पकाने के तेल</a></li><li><a href="pages/oil-6.hi.html"><span class="n">3.6</span>तड़का क्यों काम करता है</a></li><li><a href="pages/oil-7.hi.html"><span class="n">3.7</span>तेल, पानी और मलाईदार ग्रेवी</a></li><li><a href="pages/oil-8.hi.html"><span class="n">3.8</span>चिकनाई, आँच और भूरापन</a></li><li><a href="pages/oil-9.hi.html"><span class="n">3.9</span>घी, मक्खन और डेयरी की चिकनाई</a></li><li><a href="pages/oil-10.hi.html"><span class="n">3.10</span>सही चिकनाई चुनना</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="veg">
+      <a class="chap__fig" href="pages/veg-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 170" role="img" aria-label="कच्चे से जले हुए तक प्याज़ की अवस्थाएँ">
+<circle cx="70" cy="70" r="28" fill="var(--paper)" stroke="var(--ink)"/><circle cx="185" cy="70" r="28" fill="var(--card)" stroke="var(--ink)"/><circle cx="300" cy="70" r="28" fill="var(--warm)"/><circle cx="415" cy="70" r="28" fill="var(--hot)"/><circle cx="530" cy="70" r="28" fill="var(--char)"/>
+<text x="70" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">कच्चा</text><text x="185" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">नरम</text><text x="300" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">सुनहरा</text><text x="415" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">भूरा</text><text x="530" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">जला</text></svg></a>
+      <div class="chap__ey">अध्याय 4 · 13 पाठ</div>
+      <h3 class="chap__t"><a href="pages/veg-1.hi.html">🥕 सब्ज़ियाँ</a></h3>
+      <p class="chap__s">हर सब्ज़ी का अपना मिज़ाज</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/veg-1.hi.html"><span class="n">4.1</span>सब्ज़ियाँ पानी क्यों छोड़ती हैं</a></li><li><a href="pages/veg-2.hi.html"><span class="n">4.2</span>सब्ज़ियाँ नरम क्यों हो जाती हैं</a></li><li><a href="pages/veg-3.hi.html"><span class="n">4.3</span>टुकड़ों का आकार पकने को कैसे बदलता है</a></li><li><a href="pages/veg-4.hi.html"><span class="n">4.4</span>कुछ सब्ज़ियाँ जल्दी क्यों पकती हैं</a></li><li><a href="pages/veg-5.hi.html"><span class="n">4.5</span>हरी सब्ज़ियों का रंग क्यों उड़ जाता है</a></li><li><a href="pages/veg-6.hi.html"><span class="n">4.6</span>प्याज़ — तीखे से मीठे तक</a></li><li><a href="pages/veg-7.hi.html"><span class="n">4.7</span>आलू बनाम प्याज़</a></li><li><a href="pages/veg-8.hi.html"><span class="n">4.8</span>टमाटर कैसे गलता है</a></li><li><a href="pages/veg-9.hi.html"><span class="n">4.9</span>पत्तेदार सब्ज़ियाँ जल्दी क्यों पकती हैं</a></li><li><a href="pages/veg-10.hi.html"><span class="n">4.10</span>गली हुई बनाम कड़ी</a></li><li><a href="pages/veg-11.hi.html"><span class="n">4.11</span>नमक और सब्ज़ियाँ</a></li><li><a href="pages/veg-12.hi.html"><span class="n">4.12</span>कुछ सब्ज़ियाँ मसाला क्यों सोखती हैं</a></li><li><a href="pages/veg-13.hi.html"><span class="n">4.13</span>सब्ज़ियाँ जलती क्यों हैं</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="spice">
+      <a class="chap__fig" href="pages/spice-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 200" role="img" aria-label="जीरे को खिलाने की तीन अवस्थाएँ"><rect x="20" y="70" width="186" height="60" fill="var(--cool)" fill-opacity="0.4" stroke="var(--cool)" stroke-width="2"/><text x="113" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बहुत कम</text><text x="113" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कच्ची महक,</text><text x="113" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कमज़ोर ख़ुशबू</text><rect x="207" y="70" width="186" height="60" fill="var(--warm)" fill-opacity="0.4" stroke="var(--warm)" stroke-width="2"/><text x="300" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बिल्कुल सही</text><text x="300" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">ख़ुशबूदार, भुना,</text><text x="300" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">हल्का सुनहरा</text><rect x="394" y="70" width="186" height="60" fill="var(--char)" fill-opacity="0.4" stroke="var(--char)" stroke-width="2"/><text x="487" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बहुत ज़्यादा</text><text x="487" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">गहरा, तीखा,</text><text x="487" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कड़वा</text><text x="300" y="45" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">आँच और समय  →</text></svg></a>
+      <div class="chap__ey">अध्याय 5 · 13 पाठ</div>
+      <h3 class="chap__t"><a href="pages/spice-1.hi.html">🌶️ मसाले</a></h3>
+      <p class="chap__s">हर मसाला क्या देता है</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/spice-1.hi.html"><span class="n">5.1</span>मसाला और गरम तेल</a></li><li><a href="pages/spice-2.hi.html"><span class="n">5.2</span>साबुत बनाम पिसे मसाले</a></li><li><a href="pages/spice-3.hi.html"><span class="n">5.3</span>मसाले को खिलाना (ब्लूमिंग)</a></li><li><a href="pages/spice-4.hi.html"><span class="n">5.4</span>एक ही मिर्च का स्वाद अलग क्यों लगता है</a></li><li><a href="pages/spice-5.hi.html"><span class="n">5.5</span>अलग मसाले, अलग व्यवहार</a></li><li><a href="pages/spice-6.hi.html"><span class="n">5.6</span>मसाले जलते क्यों हैं</a></li><li><a href="pages/spice-7.hi.html"><span class="n">5.7</span>भूनने से मसाले क्यों बदलते हैं</a></li><li><a href="pages/spice-8.hi.html"><span class="n">5.8</span>गरम मसाला आख़िर में क्यों डालते हैं</a></li><li><a href="pages/spice-9.hi.html"><span class="n">5.9</span>ताज़ा पिसा मसाला ज़्यादा महकता क्यों है</a></li><li><a href="pages/spice-10.hi.html"><span class="n">5.10</span>तेल में मसाले बनाम पानी में</a></li><li><a href="pages/spice-11.hi.html"><span class="n">5.11</span>पीसना — स्वाद बनाम ताज़गी</a></li><li><a href="pages/spice-12.hi.html"><span class="n">5.12</span>मसाला दो बार क्यों डालते हैं</a></li><li><a href="pages/spice-13.hi.html"><span class="n">5.13</span>हींग चुटकी भर ही क्यों डालते हैं</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="heat">
+      <a class="chap__fig" href="pages/brown-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 240" role="img" aria-label="कच्चे प्याज़ से सुनहरे, भूरे और जले प्याज़ तक"><circle cx="90" cy="85" r="45" fill="var(--card)" stroke="var(--ink-faint)" stroke-width="2" opacity="1"/><text x="90" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">कच्चा</text><text x="90" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">फीका, पानी वाला</text><circle cx="230" cy="85" r="45" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><text x="230" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">सुनहरा</text><text x="230" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">मीठा, हल्का</text><circle cx="370" cy="85" r="45" fill="var(--hot)" stroke="var(--hot)" stroke-width="2" opacity="1"/><text x="370" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">भूरा</text><text x="370" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">गहरा, भुना</text><circle cx="510" cy="85" r="45" fill="var(--char)" stroke="var(--char)" stroke-width="2" opacity="1"/><text x="510" y="165" text-anchor="middle" font-size="15" fill="var(--ink)">जला</text><text x="510" y="187" text-anchor="middle" font-size="13" fill="var(--ink-soft)">कड़वा</text><line x1="60" y1="208" x2="540" y2="208" stroke="var(--hot)" stroke-width="3"/><polygon points="540,208 530.1,212.7 530.1,203.3" fill="var(--hot)"/><text x="300" y="226" text-anchor="middle" font-size="13" fill="var(--ink-soft)">ज़्यादा आँच और समय</text></svg></a>
+      <div class="chap__ey">अध्याय 6 · 9 पाठ</div>
+      <h3 class="chap__t"><a href="pages/brown-1.hi.html">🟤 भूरापन</a></h3>
+      <p class="chap__s">मेयार्ड और कैरेमलाइज़ेशन</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/brown-1.hi.html"><span class="n">6.1</span>भूरापन क्या है</a></li><li><a href="pages/brown-2.hi.html"><span class="n">6.2</span>मेयार्ड रिएक्शन</a></li><li><a href="pages/brown-3.hi.html"><span class="n">6.3</span>कैरेमलाइज़ेशन</a></li><li><a href="pages/brown-4.hi.html"><span class="n">6.4</span>नमी और भूरापन</a></li><li><a href="pages/brown-5.hi.html"><span class="n">6.5</span>कड़ाही से संपर्क और तापमान</a></li><li><a href="pages/brown-6.hi.html"><span class="n">6.6</span>प्याज़ भूनना</a></li><li><a href="pages/brown-7.hi.html"><span class="n">6.7</span>मसाले और खुशबूदार चीज़ें भूनना</a></li><li><a href="pages/brown-8.hi.html"><span class="n">6.8</span>सब्ज़ियाँ भूनकर भूरी करना</a></li><li><a href="pages/brown-9.hi.html"><span class="n">6.9</span>अध्याय सार और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="oil">
+      <a class="chap__fig" href="pages/grain-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 240" role="img" aria-label="ग्लूकोज़ की लड़ी, और सूखा स्टार्च दाना जो पानी और गर्मी से फूलता है"><circle cx="60" cy="50" r="14" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><circle cx="100" cy="50" r="14" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><circle cx="140" cy="50" r="14" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><circle cx="180" cy="50" r="14" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><circle cx="220" cy="50" r="14" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><circle cx="260" cy="50" r="14" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><path d="M74 50 h12 M114 50 h12 M154 50 h12 M194 50 h12 M234 50 h12" fill="none" stroke="var(--ink-soft)" stroke-width="3" stroke-linecap="round"/><text x="295" y="55" text-anchor="start" font-size="14" fill="var(--ink)">स्टार्च = ग्लूकोज़ की लंबी लड़ी</text><circle cx="110" cy="150" r="26" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="1"/><text x="110" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">सूखा दाना</text><line x1="160" y1="150" x2="300" y2="150" stroke="var(--hot)" stroke-width="3"/><polygon points="300,150 290.1,154.7 290.1,145.3" fill="var(--hot)"/><text x="230" y="135" text-anchor="middle" font-size="13" fill="var(--ink-soft)">पानी + गर्मी</text><circle cx="400" cy="150" r="50" fill="var(--warm)" stroke="var(--warm)" stroke-width="2" opacity="0.6"/><circle cx="380" cy="140" r="4" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" opacity="1"/><circle cx="420" cy="160" r="4" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" opacity="1"/><circle cx="400" cy="175" r="4" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" opacity="1"/><circle cx="375" cy="165" r="4" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" opacity="1"/><circle cx="425" cy="135" r="4" fill="var(--cool)" stroke="var(--cool)" stroke-width="2" opacity="1"/><text x="400" y="220" text-anchor="middle" font-size="14" fill="var(--ink)">फूला हुआ दाना</text></svg></a>
+      <div class="chap__ey">अध्याय 7 · 10 पाठ</div>
+      <h3 class="chap__t"><a href="pages/grain-1.hi.html">🌾 अनाज और स्टार्च</a></h3>
+      <p class="chap__s">चावल, गेहूँ, मोटे अनाज और गाढ़ा करना</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/grain-1.hi.html"><span class="n">7.1</span>स्टार्च क्या है</a></li><li><a href="pages/grain-2.hi.html"><span class="n">7.2</span>जिलेटिनाइज़ेशन</a></li><li><a href="pages/grain-3.hi.html"><span class="n">7.3</span>चावल की बनावट और पकाना</a></li><li><a href="pages/grain-4.hi.html"><span class="n">7.4</span>पानी और अनाज का अनुपात</a></li><li><a href="pages/grain-5.hi.html"><span class="n">7.5</span>गेहूँ और ग्लूटेन</a></li><li><a href="pages/grain-6.hi.html"><span class="n">7.6</span>चपाती और रोटी का आटा</a></li><li><a href="pages/grain-7.hi.html"><span class="n">7.7</span>मोटे अनाज</a></li><li><a href="pages/grain-8.hi.html"><span class="n">7.8</span>स्टार्च से गाढ़ा करना</a></li><li><a href="pages/grain-9.hi.html"><span class="n">7.9</span>ठंडा होना और रेट्रोग्रेडेशन</a></li><li><a href="pages/grain-10.hi.html"><span class="n">7.10</span>अध्याय सार और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="veg">
+      <a class="chap__fig" href="pages/pulse-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 220" role="img" aria-label="सूखा और भिगोया हुआ राजमा"><rect x="60" y="50" width="120" height="100" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="120" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">सूखा</text><line x1="200" y1="100" x2="380" y2="100" stroke="var(--ink)" stroke-width="2"/><polygon points="380,100 371,95 371,105" fill="var(--ink)"/><text x="290" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">पानी 6-12 घंटे</text><ellipse cx="480" cy="100" rx="75" ry="55" fill="var(--cool)" opacity="0.4" stroke="var(--ink)" stroke-width="2"/><text x="480" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">फूला हुआ</text><text x="300" y="200" font-size="14" text-anchor="middle" fill="var(--ink)">बड़ा, नरम, जल्दी पकता है</text></svg></a>
+      <div class="chap__ey">अध्याय 8 · 10 पाठ</div>
+      <h3 class="chap__t"><a href="pages/pulse-1.hi.html">🫘 दालें और फलियाँ</a></h3>
+      <p class="chap__s">भिगोना, गलाना और दाल</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/pulse-1.hi.html"><span class="n">8.1</span>दालें क्या हैं?</a></li><li><a href="pages/pulse-2.hi.html"><span class="n">8.2</span>भिगोना क्यों फ़ायदेमंद है</a></li><li><a href="pages/pulse-3.hi.html"><span class="n">8.3</span>गर्मी और नरम होना</a></li><li><a href="pages/pulse-4.hi.html"><span class="n">8.4</span>नमक, खटास और बनावट</a></li><li><a href="pages/pulse-5.hi.html"><span class="n">8.5</span>प्रेशर कुकर में पकाना</a></li><li><a href="pages/pulse-6.hi.html"><span class="n">8.6</span>दाल की बनावट</a></li><li><a href="pages/pulse-7.hi.html"><span class="n">8.7</span>झाग और मैल</a></li><li><a href="pages/pulse-8.hi.html"><span class="n">8.8</span>दालें मिलाना</a></li><li><a href="pages/pulse-9.hi.html"><span class="n">8.9</span>पकी दालें रखना</a></li><li><a href="pages/pulse-10.hi.html"><span class="n">8.10</span>सार और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="water">
+      <a class="chap__fig" href="pages/dairy-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 220" role="img" aria-label="पनीर के चरण"><rect x="30" y="60" width="110" height="70" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="85" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">दूध गर्म करें</text><line x1="145" y1="95" x2="185" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="185,95 176,90 176,100" fill="var(--ink)"/><rect x="190" y="60" width="110" height="70" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="245" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">खटाई डालें</text><line x1="305" y1="95" x2="345" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="345,95 336,90 336,100" fill="var(--ink)"/><rect x="350" y="60" width="110" height="70" rx="8" fill="var(--veg)" opacity="0.35" stroke="var(--ink-soft)"/><text x="405" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">छानें</text><line x1="465" y1="95" x2="495" y2="95" stroke="var(--ink)" stroke-width="2"/><polygon points="495,95 486,90 486,100" fill="var(--ink)"/><rect x="500" y="60" width="80" height="70" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="540" y="100" font-size="14" text-anchor="middle" fill="var(--ink)">दबाएँ</text></svg></a>
+      <div class="chap__ey">अध्याय 9 · 9 पाठ</div>
+      <h3 class="chap__t"><a href="pages/dairy-1.hi.html">🥛 डेयरी और प्लांट विकल्प</a></h3>
+      <p class="chap__s">दूध, पनीर, दही और क्रीम</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/dairy-1.hi.html"><span class="n">9.1</span>दूध क्या है</a></li><li><a href="pages/dairy-2.hi.html"><span class="n">9.2</span>प्रोटीन और फटना</a></li><li><a href="pages/dairy-3.hi.html"><span class="n">9.3</span>पनीर बनाना</a></li><li><a href="pages/dairy-4.hi.html"><span class="n">9.4</span>दही</a></li><li><a href="pages/dairy-5.hi.html"><span class="n">9.5</span>क्रीम और फैट</a></li><li><a href="pages/dairy-6.hi.html"><span class="n">9.6</span>दूध-दही को फटने से बचाना</a></li><li><a href="pages/dairy-7.hi.html"><span class="n">9.7</span>प्लांट विकल्प</a></li><li><a href="pages/dairy-8.hi.html"><span class="n">9.8</span>डेयरी का स्वाद और भूरापन</a></li><li><a href="pages/dairy-9.hi.html"><span class="n">9.9</span>दोहराव और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="neutral">
+      <a class="chap__fig" href="pages/ferment-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 220" role="img" aria-label="ख़मीर उठने से पहले और बाद का घोल">
+<rect x="70" y="100" width="120" height="90" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="72" y="140" width="116" height="48" fill="var(--paper)" stroke="var(--line)"/>
+<text x="130" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">ताज़ा घोल</text>
+<text x="300" y="150" text-anchor="middle" font-size="26" fill="var(--ink)">→</text>
+<rect x="390" y="50" width="120" height="140" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="392" y="70" width="116" height="118" fill="var(--paper)" stroke="var(--line)"/>
+<circle cx="420" cy="100" r="6" fill="var(--cool)"/><circle cx="460" cy="120" r="8" fill="var(--cool)"/><circle cx="440" cy="155" r="5" fill="var(--cool)"/><circle cx="485" cy="90" r="5" fill="var(--cool)"/>
+<text x="450" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">फूला, बुलबुलेदार घोल</text>
+</svg></a>
+      <div class="chap__ey">अध्याय 10 · 10 पाठ</div>
+      <h3 class="chap__t"><a href="pages/ferment-1.hi.html">🫧 ख़मीर और फुलाव</a></h3>
+      <p class="chap__s">सूक्ष्मजीव, गैस और फूलना</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/ferment-1.hi.html"><span class="n">10.1</span>ख़मीर उठना क्या है</a></li><li><a href="pages/ferment-2.hi.html"><span class="n">10.2</span>इडली-डोसा का घोल</a></li><li><a href="pages/ferment-3.hi.html"><span class="n">10.3</span>तापमान और समय</a></li><li><a href="pages/ferment-4.hi.html"><span class="n">10.4</span>ख़मीर में नमक</a></li><li><a href="pages/ferment-5.hi.html"><span class="n">10.5</span>गैस और फुलाव</a></li><li><a href="pages/ferment-6.hi.html"><span class="n">10.6</span>बेकिंग सोडा और खटास</a></li><li><a href="pages/ferment-7.hi.html"><span class="n">10.7</span>बेकिंग पाउडर</a></li><li><a href="pages/ferment-8.hi.html"><span class="n">10.8</span>घोल की गड़बड़ी सुधारना</a></li><li><a href="pages/ferment-9.hi.html"><span class="n">10.9</span>ख़मीर और खाने की सुरक्षा</a></li><li><a href="pages/ferment-10.hi.html"><span class="n">10.10</span>दोहराव और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="oil">
+      <a class="chap__fig" href="pages/dough-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 200" role="img" aria-label="आटे और घोल की तुलना">
+<ellipse cx="150" cy="110" rx="80" ry="45" fill="var(--warm)"/><text x="150" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">आटा</text><text x="150" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">आकार टिकता है: रोटी, पूरी</text>
+<path d="M360 80 L520 80 L500 140 L380 140 Z" fill="var(--cool)"/><text x="440" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">घोल</text><text x="440" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">बहता है: चीला, पकोड़ा</text>
+</svg></a>
+      <div class="chap__ey">अध्याय 11 · 9 पाठ</div>
+      <h3 class="chap__t"><a href="pages/dough-1.hi.html">🫓 आटा और घोल</a></h3>
+      <p class="chap__s">पानी, ग्लूटेन और गाढ़ापन</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/dough-1.hi.html"><span class="n">11.1</span>आटा बनाम घोल</a></li><li><a href="pages/dough-2.hi.html"><span class="n">11.2</span>पानी की मात्रा</a></li><li><a href="pages/dough-3.hi.html"><span class="n">11.3</span>गूँधना और ग्लूटेन</a></li><li><a href="pages/dough-4.hi.html"><span class="n">11.4</span>आटे को रखना (रेस्ट)</a></li><li><a href="pages/dough-5.hi.html"><span class="n">11.5</span>बेलना और आकार देना</a></li><li><a href="pages/dough-6.hi.html"><span class="n">11.6</span>घोल का गाढ़ापन</a></li><li><a href="pages/dough-7.hi.html"><span class="n">11.7</span>परत और कुरकुरापन</a></li><li><a href="pages/dough-8.hi.html"><span class="n">11.8</span>गड़बड़ी सुधारना</a></li><li><a href="pages/dough-9.hi.html"><span class="n">11.9</span>दोहराव और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="spice">
+      <a class="chap__fig" href="pages/sauce-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 200" role="img" aria-label="अलग हुए और इमल्शन बने तेल-पानी की तुलना">
+<rect x="50" y="30" width="200" height="120" fill="var(--cool)" stroke="var(--ink)"/><rect x="50" y="30" width="200" height="40" fill="var(--warm)"/>
+<text x="150" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">अलग-अलग</text>
+<rect x="350" y="30" width="200" height="120" fill="var(--cool)" stroke="var(--ink)"/>
+<circle cx="390" cy="60" r="8" fill="var(--warm)"/><circle cx="440" cy="90" r="8" fill="var(--warm)"/><circle cx="500" cy="55" r="8" fill="var(--warm)"/><circle cx="410" cy="120" r="8" fill="var(--warm)"/><circle cx="500" cy="115" r="8" fill="var(--warm)"/><circle cx="465" cy="130" r="8" fill="var(--warm)"/>
+<text x="450" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">इमल्शन</text>
+</svg></a>
+      <div class="chap__ey">अध्याय 12 · 10 पाठ</div>
+      <h3 class="chap__t"><a href="pages/sauce-1.hi.html">🍛 सॉस, ग्रेवी और इमल्शन</a></h3>
+      <p class="chap__s">गाढ़ापन, बॉडी और टिकाऊपन</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/sauce-1.hi.html"><span class="n">12.1</span>ग्रेवी में बॉडी कहाँ से आती है</a></li><li><a href="pages/sauce-2.hi.html"><span class="n">12.2</span>रिडक्शन (गाढ़ा करना)</a></li><li><a href="pages/sauce-3.hi.html"><span class="n">12.3</span>पिसी हुई सामग्री</a></li><li><a href="pages/sauce-4.hi.html"><span class="n">12.4</span>स्टार्च से गाढ़ा करना</a></li><li><a href="pages/sauce-5.hi.html"><span class="n">12.5</span>इमल्शन</a></li><li><a href="pages/sauce-6.hi.html"><span class="n">12.6</span>दही वाली ग्रेवी</a></li><li><a href="pages/sauce-7.hi.html"><span class="n">12.7</span>नारियल और मेवे की ग्रेवी</a></li><li><a href="pages/sauce-8.hi.html"><span class="n">12.8</span>गाढ़ापन ठीक करना</a></li><li><a href="pages/sauce-9.hi.html"><span class="n">12.9</span>ग्रेवी की परतें</a></li><li><a href="pages/sauce-10.hi.html"><span class="n">12.10</span>दोहराव और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="spice">
+      <a class="chap__fig" href="pages/flavour-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 220" role="img" aria-label="पाँच स्वाद और चार दूसरे प्रभाव">
+<text x="300" y="25" text-anchor="middle" font-size="15" fill="var(--ink)">ज़ुबान: पाँच स्वाद</text>
+<rect x="20" y="40" width="100" height="40" rx="6" fill="var(--warm)"/><text x="70" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">मीठा</text>
+<rect x="130" y="40" width="100" height="40" rx="6" fill="var(--veg)"/><text x="180" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">खट्टा</text>
+<rect x="240" y="40" width="100" height="40" rx="6" fill="var(--cool)"/><text x="290" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">नमकीन</text>
+<rect x="350" y="40" width="100" height="40" rx="6" fill="var(--char)"/><text x="400" y="65" text-anchor="middle" font-size="14" fill="var(--paper)">कड़वा</text>
+<rect x="460" y="40" width="120" height="40" rx="6" fill="var(--hot)"/><text x="520" y="65" text-anchor="middle" font-size="14" fill="var(--ink)">उमामी</text>
+<text x="300" y="125" text-anchor="middle" font-size="15" fill="var(--ink)">ये भी स्वाद बनाते हैं</text>
+<rect x="40" y="140" width="115" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="97" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">खुशबू</text>
+<rect x="170" y="140" width="125" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="232" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">तापमान</text>
+<rect x="310" y="140" width="115" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="367" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">बनावट</text>
+<rect x="440" y="140" width="120" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="500" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">तीखापन</text>
+</svg></a>
+      <div class="chap__ey">अध्याय 13 · 11 पाठ</div>
+      <h3 class="chap__t"><a href="pages/flavour-1.hi.html">⚖️ स्वाद संतुलन और नमक-मसाला</a></h3>
+      <p class="chap__s">किसी भी पकवान की कमी पहचानें और सुधारें</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/flavour-1.hi.html"><span class="n">13.1</span>स्वाद के आयाम</a></li><li><a href="pages/flavour-2.hi.html"><span class="n">13.2</span>नमक</a></li><li><a href="pages/flavour-3.hi.html"><span class="n">13.3</span>खटास</a></li><li><a href="pages/flavour-4.hi.html"><span class="n">13.4</span>मिठास</a></li><li><a href="pages/flavour-5.hi.html"><span class="n">13.5</span>कड़वाहट</a></li><li><a href="pages/flavour-6.hi.html"><span class="n">13.6</span>तीखापन</a></li><li><a href="pages/flavour-7.hi.html"><span class="n">13.7</span>उमामी</a></li><li><a href="pages/flavour-8.hi.html"><span class="n">13.8</span>खुशबू और आख़िरी तड़का</a></li><li><a href="pages/flavour-9.hi.html"><span class="n">13.9</span>तरीके से चखना</a></li><li><a href="pages/flavour-10.hi.html"><span class="n">13.10</span>गड़बड़ी सुधारना</a></li><li><a href="pages/flavour-11.hi.html"><span class="n">13.11</span>दोहराव और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="neutral">
+      <a class="chap__fig" href="pages/texture-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 240" role="img" aria-label="चाट की कटोरी: नीचे नरम आधार, क्रीमी दही, ताज़ा प्याज़ और ऊपर कुरकुरी सेव"><ellipse cx="300" cy="150" rx="150" ry="60" fill="var(--card)" stroke="var(--ink)"/><ellipse cx="300" cy="135" rx="120" ry="35" fill="var(--warm)" opacity=".8"/><ellipse cx="300" cy="125" rx="90" ry="22" fill="var(--veg)" opacity=".8"/><path d="M240 105 q20 -25 40 0 M290 100 q20 -25 40 0 M340 105 q15 -20 30 0" fill="none" stroke="var(--hot)" stroke-width="3"/><text x="430" y="70" font-size="14" fill="var(--ink)">कुरकुरी सेव: आख़िर में</text><text x="60" y="60" font-size="14" fill="var(--ink)">नरम आधार</text><text x="60" y="90" font-size="14" fill="var(--ink)">क्रीमी दही</text><text x="60" y="120" font-size="14" fill="var(--ink)">ताज़ा प्याज़</text></svg></a>
+      <div class="chap__ey">अध्याय 14 · 9 पाठ</div>
+      <h3 class="chap__t"><a href="pages/texture-1.hi.html">🍘 टेक्सचर और माउथफील</a></h3>
+      <p class="chap__s">कुरकुरा, नरम, क्रीमी, चबाने वाला</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/texture-1.hi.html"><span class="n">14.1</span>माउथफील</a></li><li><a href="pages/texture-2.hi.html"><span class="n">14.2</span>कुरकुरापन</a></li><li><a href="pages/texture-3.hi.html"><span class="n">14.3</span>नरमी</a></li><li><a href="pages/texture-4.hi.html"><span class="n">14.4</span>क्रीमीपन</a></li><li><a href="pages/texture-5.hi.html"><span class="n">14.5</span>चबाने वाला और लचीला</a></li><li><a href="pages/texture-6.hi.html"><span class="n">14.6</span>किरकिरापन</a></li><li><a href="pages/texture-7.hi.html"><span class="n">14.7</span>अलग-अलग टेक्सचर का मेल</a></li><li><a href="pages/texture-8.hi.html"><span class="n">14.8</span>टेक्सचर की गड़बड़ी सुधारें</a></li><li><a href="pages/texture-9.hi.html"><span class="n">14.9</span>दोहराव और अभ्यास</a></li></ol></details>
+    </article>
+    <article class="chap" data-accent="veg">
+      <a class="chap__fig" href="pages/meal-1.hi.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 600 240" role="img" aria-label="अनाज रोटी, चावल, प्रोटीन दाल, पनीर, सब्ज़ियाँ सब्ज़ी, सलाद, चिकनाई घी, तेल"><rect x="15" y="80" width="133.5" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="81.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">अनाज</text><text x="81.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">रोटी, चावल</text><rect x="160.5" y="80" width="133.5" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="227.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">प्रोटीन</text><text x="227.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">दाल, पनीर</text><rect x="306" y="80" width="133.5" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="372.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">सब्ज़ियाँ</text><text x="372.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">सब्ज़ी, सलाद</text><rect x="451.5" y="80" width="133.5" height="80" rx="8" fill="var(--spice)" opacity=".8" stroke="var(--ink)"/><text x="518.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">चिकनाई</text><text x="518.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">घी, तेल</text></svg></a>
+      <div class="chap__ey">अध्याय 15 · 12 पाठ</div>
+      <h3 class="chap__t"><a href="pages/meal-1.hi.html">🍽️ खाने की योजना और फ़ूड सेफ़्टी</a></h3>
+      <p class="chap__s">सब कुछ एक साथ जोड़ना</p>
+      <details><summary>पाठ</summary><ol><li><a href="pages/meal-1.hi.html"><span class="n">15.1</span>संतुलित खाना</a></li><li><a href="pages/meal-2.hi.html"><span class="n">15.2</span>पकाने का क्रम</a></li><li><a href="pages/meal-3.hi.html"><span class="n">15.3</span>मिज़ एन प्लास (पहले से तैयारी)</a></li><li><a href="pages/meal-4.hi.html"><span class="n">15.4</span>एक साथ ज़्यादा बनाना</a></li><li><a href="pages/meal-5.hi.html"><span class="n">15.5</span>सुरक्षित भंडारण</a></li><li><a href="pages/meal-6.hi.html"><span class="n">15.6</span>दोबारा गरम करना</a></li><li><a href="pages/meal-7.hi.html"><span class="n">15.7</span>कीटाणुओं का फैलना</a></li><li><a href="pages/meal-8.hi.html"><span class="n">15.8</span>पकाने का पूरा सत्र संभालना</a></li><li><a href="pages/meal-9.hi.html"><span class="n">15.9</span>पूरे खाने की गड़बड़ी सुधारें</a></li><li><a href="pages/meal-10.hi.html"><span class="n">15.10</span>अवलोकन डायरी</a></li><li><a href="pages/meal-11.hi.html"><span class="n">15.11</span>अंतिम कोर्स प्रोजेक्ट</a></li><li><a href="pages/meal-12.hi.html"><span class="n">15.12</span>कोर्स पूरा करने की चेकलिस्ट</a></li></ol></details>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band__head">हर पाठ कैसे बना है</div>
+  <div class="two">
+    <ul class="framework">
+      <li><strong>मुख्य बात</strong> — पूरा पाठ एक वाक्य में।</li>
+      <li><strong>चित्र</strong> — क्या होता है, उसका सरल चित्र।</li>
+      <li><strong>क्या हो रहा है</strong> — कुछ छोटे बिंदु।</li>
+    </ul>
+    <ul class="framework">
+      <li><strong>कैसे पहचानें और क्या न करें</strong> — संकेत और आम गलतियाँ।</li>
+      <li><strong>करके देखें</strong> — खुद करने वाला छोटा प्रयोग।</li>
+      <li><strong>याद रखें</strong> — एक लाइन जो याद रखनी है।</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band__head">सुझाए गए संसाधन</div>
+  <div class="two resources">
+    <div>
+      <h4>देखें</h4>
+      <ul>
+        <li><b>Ranveer Brar</b><span>भारतीय खाने का विज्ञान</span></li>
+        <li><b>Ethan Chlebowski</b><span>कुकिंग साइंस</span></li>
+        <li><b>Helen Rennie</b><span>बुनियादी बातें</span></li>
+        <li><b>America’s Test Kitchen</b><span>तकनीक</span></li>
+        <li><b>Adam Ragusea</b><span>फ़ूड साइंस</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4>पढ़ें</h4>
+      <ul>
+        <li><b>Salt, Fat, Acid, Heat</b><span>Samin Nosrat</span></li>
+        <li><b>On Food and Cooking</b><span>Harold McGee</span></li>
+        <li><b>The Food Lab</b><span>J. Kenji López-Alt</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>कुकिंग साइंस हैंडबुक</span>
+  <span>लक्ष्य — याद करके नहीं, समझकर पकाना।</span>
+</footer>
+
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop)/max*100:0; if(pf) pf.style.width=pct.toFixed(2)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

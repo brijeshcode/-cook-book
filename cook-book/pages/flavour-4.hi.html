@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मिठास · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="flavour-4.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 13 · स्वाद संतुलन और नमक-मसाला</span>मिठास</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">13.4</span>
+      <div class="eyebrow">⚖️ अध्याय 13 · स्वाद संतुलन और नमक-मसाला</div>
+      <h1>मिठास</h1>
+      <p class="lede">मिठास तीखे किनारे नरम करती है।</p>
+    </header>
+    <div class="prose">
+<p class="key">थोड़ी मिठास खटास और कुछ कड़वाहट को गोल कर देती है। छोटे बदलाव करें, और हर खट्टी चीज़ में चीनी न डालें।</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="सीसॉ पर खटास को संतुलित करती मिठास">
+<polygon points="300,150 270,175 330,175" fill="var(--ink-soft)"/>
+<line x1="90" y1="120" x2="510" y2="140" stroke="var(--ink)" stroke-width="5"/>
+<rect x="60" y="70" width="90" height="45" rx="6" fill="var(--veg)"/><text x="105" y="98" text-anchor="middle" font-size="14" fill="var(--ink)">खट्टा</text>
+<rect x="450" y="90" width="90" height="45" rx="6" fill="var(--warm)"/><text x="495" y="118" text-anchor="middle" font-size="14" fill="var(--ink)">मीठा</text>
+</svg><figcaption>दोनों पलड़े एक-दूसरे को नरम करते हैं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>मीठा और खट्टा एक-दूसरे को संतुलित करते हैं, जैसे गुड़ वाली इमली की चटनी।</li><li>एक चुटकी चीनी या गुड़ बहुत खट्टे टमाटर को शांत कर सकता है।</li><li>मिठास हल्की कड़वाहट को भी नरम कर सकती है।</li><li>प्याज़ और गाजर पकने पर प्राकृतिक मिठास देते हैं।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>तेज़, चुभती खटास जो एक चुटकी चीनी से नरम हो जाए, उसे मिठास चाहिए थी।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>आदत से चीनी न डालें। पहले चखें। कई पकवानों को इसकी ज़रूरत नहीं होती।</li><li>एक साथ ज़्यादा न डालें। एक चुटकी से शुरू करें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>तेज़ खट्टी टमाटर ग्रेवी का एक चम्मच दो हिस्सों में बाँटें। एक में बहुत छोटी चुटकी चीनी डालें और देखें कि खटास कैसे बदलती है।</p></div>
+<p class="remember">मिठास हल्की डालें, और तभी जब ज़रूरत हो।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="flavour-3.hi.html"><span class="dir">← पिछला</span><span class="ttl">खटास</span></a>
+    <a class="next" href="flavour-5.hi.html"><span class="dir">अगला →</span><span class="ttl">कड़वाहट</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

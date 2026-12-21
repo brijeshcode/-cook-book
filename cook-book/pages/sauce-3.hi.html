@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पिसी हुई सामग्री · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="sauce-3.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 12 · सॉस, ग्रेवी और इमल्शन</span>पिसी हुई सामग्री</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.3</span>
+      <div class="eyebrow">🍛 अध्याय 12 · सॉस, ग्रेवी और इमल्शन</div>
+      <h1>पिसी हुई सामग्री</h1>
+      <p class="lede">पीसने से ठोस चीज़ें बॉडी बन जाती हैं।</p>
+    </header>
+    <div class="prose">
+<p class="key">पिसा प्याज़, टमाटर, मेवे, बीज और पकी सब्ज़ी बॉडी देते हैं। पेस्ट को अच्छी तरह भूनें ताकि कच्चा स्वाद चला जाए।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="दरदरे और चिकने पेस्ट की तुलना">
+<rect x="40" y="40" width="220" height="110" rx="8" fill="var(--card)" stroke="var(--ink)"/>
+<circle cx="90" cy="80" r="14" fill="var(--spice)"/><circle cx="150" cy="110" r="16" fill="var(--spice)"/><circle cx="210" cy="75" r="12" fill="var(--spice)"/><circle cx="110" cy="125" r="10" fill="var(--spice)"/>
+<text x="150" y="175" text-anchor="middle" font-size="14" fill="var(--ink)">दरदरा: देहाती</text>
+<rect x="340" y="40" width="220" height="110" rx="8" fill="var(--spice)" stroke="var(--ink)"/>
+<text x="450" y="175" text-anchor="middle" font-size="14" fill="var(--ink)">महीन: मखमली</text>
+<path d="M270 95 L330 95 M318 85 L330 95 L318 105" stroke="var(--ink)" stroke-width="2" fill="none"/>
+</svg><figcaption>पकवान की ज़रूरत जितना महीन पीसें।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>पीसने से कोशिकाएँ टूटकर छोटे कण बनती हैं, जो पानी को गाढ़ा करते हैं।</li><li>जितना महीन पीसेंगे, ग्रेवी उतनी चिकनी और गाढ़ी होगी।</li><li>कच्चा प्याज़ या टमाटर का पेस्ट पकने तक तीखा लगता है।</li><li>पकाने से पानी उड़ता है और कच्चापन दब जाता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>भुना पेस्ट गहरा हो जाता है और किनारों पर तेल छोड़ने लगता है।</li><li>कच्ची, तीखी गंध चली जाती है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>कच्चा पेस्ट डालकर जल्दी परोसना। तेल दिखने तक भूनें।</li><li>बनावट चाहिए तो बहुत महीन न पीसें। थोड़ा-थोड़ा चलाकर (पल्स) पीसें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>एक पका प्याज़ दरदरा और एक महीन पीसें। दोनों को बराबर टमाटर की ग्रेवी में डालकर मुँह में बनावट की तुलना करें।</p></div>
+<p class="remember">जैसी बनावट चाहिए वैसा पीसें, फिर कच्चापन भूनकर निकालें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-2.hi.html"><span class="dir">← पिछला</span><span class="ttl">रिडक्शन (गाढ़ा करना)</span></a>
+    <a class="next" href="sauce-4.hi.html"><span class="dir">अगला →</span><span class="ttl">स्टार्च से गाढ़ा करना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

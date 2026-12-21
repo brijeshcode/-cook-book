@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>घोल का गाढ़ापन · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dough-6.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 11 · आटा और घोल</span>घोल का गाढ़ापन</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">11.6</span>
+      <div class="eyebrow">🫓 अध्याय 11 · आटा और घोल</div>
+      <h1>घोल का गाढ़ापन</h1>
+      <p class="lede">घोल कितना गाढ़ा बहता है, इससे तय होता है कि वह लिपटेगा या फैलेगा।</p>
+    </header>
+    <div class="prose">
+<p class="key">गाढ़ापन (viscosity) यानी बहने का प्रतिरोध। गाढ़ा घोल मोटा लिपटता है; पतला घोल आसानी से फैलता है।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="चम्मच पर गाढ़ा और पतला घोल">
+<path d="M100 40 L140 40 L140 100 Q120 140 100 100 Z" fill="var(--warm)"/><text x="120" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">गाढ़ा: मोटी परत</text>
+<path d="M450 40 L490 40 L490 100 L500 160 L440 160 L450 100 Z" fill="var(--cool)"/><text x="470" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">पतला: फैलता है</text>
+</svg><figcaption>गाढ़ा घोल चिपकता है; पतला घोल बह जाता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गाढ़ा घोल चिपककर मोटी परत बनाता है, जैसे पकोड़े में।</li><li>पतला घोल तवे पर फैलता है, जैसे चीले या डोसे में।</li><li>आटा पानी सोखने में समय लेता है, इसलिए घोल रखने पर गाढ़ा हो जाता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>चम्मच उठाएँ: पकोड़े का घोल चम्मच पर चढ़ना चाहिए; डोसे का घोल धार बनाकर गिरना चाहिए।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>एक साथ बड़ा बदलाव। पानी या आटा थोड़ा-थोड़ा डालें।</li><li>तुरंत नतीजा आँकना। पहले कुछ मिनट आटे को पानी सोखने दें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>बेसन का घोल बनाकर 10 मिनट रुकें। फिर गाढ़ापन देखें और सिर्फ़ एक चम्मच पानी से ठीक करें।</p></div>
+<p class="remember">थोड़ा बदलें, रुकें, फिर देखें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="dough-5.hi.html"><span class="dir">← पिछला</span><span class="ttl">बेलना और आकार देना</span></a>
+    <a class="next" href="dough-7.hi.html"><span class="dir">अगला →</span><span class="ttl">परत और कुरकुरापन</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

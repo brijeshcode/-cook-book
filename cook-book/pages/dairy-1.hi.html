@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दूध क्या है · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="dairy-1.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 9 · डेयरी और प्लांट विकल्प</span>दूध क्या है</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">9.1</span>
+      <div class="eyebrow">🥛 अध्याय 9 · डेयरी और प्लांट विकल्प</div>
+      <h1>दूध क्या है</h1>
+      <p class="lede">ज़्यादातर पानी, साथ में फैट, प्रोटीन, लैक्टोज़ और मिनरल।</p>
+    </header>
+    <div class="prose">
+<p class="key">दूध पानी है जिसमें फैट, प्रोटीन, दूध की शक्कर (लैक्टोज़) और मिनरल घुले-मिले होते हैं। गर्म करने पर प्रोटीन बदलता है और तली जल सकती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="दूध के हिस्से"><rect x="150" y="30" width="300" height="140" rx="12" fill="var(--cool)" opacity="0.25" stroke="var(--ink)" stroke-width="2"/><circle cx="220" cy="80" r="9" fill="var(--warm)"/><circle cx="300" cy="110" r="9" fill="var(--warm)"/><circle cx="380" cy="75" r="9" fill="var(--warm)"/><text x="300" y="60" font-size="14" text-anchor="middle" fill="var(--ink)">पानी + प्रोटीन + लैक्टोज़</text><text x="300" y="150" font-size="14" text-anchor="middle" fill="var(--ink)">फैट की बूँदें</text><text x="300" y="200" font-size="14" text-anchor="middle" fill="var(--ink)">गर्म करने पर मलाई और तली में जलना</text></svg><figcaption>दूध ज़्यादातर पानी है, उसमें फैट की छोटी बूँदें और घुले ठोस तत्व होते हैं।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>गर्म करने पर दूध का प्रोटीन बदलता है। ऊपर मलाई की परत बन जाती है।</li><li>प्रोटीन और शक्कर तली में चिपककर जल जाते हैं।</li><li>खीर के लिए दूध गाढ़ा करना हो तो चलाते रहें और आँच मध्यम रखें।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>ऊपर परत बनी है तो प्रोटीन जमने लगा है।</li><li>जलने की गंध या काले कण दिखें तो दूध तली में लग गया है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>पतले बर्तन में तेज़ आँच। उपाय: भारी तले का बर्तन और धीमी-मध्यम आँच लें।</li><li>दूध छोड़कर चले जाना। उपाय: बार-बार चलाएँ और तली खुरचते रहें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>एक कप दूध को हल्का गर्म करें और परत बनते देखें। उसे चलाकर तोड़ दें, फिर बिना चलाए रखे दूसरे कप से तुलना करें।</p></div>
+<p class="remember">दूध चलाते रहें और आँच मध्यम रखें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pulse-10.hi.html"><span class="dir">← पिछला</span><span class="ttl">सार और अभ्यास</span></a>
+    <a class="next" href="dairy-2.hi.html"><span class="dir">अगला →</span><span class="ttl">प्रोटीन और फटना</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

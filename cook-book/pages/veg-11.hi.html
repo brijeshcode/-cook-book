@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नमक और सब्ज़ियाँ · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="veg">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="veg-11.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 4 · सब्ज़ियाँ</span>नमक और सब्ज़ियाँ</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">4.11</span>
+      <div class="eyebrow">🥕 अध्याय 4 · सब्ज़ियाँ</div>
+      <h1>नमक और सब्ज़ियाँ</h1>
+      <p class="lede">नमक कोशिकाओं से पानी खींच लेता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">सब्ज़ी पर नमक परासरण (osmosis) से पानी खींचता है। नमक कब डालते हैं, इससे नमी और बनावट बदलती है।</p>
+<figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="खीरे की स्लाइस पर नमक पानी बाहर खींचता है">
+<rect x="200" y="70" width="200" height="30" fill="var(--veg)"/><circle cx="240" cy="55" r="3" fill="var(--ink)"/><circle cx="300" cy="50" r="3" fill="var(--ink)"/><circle cx="360" cy="55" r="3" fill="var(--ink)"/>
+<path d="M230 100 v35 M300 100 v35 M370 100 v35" stroke="var(--cool)" stroke-width="4"/><ellipse cx="300" cy="150" rx="110" ry="12" fill="var(--cool)"/>
+<text x="300" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">ऊपर नमक, पानी बाहर खिंचा</text><text x="190" y="55" text-anchor="end" font-size="14" fill="var(--ink)">नमक</text></svg><figcaption>पानी नमकीन सतह की ओर जाता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>कोशिकाओं के बाहर का नमक पानी खींचता है। खीरा नरम और गीला हो जाता है।</li><li>नमक मिठास और खटास (जैसे टमाटर की) को भी उभारता है।</li><li>पकाते समय नमक डालने से सब्ज़ी पकते-पकते नमकीन हो जाती है (आलू की सब्ज़ी)।</li><li>कुरकुरी तली सब्ज़ियों में जल्दी नमक सतह को गीला कर देता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>नमक लगी सब्ज़ियों के नीचे पानी जमा होना।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>पकौड़े की सब्ज़ियों या भिंडी में नमक बहुत पहले न डालें। तलने से ठीक पहले डालें।</li><li>कोई तयशुदा नियम न मानें। सोचें कि नमी और बनावट से आपको क्या चाहिए।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>खीरे के दो टुकड़े 15-20 मिनट रखें, एक पर नमक और दूसरे पर नहीं। पानी, कड़ेपन और स्वाद की तुलना करें।</p></div>
+<p class="remember">नमक स्वाद देता है, पानी खिसकाता है और स्वाद तीखा करता है।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="veg-10.hi.html"><span class="dir">← पिछला</span><span class="ttl">गली हुई बनाम कड़ी</span></a>
+    <a class="next" href="veg-12.hi.html"><span class="dir">अगला →</span><span class="ttl">कुछ सब्ज़ियाँ मसाला क्यों सोखती हैं</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दही वाली ग्रेवी · कुकिंग साइंस हैंडबुक</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="sauce-6.html" aria-label="Read in English">EN</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="विषय-सूची खोलें">☰</button>
+  <div class="topbar__title"><span>अध्याय 12 · सॉस, ग्रेवी और इमल्शन</span>दही वाली ग्रेवी</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="अध्याय सूची"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12.6</span>
+      <div class="eyebrow">🍛 अध्याय 12 · सॉस, ग्रेवी और इमल्शन</div>
+      <h1>दही वाली ग्रेवी</h1>
+      <p class="lede">दही खटास और बॉडी देता है, पर फट सकता है।</p>
+    </header>
+    <div class="prose">
+<p class="key">दही खटास और मलाईदारपन देता है, पर तेज़ आँच में उसका प्रोटीन जम जाता है। अच्छी तरह फेंटें और धीमी आँच पर गर्म करें।</p>
+<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="हल्की आँच से चिकना, तेज़ आँच से दही फटता है">
+<rect x="60" y="40" width="200" height="110" rx="8" fill="var(--paper)" stroke="var(--ink)"/>
+<text x="160" y="105" text-anchor="middle" font-size="15" fill="var(--ink)">चिकना</text>
+<text x="160" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">मध्यम आँच</text>
+<rect x="340" y="40" width="200" height="110" rx="8" fill="var(--cool)" stroke="var(--ink)"/>
+<circle cx="390" cy="80" r="10" fill="var(--paper)"/><circle cx="450" cy="110" r="12" fill="var(--paper)"/><circle cx="500" cy="75" r="9" fill="var(--paper)"/><circle cx="410" cy="125" r="8" fill="var(--paper)"/>
+<text x="440" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">तेज़ आँच: फटा</text>
+</svg><figcaption>आँच पर काबू से नतीजा तय होता है।</figcaption></figure>
+<h2>क्या हो रहा है</h2>
+<ul><li>तेज़ या अचानक गर्मी में दही का प्रोटीन सिकुड़कर जम जाता है।</li><li>फेंटने से गुठलियाँ टूटती हैं और दही एक-सा मिलता है।</li><li>गर्म कड़ाही से अचानक छूने पर दही फट सकता है।</li><li>कढ़ी में बेसन दही को टिकाए रखने में मदद करता है।</li></ul>
+<h2>कैसे पहचानें</h2>
+<ul><li>चिकनी, एक-सी ग्रेवी का मतलब है दही टिका है।</li><li>छोटे सफ़ेद दाने और पानी अलग दिखे तो दही फट गया है।</li></ul>
+<h2>क्या न करें</h2>
+<ul><li>ठंडा, गुठलियों वाला दही गर्म कड़ाही में न डालें। फेंटें और कमरे के तापमान पर आने दें।</li><li>तेज़ न उबालें। दही में एक-एक चम्मच गर्म ग्रेवी मिलाएँ, फिर धीमी आँच पर कड़ाही में वापस डालें।</li></ul>
+<div class="try"><strong>करके देखें</strong><p>कढ़ी दो बार बनाएँ। एक बार दही का घोल गर्म कड़ाही में एक साथ डालें, दूसरी बार धीमी आँच पर धीरे-धीरे। चिकनापन देखें।</p></div>
+<p class="remember">फेंटें, धीरे-धीरे गर्म करें, आँच मध्यम रखें।</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="sauce-5.hi.html"><span class="dir">← पिछला</span><span class="ttl">इमल्शन</span></a>
+    <a class="next" href="sauce-7.hi.html"><span class="dir">अगला →</span><span class="ttl">नारियल और मेवे की ग्रेवी</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+})();
+</script>
+</body></html>
