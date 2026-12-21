@@ -95,6 +95,7 @@ const HEAD = (lang, title, accent, css) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${THEME_INIT}
+<link rel="icon" type="image/svg+xml" href="${css.replace(/style.css$/, 'favicon.svg')}">
 <link rel="stylesheet" href="${css}">
 </head>
 <body data-accent="${accent}">`;
