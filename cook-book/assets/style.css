@@ -552,12 +552,17 @@ details.toc__group.is-current { background: var(--accent-tint); border-radius: 1
 details.toc__group.is-current > summary.toc__label { color: var(--accent); font-weight: 700; }
 .toc a.toc__item[aria-current="page"] { background: var(--card); border-radius: 6px; padding-left: .55rem; box-shadow: inset 3px 0 0 var(--accent); }
 
-/* ---- Hindi: Devanagari-capable fonts (system fallbacks, nothing to download) -- */
-html[lang="hi"] { --serif: 'Newsreader', 'Nirmala UI', 'Noto Serif Devanagari', 'Mangal', serif;
-  --display: 'Fraunces', 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', serif;
-  --sans: 'Space Mono', 'Nirmala UI', 'Noto Sans Devanagari', monospace; }
-html[lang="hi"] .prose, html[lang="hi"] .page-head .lede { line-height: 1.8; }
-html[lang="hi"] .toc__label, html[lang="hi"] .eyebrow, html[lang="hi"] .chap__ey, html[lang="hi"] .band__head { letter-spacing: .02em; }
+/* ---- Hindi edition: bundled Devanagari fonts (Martel text, Mukta labels) ---- */
+html[lang="hi"] { --serif: "Newsreader", "Martel", "Nirmala UI", serif;
+  --display: "Fraunces", "Martel", "Nirmala UI", serif;
+  --sans: "Mukta", "Space Mono", "Nirmala UI", sans-serif; }
+html[lang="hi"] .prose { font-size: 1.02em; line-height: 1.95; }
+html[lang="hi"] .page-head .lede { font-style: normal; line-height: 1.7; }
+html[lang="hi"] .page-head h1, html[lang="hi"] .cover h1 { font-weight: 800; line-height: 1.35; letter-spacing: 0; }
+html[lang="hi"] .prose h2, html[lang="hi"] .chap__t { font-weight: 700; line-height: 1.4; }
+html[lang="hi"] .prose .key { line-height: 1.7; font-size: 1.2rem; }
+html[lang="hi"] .toc__label, html[lang="hi"] .eyebrow, html[lang="hi"] .chap__ey, html[lang="hi"] .band__head,
+html[lang="hi"] .pager .dir, html[lang="hi"] .prose .try > strong:first-child { letter-spacing: .02em; text-transform: none; font-size: .85rem; font-weight: 700; }
+html[lang="hi"] .toc a.toc__item { line-height: 1.55; }
+html[lang="hi"] .prose .fig svg, html[lang="hi"] .chap__fig svg { font-family: "Mukta", "Nirmala UI", sans-serif; }
 html[lang="hi"] .prose .remember::before { content: "★ याद रखें — "; }
-html[lang="hi"] .prose .fig svg, html[lang="hi"] .chap__fig svg { font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif; }
-html[lang="hi"] .page-head h1, html[lang="hi"] .cover h1 { line-height: 1.3; }
