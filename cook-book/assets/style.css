@@ -572,3 +572,9 @@ html[lang="hi"] .prose .remember::before { content: "📌 याद रखें
 .prose h2 .ico { margin-right: .45em; }
 .prose .fig figcaption::before { content: "🖼️ "; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.prose ol.how { counter-reset: s; list-style: none; padding-left: 0; }
+.prose ol.how > li { counter-increment: s; position: relative; padding-left: 2.4rem; margin: .5rem 0; }
+.prose ol.how > li::before { content: counter(s); position: absolute; left: 0; top: .05em; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: var(--paper); font: 700 .85rem/1.7rem var(--sans); text-align: center; }
+.prose ul.how-ex { list-style: none; padding: .8rem 1.1rem; background: var(--accent-tint); border-radius: 10px; }
+.prose ul.how-ex > li { margin: .35rem 0; }
+.prose ul.how-ex > li::before { content: "🍽️ "; }

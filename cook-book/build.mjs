@@ -42,7 +42,7 @@ const UI = {
     scale: ["Raw", "Soft", "Golden", "Brown", "Burnt"],
     scaleNote: "One onion, one flame — every stage is just heat over time. That is the whole course in a single line.",
     courseHead: "The Course · Contents", howHead: "How Every Lesson Works",
-    how: [["Big idea", "the lesson in one sentence."], ["Picture", "a simple diagram of what happens."], ["What’s happening", "a few short bullets."],
+    how: [["Big idea", "the lesson in one sentence."], ["Picture", "a simple diagram of what happens."], ["What’s happening", "a few short bullets."], ["How to achieve it", "steps and food-by-food methods."],
           ["How to spot it &amp; Avoid", "signs and common mistakes."], ["Try it", "a small test you run yourself."], ["Remember", "one line to keep."]],
     resHead: "Recommended Resources", watch: "Watch", read: "Read",
     watchList: [["Ranveer Brar", "Indian cooking science"], ["Ethan Chlebowski", "Cooking science"], ["Helen Rennie", "Fundamentals"], ["America’s Test Kitchen", "Technique"], ["Adam Ragusea", "Food science"]],
@@ -60,7 +60,7 @@ const UI = {
     scale: ["कच्चा", "नरम", "सुनहरा", "भूरा", "जला"],
     scaleNote: "एक प्याज़, एक आँच — हर अवस्था बस समय के साथ गर्मी है। पूरा कोर्स एक लाइन में।",
     courseHead: "कोर्स · विषय-सूची", howHead: "हर पाठ कैसे बना है",
-    how: [["मुख्य बात", "पूरा पाठ एक वाक्य में।"], ["चित्र", "क्या होता है, उसका सरल चित्र।"], ["क्या हो रहा है", "कुछ छोटे बिंदु।"],
+    how: [["मुख्य बात", "पूरा पाठ एक वाक्य में।"], ["चित्र", "क्या होता है, उसका सरल चित्र।"], ["क्या हो रहा है", "कुछ छोटे बिंदु।"], ["कैसे करें", "क़दम और हर खाने का तरीका।"],
           ["कैसे पहचानें और क्या न करें", "संकेत और आम गलतियाँ।"], ["करके देखें", "खुद करने वाला छोटा प्रयोग।"], ["याद रखें", "एक लाइन जो याद रखनी है।"]],
     resHead: "सुझाए गए संसाधन", watch: "देखें", read: "पढ़ें",
     watchList: [["Ranveer Brar", "भारतीय खाने का विज्ञान"], ["Ethan Chlebowski", "कुकिंग साइंस"], ["Helen Rennie", "बुनियादी बातें"], ["America’s Test Kitchen", "तकनीक"], ["Adam Ragusea", "फ़ूड साइंस"]],
@@ -69,10 +69,10 @@ const UI = {
 };
 
 /* ---- helpers ------------------------------------------------------------- */
-const H2_ICON = { "What's happening": "🔬", "How to spot it": "👀", "Avoid": "⚠️", "What to remember": "📌",
+const H2_ICON = { "What's happening": "🔬", "How to spot it": "👀", "Avoid": "⚠️", "How to achieve it": "🛠️", "कैसे करें": "🛠️", "What to remember": "📌",
   "क्या हो रहा है": "🔬", "कैसे पहचानें": "👀", "क्या न करें": "⚠️", "याद रखने की बातें": "📌" };
 const iconize = (b) => b.replace(/<h2>([^<]*)<\/h2>/g, (m, t) => `<h2><span class="ico" aria-hidden="true">${H2_ICON[t] || "✦"}</span>${t}</h2>`);
-const HOW_ICON = ["💡", "🖼️", "🔬", "👀", "🧪", "📌"];
+const HOW_ICON = ["💡", "🖼️", "🔬", "🛠️", "👀", "🧪", "📌"];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // sets the theme before first paint (no flash): stored choice, else system pref
@@ -281,10 +281,10 @@ ${LANG_BTN(T, 'index' + other.suf + '.html')}
   <div class="band__head">${T.howHead}</div>
   <div class="two">
     <ul class="framework">
-      ${how(T.how.slice(0, 3))}
+      ${how(T.how.slice(0, 4))}
     </ul>
     <ul class="framework">
-      ${how(T.how.slice(3), 3)}
+      ${how(T.how.slice(4), 4)}
     </ul>
   </div>
 </section>
