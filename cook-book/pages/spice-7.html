@@ -29,19 +29,19 @@
     <div class="prose">
 <p class="key">Dry roasting changes a spice's chemistry. Roasted coriander smells toasty and nutty, not just louder.</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Roasting goes from raw through toasty to burnt"><rect x="20" y="60" width="125" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="82.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">Raw</text><text x="82.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">green, mild</text><polygon points="149,108 161,115 149,122" fill="var(--ink-soft)"/><rect x="165" y="60" width="125" height="110" rx="10" fill="var(--warm)" fill-opacity="0.28" stroke="var(--warm)" stroke-width="2"/><text x="227.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">Roasted</text><text x="227.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">toasty, nutty</text><polygon points="294,108 306,115 294,122" fill="var(--ink-soft)"/><rect x="310" y="60" width="125" height="110" rx="10" fill="var(--hot)" fill-opacity="0.28" stroke="var(--hot)" stroke-width="2"/><text x="372.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">Deep</text><text x="372.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">dark, strong</text><polygon points="439,108 451,115 439,122" fill="var(--ink-soft)"/><rect x="455" y="60" width="125" height="110" rx="10" fill="var(--char)" fill-opacity="0.28" stroke="var(--char)" stroke-width="2"/><text x="517.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">Burnt</text><text x="517.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">bitter</text></svg><figcaption>Stop at the toasty stage.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>In a dry pan there is little water, so the spice gets much hotter than it would in a gravy.</li>
 <li>Moisture drops, aroma compounds break down and new ones form. Some of this is Maillard-type browning, which we study in Chapter 6.</li>
 <li>That is why boiled coriander and roasted coriander differ.</li>
 <li>Whole seeds may pop as trapped moisture turns to steam.</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>A stronger, toasted smell and slightly deeper colour.</li>
 <li>Popping hints at heat, but do not rely on it alone.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Roasting on high heat without stirring. Use low to medium heat and keep the spice moving.</li>
 <li>Roasting until dark. Remove at peak aroma and cool on a plate.</li>
@@ -77,8 +77,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -38,11 +38,11 @@
 <rect x="225" y="170" width="150" height="34" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="300" y="192" text-anchor="middle" font-size="14" fill="var(--ink)">गाढ़ा किया पानी</text>
 <rect x="420" y="160" width="150" height="34" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="495" y="182" text-anchor="middle" font-size="14" fill="var(--ink)">तैरते कण</text>
 </svg><figcaption>बॉडी के छह आम स्रोत।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>पिसा प्याज़, टमाटर या पकी सब्ज़ी बारीक कण डालती है, जो ग्रेवी को गाढ़ा करते हैं।</li><li>पिसे काजू, खसखस या खरबूज़े के बीज चिकनाई और ठोस कण डालते हैं।</li><li>दही, क्रीम या खोया दूध का प्रोटीन और चिकनाई देते हैं।</li><li>आटा, बेसन या आलू स्टार्च देते हैं, जो गर्मी से फूलता है।</li><li>पानी उबालकर सुखाने से वही सामग्री ज़्यादा गाढ़ी हो जाती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>चिकनी और मलाईदार ग्रेवी का मतलब अक्सर मेवे या दूध-दही है।</li><li>गाढ़ी पर फीकी और लेसदार हो तो स्टार्च होगा।</li><li>खुरदरी बनावट का मतलब है मोटे कण तैर रहे हैं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>पतली ग्रेवी में आँख बंद करके आटा न डालें। पहले सोचें कि क्या कम है: ठोस कण, स्टार्च या पानी ज़्यादा है।</li><li>स्वाद चखे बिना गाढ़ापन ठीक न करें। स्वाद भी देखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>अपनी बनाई तीन ग्रेवी देखें। हर एक में लिखें कि बॉडी कहाँ से आ रही है। देखें कि स्रोत कितने अलग हैं।</p></div>
 <p class="remember">बदलने से पहले बॉडी का स्रोत जानें।</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

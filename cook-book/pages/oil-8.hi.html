@@ -37,19 +37,19 @@
 <text x="300" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">कड़ाही में पका</text><text x="300" y="190" font-size="13" text-anchor="middle" fill="var(--ink-soft)">सुनहरा, स्वादिष्ट</text>
 <text x="490" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">जला</text><text x="490" y="190" font-size="13" text-anchor="middle" fill="var(--ink-soft)">कड़वा</text>
 </svg><figcaption>वही आलू, तीन माहौल।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>पानी खाने को 100°C के पास रखता है, इसलिए भूरापन नहीं होता। तेल ऊपर जा सकता है, और सूखी गर्म सतह भूरी होती है।</li>
 <li>तेल में प्याज़ मीठा, नमकीन-सा और भुना हुआ स्वाद लेता है, बिना शक्कर डाले।</li>
 <li>कड़ाही भरी या बहुत ठंडी हो तो प्याज़ भाप में पकता है और हल्का रहता है। चौड़ी कड़ाही लें या थोड़ा-थोड़ा पकाएँ।</li>
 <li>ग्रेवी के चरण: प्याज़ नरम करें, भूरा करें, टमाटर और मसाले डालें, पानी डालें, गाढ़ा होने तक पकाएँ।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>रंग हल्के से सुनहरा, फिर भूरा होता है। गंध मीठी और भुनी हुई हो जाती है।</li>
 <li>आवाज़: लगातार छन-छन, गीले बुलबुलों की नहीं।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>जल्दी भूरा करने के लिए आँच तेज़ न करें: वह जल जाता है। नमी घटाएँ और चलाते रहें।</li>
 <li>भूरे होने को पक जाना न समझें। भूरा आलू भी अंदर से कच्चा हो सकता है।</li>
@@ -85,8 +85,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

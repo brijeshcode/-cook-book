@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">तेल और पानी मसाले के अलग-अलग हिस्से निकालते हैं। भारतीय खाना दोनों इस्तेमाल करता है, इसीलिए मसाला सिर्फ़ पानी में उबाले मसालों से ज़्यादा भरपूर लगता है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="तेल ख़ुशबू ले जाता है, पानी घुलनशील यौगिक"><rect x="20" y="20" width="176" height="200" rx="10" fill="var(--warm)" fill-opacity="0.22" stroke="var(--warm)" stroke-width="2"/><text x="108" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">तेल / घी</text><text x="108" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">चिकनाई-प्रेमी</text><text x="108" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">ख़ुशबू के यौगिक</text><text x="108" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">तेज़, साफ़ महक</text><rect x="212" y="20" width="176" height="200" rx="10" fill="var(--cool)" fill-opacity="0.22" stroke="var(--cool)" stroke-width="2"/><text x="300" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">पानी</text><text x="300" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">पानी में घुलने</text><text x="300" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">वाले यौगिक</text><text x="300" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">ग्रेवी में फैलते हैं</text><rect x="404" y="20" width="176" height="200" rx="10" fill="var(--spice)" fill-opacity="0.22" stroke="var(--spice)" stroke-width="2"/><text x="492" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">तेल + पानी</text><text x="492" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">सबसे बड़ा दायरा</text><text x="492" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">गहरा, परतदार</text><text x="492" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">स्वाद</text></svg><figcaption>अलग माध्यम, अलग स्वाद।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>मसाले में कई यौगिक होते हैं: ख़ुशबू, स्वाद, तीखापन, रंग। कुछ चिकनाई पसंद करते हैं, कुछ पानी।</li>
 <li>मसाले में चिकनाई वाला और पानी वाला दोनों हिस्से होते हैं: तेल, साबुत मसाले, प्याज़, पाउडर, टमाटर या पानी।</li>
 <li>सादी दाल पर तड़का जल्दी ख़ुशबू जोड़ता है। आप मसाला पहुँचाने का तरीका बदलते हैं, मात्रा नहीं।</li>
 <li>गरम चिकनाई उड़ने वाली ख़ुशबू तुरंत छोड़ती है, इसीलिए रसोई सेकंडों में महक उठती है।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>यह न सोचें कि "तेल स्वाद निकालता है, पानी नहीं।" दोनों निकालते हैं; पर अलग-अलग चीज़ें।</li>
 <li>पानी वाली दाल में सूखा मसाला पाउडर डालकर तड़के जैसे असर की उम्मीद न करें।</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

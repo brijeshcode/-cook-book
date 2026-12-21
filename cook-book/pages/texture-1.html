@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">Mouthfeel is the feel of food in your mouth. Flavour and texture work together, so a well-seasoned dish can still feel wrong.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Smooth Creamy, Dry Oily, Crisp Chewy, Gritty Watery"><rect x="15" y="80" width="133.5" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="81.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Smooth</text><text x="81.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">Creamy</text><rect x="160.5" y="80" width="133.5" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="227.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Dry</text><text x="227.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">Oily</text><rect x="306" y="80" width="133.5" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="372.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Crisp</text><text x="372.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">Chewy</text><rect x="451.5" y="80" width="133.5" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="518.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Gritty</text><text x="518.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">Watery</text></svg><figcaption>Common words for mouthfeel.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Texture words: smooth, creamy, dry, oily, crisp, chewy, gritty, watery.</li><li>Texture comes from structure: water, fat, starch, protein and fibre.</li><li>Good dishes mix textures on purpose, such as soft rice with a crisp papad.</li><li>Your brain judges taste and feel together.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Chew slowly and name the texture before you judge the taste.</li><li>Ask: is it too thick, too thin, too hard, too soft?</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Fixing only salt when the real problem is a watery dal. Check texture too.</li><li>Serving everything soft. Add something crisp or fresh.</li></ul>
 <div class="try"><strong>Try it</strong><p>Eat a spoon of plain curd, then roasted peanuts, then plain boiled rice. Write one texture word for each.</p></div>
 <p class="remember">Taste and texture are judged together.</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

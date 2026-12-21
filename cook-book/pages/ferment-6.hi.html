@@ -36,11 +36,11 @@
 <circle cx="480" cy="80" r="14" fill="var(--cool)"/><circle cx="510" cy="110" r="10" fill="var(--cool)"/><circle cx="475" cy="125" r="8" fill="var(--cool)"/>
 <text x="500" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">CO₂ गैस</text>
 </svg><figcaption>सोडा और खटाई से कार्बन डाइऑक्साइड के बुलबुले बनते हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>खटाई और सोडा मिलकर कार्बन डाइऑक्साइड छोड़ते हैं।</li><li>ढोकले में खटाई के रूप में नींबू का रस या सिट्रिक एसिड और दही डाला जाता है।</li><li>जिस सोडे को खटाई नहीं मिलती, वह क्षारीय (alkaline) रह जाता है, जिससे साबुन जैसा स्वाद और कभी-कभी पीलापन आता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>सोडा खटाई से मिले तो फसफस की आवाज़ आती है।</li><li>साबुन जैसा या कड़वा स्वाद मतलब सोडा ज़्यादा है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>अंदाज़े से डालना। सही नाप लें।</li><li>रेसिपी में खटाई न हो और सोडा डाल देना। उसके लिए ज़रूरी खटाई भी डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक चम्मच नींबू के रस में चुटकी भर सोडा डालकर फसफस देखें। फिर उतना ही सोडा सादे पानी में डालें; कुछ नहीं होगा।</p></div>
 <p class="remember">सोडे को खटाई चाहिए, और सही मात्रा में।</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

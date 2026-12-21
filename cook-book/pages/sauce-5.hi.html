@@ -35,11 +35,11 @@
 <circle cx="390" cy="60" r="8" fill="var(--warm)"/><circle cx="440" cy="90" r="8" fill="var(--warm)"/><circle cx="500" cy="55" r="8" fill="var(--warm)"/><circle cx="410" cy="120" r="8" fill="var(--warm)"/><circle cx="500" cy="115" r="8" fill="var(--warm)"/><circle cx="465" cy="130" r="8" fill="var(--warm)"/>
 <text x="450" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">इमल्शन</text>
 </svg><figcaption>पानी में बिखरी तेल की बूँदें।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>चलाने या पीसने से तेल छोटी-छोटी बूँदों में टूट जाता है।</li><li>मदद के बिना बूँदें आपस में जुड़कर फिर ऊपर आ जाती हैं।</li><li>इमल्सीफ़ायर तेल और पानी के बीच बैठते हैं। जैसे दूध और दही का प्रोटीन, और प्याज़ व मेवों के पेस्ट के तत्व।</li><li>कुछ इमल्शन थोड़ी देर के होते हैं, जैसे पानी में डाला तड़का। कुछ टिकाऊ होते हैं, जैसे मलाईदार पनीर की ग्रेवी।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>टिकाऊ ग्रेवी एक-सी और चमकदार दिखती है।</li><li>टूटी ग्रेवी में ऊपर तेल जमा दिखता है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>तेल या गर्म तरल एक साथ न डालें। चलाते हुए धीरे-धीरे डालें।</li><li>तेज़ उबाल न दें, इससे इमल्शन टूट सकता है।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>जार में तेल और पानी हिलाएँ और अलग होते देखें। फिर एक चम्मच दही डालकर दोहराएँ और तुलना करें।</p></div>
 <p class="remember">इमल्सीफ़ायर और हल्का चलाना तेल-पानी को साथ रखते हैं।</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

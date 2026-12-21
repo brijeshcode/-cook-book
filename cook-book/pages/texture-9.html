@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">Decide the target texture first. Then choose ingredients, cut, water, heat and timing to reach it.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Target texture, Ingredient and cut, Water and fat, Heat and time"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Target</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">texture</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Ingredient</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and cut</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Water</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and fat</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Heat</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and time</text></svg><figcaption>Plan backward from the texture you want.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Name the goal: crisp, soft, creamy or chewy.</li><li>Cut size changes how fast the inside softens.</li><li>Water and fat set creaminess and crispness.</li><li>Heat and time finish the job.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Compare your result with your goal after each cook.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Cooking without a target. Decide first.</li></ul>
 <div class="try"><strong>Try it</strong><p>Roast two trays of vegetables, one cut small and one cut large, at the same heat. Aim for soft inside and browned outside, and compare.</p></div>
 <p class="remember">Texture is planned, not luck.</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

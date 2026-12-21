@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">क्रीम से रिचनेस आती है। तेज़ आँच और ज़्यादा खटाई से वह बिगड़ सकती है, इसलिए धीरे से डालें और बेवजह न उबालें।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="फैट की बूँदें"><rect x="40" y="50" width="240" height="110" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="160" y="90" font-size="14" text-anchor="middle" fill="var(--ink)">चिकनी क्रीम</text><circle cx="110" cy="125" r="8" fill="var(--warm)"/><circle cx="160" cy="130" r="8" fill="var(--warm)"/><circle cx="210" cy="125" r="8" fill="var(--warm)"/><rect x="320" y="50" width="240" height="110" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="440" y="90" font-size="14" text-anchor="middle" fill="var(--ink)">फटी क्रीम</text><circle cx="370" cy="130" r="18" fill="var(--warm)"/><circle cx="470" cy="125" r="22" fill="var(--warm)"/></svg><figcaption>बराबर फैली फैट से चिकनापन आता है; आँच या खटाई से यह टूट सकती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>क्रीम में पानी के बीच फैट की बहुत सारी बूँदें फैली होती हैं।</li><li>फैट से मुलायमपन आता है और स्वाद फैलता है।</li><li>तेज़ आँच या खटाई से यह संतुलन बिगड़ जाता है और फैट अलग हो सकती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>ऊपर तेल की धारियाँ दिखें तो क्रीम फट रही है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>टमाटर की ग्रेवी में क्रीम को तेज़ उबालना। उपाय: आख़िर में, धीमी आँच पर डालें।</li><li>ठंडी क्रीम सीधे डालना। उपाय: उसे थोड़ा गुनगुना कर लें या टेम्पर करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>टमाटर की एक ग्रेवी में आँच बंद करके क्रीम डालें और दूसरी में तेज़ उबाल पर। बनावट की तुलना करें।</p></div>
 <p class="remember">क्रीम आख़िर में, धीरे से डालें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

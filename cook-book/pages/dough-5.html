@@ -32,11 +32,11 @@
 <path d="M40 120 L120 120 L120 90 L180 90 L180 130 L240 130" stroke="var(--spice)" stroke-width="5" fill="none"/><text x="140" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">Uneven: burns and raw</text>
 <line x1="340" y1="110" x2="560" y2="110" stroke="var(--veg)" stroke-width="5"/><text x="450" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">Even: cooks well</text>
 </svg><figcaption>Even thickness gives even results.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Thin areas lose water fast and turn dry or burnt.</li><li>Thick areas need longer, so the centre stays raw.</li><li>Steady pressure and turning the dough keep it round and even.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Roti puffs fully when evenly rolled.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Pressing hard on one side. Use even pressure and turn the dough.</li><li>Too much dry flour. It burns on the pan; dust lightly.</li></ul>
 <div class="try"><strong>Try it</strong><p>Roll one roti deliberately thick at the middle and one even. Cook both and compare.</p></div>
 <p class="remember">Roll evenly, turn often.</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

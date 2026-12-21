@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">चबाने का एहसास लचीले ग्लूटेन (gluten), जमे प्रोटीन और स्टार्च की बनावट से आता है। गूँधना और आराम देना इसे आकार देता है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="आटा + पानी, गूँधें ग्लूटेन बनता है, आराम ढीला होता है, नरम रोटी"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">आटा</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">+ पानी</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">गूँधें</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">ग्लूटेन बनता है</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">आराम</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">ढीला होता है</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">नरम</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">रोटी</text></svg><figcaption>आटा पानी और गूँधने से लचीला बनता है, फिर आराम के बाद नरम हो जाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गेहूँ का आटा और पानी मिलकर ग्लूटेन बनाते हैं, एक लचीला जाल।</li><li>गूँधने से यह बनता है; आराम से ढीला होता है, इसलिए आटा आसानी से बेलता है।</li><li>पनीर के प्रोटीन गर्मी से सख़्त हो जाते हैं। ज़्यादा पकाने पर रबड़ जैसे हो जाते हैं।</li><li>कम भीगे अनाज या कम पानी से खाना सख़्त रहता है; ज़्यादा पकाने पर लिजलिजा हो सकता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>उँगली से दबाने पर आटा धीरे-धीरे वापस उठता है।</li><li>आराम किया आटा बिना फटे खिंचता है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>गूँधते ही आटा बेलना। 20 मिनट आराम दें।</li><li>पनीर ज़्यादा पकाना। आख़िर में डालें।</li><li>चावल या आटे में बहुत कम पानी डालना। नाप कर डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आटे की दो छोटी लोइयाँ बनाएँ। एक गूँधते ही बेलें, दूसरी 20 मिनट आराम के बाद। फ़र्क़ देखें।</p></div>
 <p class="remember">ताक़त के लिए गूँधें, नरमी के लिए आराम दें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

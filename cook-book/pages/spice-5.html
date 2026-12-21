@@ -29,7 +29,7 @@
     <div class="prose">
 <p class="key">More spice does not mean more flavour. Each spice has a job, and cooking method decides how well it does it.</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Layers of flavour from whole spice to finishing spice"><rect x="20" y="60" width="96" height="110" rx="10" fill="var(--warm)" fill-opacity="0.28" stroke="var(--warm)" stroke-width="2"/><text x="68" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">1 Oil +</text><text x="68" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">whole spice</text><polygon points="120,108 132,115 120,122" fill="var(--ink-soft)"/><rect x="136" y="60" width="96" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="184" y="110" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">2 Onion</text><polygon points="236,108 248,115 236,122" fill="var(--ink-soft)"/><rect x="252" y="60" width="96" height="110" rx="10" fill="var(--spice)" fill-opacity="0.28" stroke="var(--spice)" stroke-width="2"/><text x="300" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">3 Ground</text><text x="300" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">spices</text><polygon points="352,108 364,115 352,122" fill="var(--ink-soft)"/><rect x="368" y="60" width="96" height="110" rx="10" fill="var(--cool)" fill-opacity="0.28" stroke="var(--cool)" stroke-width="2"/><text x="416" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">4 Tomato /</text><text x="416" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">water</text><polygon points="468,108 480,115 468,122" fill="var(--ink-soft)"/><rect x="484" y="60" width="96" height="110" rx="10" fill="var(--hot)" fill-opacity="0.28" stroke="var(--hot)" stroke-width="2"/><text x="532" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">5 Finishing</text><text x="532" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">spice</text></svg><figcaption>Flavour is built in layers.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li><strong>Cumin:</strong> earthy, warm base aroma. Suits hot oil.</li>
 <li><strong>Coriander powder:</strong> body, mild citrus. Needs oil plus moisture, not long dry heat.</li>
@@ -37,7 +37,7 @@
 <li><strong>Red chilli:</strong> heat, colour or both, by variety.</li>
 <li><strong>Garam masala:</strong> blend that gives complex finishing aroma.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Dumping every spice in at once. This gives flat or harsh flavour; add them in layers.</li>
 <li>Adding extra turmeric for colour until the dish turns bitter.</li>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

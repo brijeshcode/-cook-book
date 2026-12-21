@@ -35,9 +35,9 @@
 <rect x="358" y="45" width="106" height="60" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="411" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">4 चलाएँ, रुकें</text>
 <rect x="474" y="45" width="116" height="60" rx="6" fill="var(--warm)" stroke="var(--ink)"/><text x="532" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">5 फिर चखें</text>
 </svg><figcaption>संतुलन आने तक दोहराएँ।</figcaption></figure>
-<h2>कदम</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>कदम</h2>
 <ol><li>एक छोटा, ठंडा किया हुआ चम्मच लें। हर बार साफ़ चम्मच लें और ठंडा होने दें ताकि मुँह न जले।</li><li>पहचानें कि क्या कम है या ज़्यादा तेज़ है।</li><li>सिर्फ़ एक चीज़ बदलें, थोड़ी मात्रा में।</li><li>अच्छी तरह चलाएँ और एक मिनट रुकें ताकि घुल जाए।</li><li>फिर चखें और तय करें।</li></ol>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>एक साथ कई चीज़ें न बदलें। पता नहीं चलेगा कि किससे फ़र्क पड़ा।</li><li>पकाने वाले चम्मच से सीधे न चखें। साफ़ चम्मच लें।</li><li>खाना सुरक्षित है या नहीं, यह चखकर न जाँचें। यह गंध, रूप और पकाने के नियमों से तय होता है, स्वाद से नहीं।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>अगली सब्ज़ी में यह तरीका आज़माएँ। हर बदलाव और उसका असर लिखते जाएँ।</p></div>
 <p class="remember">एक बदलाव, फिर रुकें, फिर चखें।</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

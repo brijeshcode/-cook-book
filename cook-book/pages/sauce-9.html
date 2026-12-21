@@ -36,11 +36,11 @@
 <rect x="402" y="50" width="88" height="56" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="446" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Simmer</text>
 <rect x="500" y="50" width="88" height="56" rx="6" fill="var(--warm)" stroke="var(--ink)"/><text x="544" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">Finish</text>
 </svg><figcaption>Stages from first to last.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Aromatics (onion, ginger, garlic) cook in oil to build the base.</li><li>Spices bloom briefly in fat so their flavour spreads.</li><li>Main ingredients (tomato, paste, veg) cook down until oil separates.</li><li>Liquid and simmering marry the flavours and set the thickness.</li><li>A finish of garam masala, kasuri methi, lemon or cream adds fresh aroma.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Each stage has a smell change: raw to sweet, sweet to deep and spiced.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Adding everything together. Flavours stay flat. Layer them.</li><li>Burning spices. Add liquid quickly if the pan is too hot.</li></ul>
 <div class="try"><strong>Try it</strong><p>Taste a small spoon after the onions, after the tomatoes, and after simmering. Notice how the flavour grows.</p></div>
 <p class="remember">Build in stages and taste as you go.</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

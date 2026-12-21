@@ -32,11 +32,11 @@
 <path d="M100 40 L140 40 L140 100 Q120 140 100 100 Z" fill="var(--warm)"/><text x="120" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">गाढ़ा: मोटी परत</text>
 <path d="M450 40 L490 40 L490 100 L500 160 L440 160 L450 100 Z" fill="var(--cool)"/><text x="470" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">पतला: फैलता है</text>
 </svg><figcaption>गाढ़ा घोल चिपकता है; पतला घोल बह जाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गाढ़ा घोल चिपककर मोटी परत बनाता है, जैसे पकोड़े में।</li><li>पतला घोल तवे पर फैलता है, जैसे चीले या डोसे में।</li><li>आटा पानी सोखने में समय लेता है, इसलिए घोल रखने पर गाढ़ा हो जाता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>चम्मच उठाएँ: पकोड़े का घोल चम्मच पर चढ़ना चाहिए; डोसे का घोल धार बनाकर गिरना चाहिए।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>एक साथ बड़ा बदलाव। पानी या आटा थोड़ा-थोड़ा डालें।</li><li>तुरंत नतीजा आँकना। पहले कुछ मिनट आटे को पानी सोखने दें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>बेसन का घोल बनाकर 10 मिनट रुकें। फिर गाढ़ापन देखें और सिर्फ़ एक चम्मच पानी से ठीक करें।</p></div>
 <p class="remember">थोड़ा बदलें, रुकें, फिर देखें।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

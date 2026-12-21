@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">गरम मसाले की ख़ुशबू उड़ने वाली (volatile) होती है। जितनी देर पकेगा, उतनी उड़ेगी। देर से डालने पर ताज़ी महक बनी रहती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="पकाने की शुरुआत, बीच और अंत की समय-रेखा"><rect x="20" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--warm)" fill-opacity="0.28" stroke="var(--warm)" stroke-width="2"/><text x="105.33333333333333" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">शुरुआत</text><text x="105.33333333333333" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">साबुत मसाले</text><text x="105.33333333333333" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">आधार बनाते हैं</text><polygon points="194.66666666666666,108 210.66666666666666,115 194.66666666666666,122" fill="var(--ink-soft)"/><rect x="214.66666666666666" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--spice)" fill-opacity="0.28" stroke="var(--spice)" stroke-width="2"/><text x="300" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">बीच</text><text x="300" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">पिसे मसाले</text><text x="300" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">घुलते हैं</text><polygon points="389.3333333333333,108 405.3333333333333,115 389.3333333333333,122" fill="var(--ink-soft)"/><rect x="409.3333333333333" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="494.66666666666663" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">अंत</text><text x="494.66666666666663" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">आख़िरी मसाला</text><text x="494.66666666666663" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">ख़ुशबू बचाता है</text></svg><figcaption>जल्दी डालना आधार बनाता है; देर से डालना ताज़ी ख़ुशबू बचाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>"मसाले का स्वाद" ज़्यादातर महक है, ज़ुबान का स्वाद नहीं। इसीलिए बंद नाक में खाना फीका लगता है।</li>
 <li>गरमी से ख़ुशबू के अणु खाने से निकलते हैं। बहुत देर पकाएँ तो वे उड़ या टूट जाते हैं।</li>
 <li>गरम मसाला (इलायची, दालचीनी, लौंग, जीरा, काली मिर्च) इन अणुओं से भरपूर है।</li>
 <li>जल्दी डालें तो गहरा, पका-घुला मसाला मिलता है। देर से डालें तो ताज़ी, साफ़ महक। कोई ग़लत नहीं; आपका लक्ष्य तय करता है।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>पतली ग्रेवी में गरम मसाला देर तक न उबालें और फिर सोचें कि स्वाद फीका क्यों है।</li>
 <li>"आख़िर में डालो" को कानून न मानें। नियम औज़ार हैं।</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">गर्मी, भरपूर पानी और समय दालों को नरम करते हैं। राजमा को हमेशा अच्छी तरह उबालें और कभी कच्चा न खाएँ।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="दाल पकाने की समय-रेखा"><rect x="40" y="90" width="520" height="30" rx="6" fill="var(--card)" stroke="var(--ink-soft)"/><rect x="40" y="90" width="110" height="30" rx="6" fill="var(--hot)" opacity="0.5"/><rect x="150" y="90" width="410" height="30" rx="6" fill="var(--warm)" opacity="0.4"/><text x="95" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">तेज़ उबाल</text><text x="355" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">हल्की, लगातार आँच</text><text x="300" y="160" font-size="14" text-anchor="middle" fill="var(--ink)">दबाने पर नरम</text></svg><figcaption>पहले तेज़ उबाल, फिर नरम होने तक लगातार हल्की आँच।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गर्मी कोशिका की दीवारें ढीली करती है और स्टार्च फुलाती है।</li><li>बीजों को भरपूर पानी चाहिए, कम हो तो और डालें।</li><li>पहले उबाल के बाद हल्की आँच बराबर पकाती है। बहुत तेज़ उबाल छिलके फाड़ सकता है।</li><li>कच्चे या अधपके राजमा (kidney beans) में एक प्राकृतिक ज़हर होता है, जिसे अच्छी तरह उबालने से खत्म किया जा सकता है। उन्हें तेज़ और पूरा उबालें, जब तक अंदर तक नरम न हो जाएँ।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>दाल तब पकी है जब उँगलियों में आसानी से मसल जाए।</li><li>चॉक जैसा या कड़ा बीच नहीं बचना चाहिए।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>बर्तन का पानी सूखने देना। उपाय: पानी दाल से ऊपर रखें।</li><li>कड़ा राजमा परोसना। उपाय: पूरी तरह नरम होने तक और पकाएँ।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>हर 10 मिनट पर बर्तन से एक दाना निकालकर दबाएँ। देखें कब वह कड़े से चॉक जैसा और फिर मलाई जैसा होता है।</p></div>
 <p class="remember">पूरा नरम यानी पूरा पका।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

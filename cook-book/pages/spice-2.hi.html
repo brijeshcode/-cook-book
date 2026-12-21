@@ -29,18 +29,18 @@
     <div class="prose">
 <p class="key">मसाला जितना बारीक पिसा हो, गरमी उस पर उतनी जल्दी असर करती है। साबुत मसाले जल्दी डालें; पाउडर को कम और हल्की आँच चाहिए।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="साबुत दाना धीरे खुलता है, पाउडर जल्दी"><rect x="20" y="20" width="272" height="200" rx="10" fill="var(--veg)" fill-opacity="0.22" stroke="var(--veg)" stroke-width="2"/><text x="156" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">साबुत मसाला</text><text x="156" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">ख़ुशबू अंदर बंद</text><text x="156" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">धीरे खुलता है</text><text x="156" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">माफ़ करने वाला</text><text x="156" y="138" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">जल्दी डालें</text><rect x="308" y="20" width="272" height="200" rx="10" fill="var(--spice)" fill-opacity="0.22" stroke="var(--spice)" stroke-width="2"/><text x="444" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">पिसा मसाला</text><text x="444" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कई महीन कण</text><text x="444" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">जल्दी खुलता है</text><text x="444" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">जल्दी जलता है</text><text x="444" y="138" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">नमी चाहिए</text></svg><figcaption>वही मसाला, कड़ाही में बिल्कुल अलग बर्ताव।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>साबुत दाने में ख़ुशबू अंदर रहती है, इसलिए वह धीरे-धीरे गरम होता है।</li>
 <li>पीसने से हज़ारों कण बनते हैं जिनकी सतह बहुत बड़ी होती है। वे जल्दी गरम होते हैं, खुलते हैं और जलते हैं।</li>
 <li>साबुत के उदाहरण: जीरा, राई, सौंफ़, इलायची, लौंग, दालचीनी।</li>
 <li>हल्दी का पीला रंग (curcumin) तेल में अच्छा घुलता है, पर पाउडर बहुत बारीक होता है, इसलिए थोड़ी देर ही भूनें।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>पाउडर का रंग और महक सेकंडों में बदल जाती है; साबुत दानों में ज़्यादा समय लगता है।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>पाउडर को देर तक न भूनें। उसके तुरंत बाद टमाटर या पानी डालें।</li>
 <li>"मसाला भूनना" का मतलब तेज़ आँच नहीं है। इसका मतलब है नियंत्रित आँच।</li>
@@ -76,8 +76,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

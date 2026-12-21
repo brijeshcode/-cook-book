@@ -40,19 +40,19 @@
 </svg><figcaption>मोटा क्रम; पिसे मसाले सबसे जल्दी जलते हैं।</figcaption></figure>
 <figure class="fig"><img src="../assets/img/oil4-fig1.jpg" alt="कड़ाही में गर्म तेल में जीरा, सूखी लाल मिर्च और करी पत्ते भुनते हुए"><figcaption>साबुत मसाले गर्म तेल में खिलते हैं।</figcaption></figure>
 <figure class="fig"><img src="../assets/img/oil4-fig3.jpg" alt="स्टील की कड़ाही में चमकते तेल में जीरा डाला जा रहा है"><figcaption>जीरा चमकते तेल में पड़ते ही छनछनाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>कई मसालों के स्वाद के तत्व चिकनाई में घुलते हैं, पानी में नहीं। तेल में भुना जीरा दाल में उबले जीरे से अलग स्वाद देता है।</li>
 <li>साबुत मसालों को खिलने के लिए सही आँच चाहिए। लाल मिर्च पाउडर, हल्दी और हींग को बस थोड़ी देर का संपर्क चाहिए।</li>
 <li>तैयार होने पर सरसों चटकती है और जीरा गहरा होकर मेवे जैसी ख़ुशबू देता है। लहसुन सुनहरा होता है, फिर अचानक जल जाता है।</li>
 <li>दाल पर डालने से तेल स्वाद को बराबर फैला देता है।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>गंध सबसे अच्छा संकेत है: मेवे जैसी, ख़ुशबूदार यानी तैयार; तेज़, कड़वी यानी जला।</li>
 <li>रंग: जीरा सुनहरा-भूरा होता है; लहसुन हल्का सुनहरा।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>जले, कड़वे मसाले: पहले सब कुछ तैयार रखें और पहली ख़ुशबू आते ही आगे बढ़ें।</li>
 <li>बहुत गर्म तेल में पाउडर न डालें: पहले आँच कम करें।</li>
@@ -88,8 +88,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

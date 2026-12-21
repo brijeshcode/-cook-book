@@ -33,11 +33,11 @@
 <text x="30" y="95" font-size="14" fill="var(--ink)">गाजर</text><rect x="120" y="80" width="320" height="20" fill="var(--warm)"/>
 <text x="30" y="140" font-size="14" fill="var(--ink)">मटर</text><rect x="120" y="125" width="180" height="20" fill="var(--veg)"/>
 <text x="30" y="185" font-size="14" fill="var(--ink)">पालक</text><rect x="120" y="170" width="70" height="20" fill="var(--veg)"/></svg><figcaption>लंबी पट्टी यानी ज़्यादा पकने का समय (मोटा अंदाज़ा)।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>घनी, स्टार्च वाली सब्ज़ियाँ (आलू, गाजर) धीरे गरम होती हैं।</li><li>पतली या कोमल सब्ज़ियाँ (पालक, मटर) जल्दी गरम होती हैं।</li><li>वज़न से ज़्यादा मोटाई मायने रखती है।</li><li>ज़्यादा पानी का मतलब जल्दी पकना नहीं है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>मिली-जुली सब्ज़ी: आलू अभी कड़ा है और मटर गल चुकी है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सब कुछ एक साथ न डालें। देर से पकने वाली पहले, जल्दी पकने वाली आख़िर में।</li><li>पहले आँच तेज़ न करें। टुकड़ों का आकार, भरी कड़ाही, ढक्कन और नमी देखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>बड़ा आलू, मध्यम गाजर और साबुत मटर साथ पकाएँ। फिर सबको एक आकार में काटकर दोबारा पकाएँ। तुलना करें।</p></div>
 <p class="remember">देर से पकने वाली सब्ज़ी: छोटी काटें या पहले डालें। जल्दी पकने वाली: बड़ी काटें या आख़िर में डालें।</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

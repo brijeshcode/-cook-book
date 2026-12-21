@@ -34,11 +34,11 @@
 <rect x="30" y="105" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="130" font-size="14" fill="var(--ink)">भारी → फुलाव, मिलाना, मोटाई, पकाना</text>
 <rect x="30" y="150" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="175" font-size="14" fill="var(--ink)">बेढंगी रोटी → मोटाई या तवे की गर्मी</text>
 </svg><figcaption>समस्या और संभावित कारण।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>चिपचिपा आटा: ज़्यादा पानी या अभी रखा नहीं गया।</li><li>किनारे फटना: आटा बहुत सूखा या बहुत कम देर रखा।</li><li>घोल वाली चीज़ें भारी: कमज़ोर फुलाव, ज़्यादा फेंटना, मोटे टुकड़े या बहुत जल्दी पकाना।</li><li>बेढंगी रोटी: असमान बेलना या तवा बहुत गर्म या ठंडा।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>रखने के बाद आटे की सतह और किनारे देखें।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>चिपचिपे आटे में ढेर सारा आटा मिलाना। पहले उसे रखें, फिर थोड़ा डालें।</li><li>बहुत गर्म तवे पर सेंकना। मध्यम-तेज़ आँच रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>रोटी फटे तो आटा 15 मिनट और रखें और हाथ हल्के गीले करें। फिर बेलकर तुलना करें।</p></div>
 <p class="remember">एक बार में एक ही कारण सुधारें।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

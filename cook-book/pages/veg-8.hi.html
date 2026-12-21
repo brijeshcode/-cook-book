@@ -31,11 +31,11 @@
 <figure class="fig"><svg viewBox="0 0 600 170" role="img" aria-label="कड़े टमाटर से गाढ़े मसाले तक की अवस्थाएँ">
 <circle cx="80" cy="70" r="35" fill="var(--spice)"/><rect x="190" y="40" width="100" height="60" fill="var(--spice)"/><rect x="330" y="40" width="100" height="60" fill="var(--hot)"/><rect x="470" y="40" width="100" height="60" fill="var(--char)"/>
 <text x="80" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">कड़ा</text><text x="240" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">गला हुआ</text><text x="380" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">गाढ़ा</text><text x="520" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">तेल अलग</text></svg><figcaption>पकाने से पानी उड़ता है और स्वाद गाढ़ा होता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>टमाटर: बहुत पानी, अम्ल (सिट्रिक, मैलिक), शक्कर, पेक्टिन।</li><li>गरमी कोशिकाओं को कमज़ोर करती है और वह गलकर सॉस बन जाता है।</li><li>प्याज़ मिठास देता है, टमाटर खटास, तेल भरापन, और मसाले ख़ुशबू।</li><li>पानी उड़ने पर मिश्रण गाढ़ा होता है और किनारों पर तेल दिखने लगता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>"तेल छोड़ना" नमी कम होने का संकेत है, पक जाने की गारंटी नहीं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सिर्फ़ तेल अलग होने पर न रुकें। महक, रंग, गाढ़ापन देखें और यह भी कि कच्चे टमाटर का स्वाद चला गया है।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>थोड़े तेल और नमक के साथ टमाटर पकाएँ। कच्चे, गले, गाढ़े और बहुत भुने हुए चरणों पर चखें।</p></div>
 <p class="remember">टमाटर पानी छोड़ता है, ढाँचा खोता है, फिर गाढ़ा होता है।</p>
@@ -68,8 +68,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

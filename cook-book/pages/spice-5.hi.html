@@ -29,7 +29,7 @@
     <div class="prose">
 <p class="key">ज़्यादा मसाले का मतलब ज़्यादा स्वाद नहीं होता। हर मसाले का एक काम है, और पकाने का तरीका तय करता है कि वह कितना अच्छा करे।</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="साबुत मसाले से लेकर आख़िरी मसाले तक स्वाद की परतें"><rect x="20" y="60" width="96" height="110" rx="10" fill="var(--warm)" fill-opacity="0.28" stroke="var(--warm)" stroke-width="2"/><text x="68" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">1 तेल +</text><text x="68" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">साबुत मसाले</text><polygon points="120,108 132,115 120,122" fill="var(--ink-soft)"/><rect x="136" y="60" width="96" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="184" y="110" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">2 प्याज़</text><polygon points="236,108 248,115 236,122" fill="var(--ink-soft)"/><rect x="252" y="60" width="96" height="110" rx="10" fill="var(--spice)" fill-opacity="0.28" stroke="var(--spice)" stroke-width="2"/><text x="300" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">3 पिसे</text><text x="300" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">मसाले</text><polygon points="352,108 364,115 352,122" fill="var(--ink-soft)"/><rect x="368" y="60" width="96" height="110" rx="10" fill="var(--cool)" fill-opacity="0.28" stroke="var(--cool)" stroke-width="2"/><text x="416" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">4 टमाटर /</text><text x="416" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">पानी</text><polygon points="468,108 480,115 468,122" fill="var(--ink-soft)"/><rect x="484" y="60" width="96" height="110" rx="10" fill="var(--hot)" fill-opacity="0.28" stroke="var(--hot)" stroke-width="2"/><text x="532" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">5 आख़िरी</text><text x="532" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">मसाला</text></svg><figcaption>स्वाद परत दर परत बनता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li><strong>जीरा:</strong> मिट्टी जैसी, गरम बुनियादी ख़ुशबू। गरम तेल में अच्छा।</li>
 <li><strong>धनिया पाउडर:</strong> भराव, हल्की खटास जैसी ताज़गी। तेल और नमी चाहिए, लंबी सूखी आँच नहीं।</li>
@@ -37,7 +37,7 @@
 <li><strong>लाल मिर्च:</strong> किस्म के हिसाब से तीखापन, रंग या दोनों।</li>
 <li><strong>गरम मसाला:</strong> मिश्रण जो आख़िर में जटिल ख़ुशबू देता है।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>सारे मसाले एक साथ न डालें। इससे स्वाद सपाट या कसैला होता है; परतों में डालें।</li>
 <li>रंग के लिए हल्दी इतनी न बढ़ाएँ कि व्यंजन कड़वा हो जाए।</li>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

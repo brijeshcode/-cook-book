@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">Food safety depends on time, temperature, hygiene and the food itself. When in doubt, throw it out; never taste to test.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Cold fridge, Danger warm room, Hot reheated well"><rect x="15" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="102.66666666666667" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Cold</text><text x="102.66666666666667" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">fridge</text><polygon points="194.33333333333334,114 208.33333333333334,120 194.33333333333334,126" fill="var(--ink)"/><rect x="212.33333333333334" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--spice)" opacity=".8" stroke="var(--ink)"/><text x="300" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Danger</text><text x="300" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">warm room</text><polygon points="391.6666666666667,114 405.6666666666667,120 391.6666666666667,126" fill="var(--ink)"/><rect x="409.6666666666667" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="497.33333333333337" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Hot</text><text x="497.33333333333337" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">reheated well</text></svg><figcaption>Keep perishable food cold or hot, not warm.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Refrigerate perishables: cooked rice, dal, paneer, cut fruit, curd.</li><li>Do not leave cooked food out for long, especially in warm weather.</li><li>Moist, cooked food spoils faster than dry food.</li><li>Follow local food-safety guidance for storage times.</li><li>Cooked rice is a known risk if left warm; chill it soon.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Sour smell, slimy texture, mould or bubbles in food that should not have them.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Tasting to see if it is still fine. Discard instead.</li><li>Keeping leftovers too long. Eat or freeze early.</li><li>Dirty hands or spoons in storage containers. Use clean ones.</li></ul>
 <div class="try"><strong>Try it</strong><p>Check your fridge: label every leftover with the date. Decide what to eat soon and what to freeze.</p></div>
 <p class="remember">When in doubt, discard it.</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

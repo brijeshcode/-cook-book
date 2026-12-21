@@ -41,11 +41,11 @@
 <text x="375" y="180" text-anchor="middle" font-size="12" fill="var(--paper)">बाहर जला, अंदर कच्चा</text>
 <text x="90" y="212" font-size="12" fill="var(--ink-soft)">शुरू</text><text x="580" y="212" text-anchor="end" font-size="12" fill="var(--ink-soft)">समय</text>
 </svg><figcaption>वही 10 मिनट, तीन बिल्कुल अलग प्याज़।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>खाने का तापमान कड़ाही के धातु, मोटाई, खाने की मात्रा, पानी, तेल और ढक्कन पर निर्भर करता है।</li><li>"मध्यम आँच" मोटा अंदाज़ा है, तापमान नहीं।</li><li>तेज़ आँच में बाहर पहले भूरा हो जाता है और अंदर नरम नहीं हुआ होता: बाहर जला, अंदर कच्चा।</li><li>धीमी आँच धीरे-धीरे नरम करती है और मिठास बढ़ाती है। पकाना यानी समय के साथ ऊर्जा पर काबू।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>बहुत तेज़: जल्दी भूरापन, धुआँ, कड़वी गंध।</li><li>बहुत धीमी: छन-छन नहीं, खाना बस पड़ा रहता है और फीका रहता है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>"तेज़ आँच जल्दी पकाती है, इसलिए बेहतर है" यह न सोचें। आँच लक्ष्य के हिसाब से रखें।</li><li>रेसिपी में लिखा है इसलिए 8 मिनट पर रुक जाना। खाने को देखें। आपकी कड़ाही, प्याज़ और आँच लिखने वाले से अलग हैं।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक कटे प्याज़ के तीन हिस्से करें। धीमी, मध्यम और तेज़ आँच पर पकाएँ। हर एक का रंग, गंध, आवाज़, बनावट और स्वाद नोट करें।</p></div>
 <p class="remember">आख़िरी फ़ैसला खाने का होता है, घड़ी का नहीं।</p>
@@ -78,8 +78,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

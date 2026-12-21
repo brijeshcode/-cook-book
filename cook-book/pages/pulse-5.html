@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">A pressure cooker raises the boiling point of water, so pulses soften much faster. Follow your cooker's instructions.</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Pressure cooker"><path d="M210 70 H390 V170 Q390 185 375 185 H225 Q210 185 210 170 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="200" y="58" width="200" height="14" rx="4" fill="var(--ink-soft)"/><rect x="290" y="40" width="20" height="18" fill="var(--ink)"/><text x="300" y="135" font-size="14" text-anchor="middle" fill="var(--ink)">Steam: over 100 C</text><text x="300" y="30" font-size="14" text-anchor="middle" fill="var(--ink)">Whistle</text></svg><figcaption>Trapped steam raises pressure and temperature.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Higher pressure raises water's boiling point, so cooking is hotter and faster.</li><li>Time depends on type, age, soaking, quantity and the cooker.</li><li>Rajma and chole usually need more whistles than dal.</li><li>Release pressure by the maker's method before opening.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Test by pressing a seed. If hard, re-pressure for a few minutes.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Forcing the lid open. Fix: wait until the pressure drops fully.</li><li>Copying whistle counts blindly. Fix: adjust for age and soaking.</li></ul>
 <div class="try"><strong>Try it</strong><p>Pressure cook soaked chole and unsoaked chole for the same time. Note the difference in softness.</p></div>
 <p class="remember">Pressure speeds cooking; release it safely.</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -32,11 +32,11 @@
 <ellipse cx="150" cy="110" rx="100" ry="70" fill="var(--veg)"/><rect x="290" y="100" width="40" height="20" fill="var(--ink-soft)"/><polygon points="350,110 325,92 325,128" fill="var(--ink-soft)"/>
 <ellipse cx="450" cy="140" rx="50" ry="25" fill="var(--veg)"/>
 <text x="150" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">कच्चा</text><text x="450" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">पका</text></svg><figcaption>बड़ा ढेर छोटी सी मात्रा बन जाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>ताज़ा पत्ता कोशिकाओं के अंदर पानी के दबाव (turgor) से तना रहता है।</li><li>गरमी से पानी निकलता है, दबाव घटता है, पत्ता मुरझाकर सिकुड़ जाता है।</li><li>ज़्यादातर आयतन पानी और हवा का था।</li><li>ज़्यादा देर पकाने से क्लोरोफ़िल का रंग फीका पड़ता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>मुरझाया और चटक हरा: बन गया। कड़ाही में पानी भरा: पानी ज़्यादा या बहुत देर पकाया।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>पालक या मेथी में ऊपर से पानी न डालें। पत्ते अपना पानी ख़ुद लाते हैं।</li><li>साग शुरू में न डालें। आख़िरी कुछ मिनटों में डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>पालक को थोड़ी देर पकाएँ, और दूसरे हिस्से को पकाते रहें। मात्रा, रंग और निकले पानी की तुलना करें।</p></div>
 <p class="remember">सब्ज़ी जितनी पतली, उतनी जल्दी पकती है।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

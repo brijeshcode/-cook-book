@@ -35,9 +35,9 @@
 <rect x="358" y="45" width="106" height="60" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="411" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">4 Stir, wait</text>
 <rect x="474" y="45" width="116" height="60" rx="6" fill="var(--warm)" stroke="var(--ink)"/><text x="532" y="80" text-anchor="middle" font-size="13" fill="var(--ink)">5 Taste again</text>
 </svg><figcaption>Repeat until balanced.</figcaption></figure>
-<h2>The steps</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>The steps</h2>
 <ol><li>Take a small, cooled spoonful. Use a clean spoon each time and let it cool so you do not burn your mouth.</li><li>Name what is missing or too strong.</li><li>Change only one thing, in a small amount.</li><li>Stir well and wait a minute so it blends in.</li><li>Taste again and decide.</li></ol>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Changing several things at once. You will not know what helped.</li><li>Tasting from the pot with the cooking spoon. Use a clean spoon.</li><li>Tasting to check if food is safe. Smell, look and cooking rules decide that, not a taste.</li></ul>
 <div class="try"><strong>Try it</strong><p>Use this method on your next sabzi. Write down each change and what it did.</p></div>
 <p class="remember">One change, then wait, then taste.</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

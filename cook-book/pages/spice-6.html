@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">Spices burn when heat is high, the spice is dry and exposure is long. Water in the pan is your brake.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Cool, good and too hot oil"><rect x="20" y="20" width="176" height="200" rx="10" fill="var(--cool)" fill-opacity="0.22" stroke="var(--cool)" stroke-width="2"/><text x="108" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Too cool</text><text x="108" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Spice sits quiet</text><text x="108" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Weak smell</text><rect x="212" y="20" width="176" height="200" rx="10" fill="var(--veg)" fill-opacity="0.22" stroke="var(--veg)" stroke-width="2"/><text x="300" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Good</text><text x="300" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Sizzle, crackle</text><text x="300" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Aroma fast</text><text x="300" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">No darkening</text><rect x="404" y="20" width="176" height="200" rx="10" fill="var(--char)" fill-opacity="0.22" stroke="var(--char)" stroke-width="2"/><text x="492" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Too hot</text><text x="492" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Darkens at once</text><text x="492" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Smoke, harsh smell</text></svg><figcaption>Read the pan, then add the spice.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>A potato cube is big and wet, so it heats slowly. Spice powder is tiny and dry, so it burns in seconds.</li>
 <li>Water caps temperature while it evaporates. Add tomato or water right after the powder and the spice is protected.</li>
 <li>Onion in the pan brings water too. In aloo sabzi: oil, cumin, onion, powders, potato.</li>
 <li>Low, medium and high are not real temperatures. A thick pan and a thin pan behave differently.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Trusting the burner knob. Test with the pan itself.</li>
 <li>Adding powder to an empty hot pan. Lower the heat or have liquid ready.</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

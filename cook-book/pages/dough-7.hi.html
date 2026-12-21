@@ -32,11 +32,11 @@
 <rect x="50" y="90" width="200" height="60" rx="8" fill="var(--warm)"/><circle cx="110" cy="115" r="14" fill="var(--hot)"/><circle cx="170" cy="115" r="14" fill="var(--hot)"/><text x="150" y="175" text-anchor="middle" font-size="14" fill="var(--ink)">गर्म तेल: परत जमती है</text>
 <line x1="360" y1="110" x2="560" y2="110" stroke="var(--ink)" stroke-width="2"/><line x1="360" y1="130" x2="560" y2="130" stroke="var(--ink)" stroke-width="2"/><circle cx="440" cy="98" r="12" fill="var(--hot)"/><circle cx="490" cy="98" r="12" fill="var(--hot)"/><text x="460" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">जाली पर निथारें</text>
 </svg><figcaption>तेल की सही गर्मी और फिर निथारने से परत कुरकुरी रहती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गर्म तेल सतह से पानी निकालकर परत को जमा देता है।</li><li>बहुत गीली परत अंदर भाप बनाकर नरम पड़ जाती है।</li><li>बहुत ठंडा तेल अंदर समा जाता है; बहुत गर्म तेल बाहर से जला देता है।</li><li>थाली में फँसी भाप कुरकुरे खाने को नरम कर देती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>खाने के चारों ओर लगातार बुलबुले, सुनहरा रंग, और ठंडा होने पर कड़कड़ की आवाज़।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>टपकते गीले टुकड़े तेल में डालना। फालतू घोल टपक जाने दें।</li><li>गर्म पकोड़े थाली में ढेर लगाना। जाली पर निथारें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>दो पकोड़े तलें: एक जाली पर और एक थाली में निथारें। 5 मिनट बाद कुरकुरापन देखें।</p></div>
 <p class="remember">सूखी सतह, तेल की सही गर्मी, जाली पर निथारें।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

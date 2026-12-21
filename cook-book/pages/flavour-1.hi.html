@@ -41,11 +41,11 @@
 <rect x="310" y="140" width="115" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="367" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">बनावट</text>
 <rect x="440" y="140" width="120" height="40" rx="6" fill="var(--card)" stroke="var(--line)"/><text x="500" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">तीखापन</text>
 </svg><figcaption>स्वाद = रस + गंध + एहसास।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>ज़्यादातर काम खुशबू करती है: नाक बंद हो तो खाना फीका लगता है।</li><li>गर्म खाने की गंध तेज़ होती है, और ठंडा खाना मिठास और नमकीनपन को दबा देता है।</li><li>बनावट तय करती है कि स्वाद मुँह में कितनी देर रहता है।</li><li>मिर्च और काली मिर्च जलन देती हैं, जो एक एहसास है, स्वाद नहीं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>जब पकवान में कुछ गड़बड़ लगे, तो पूछें कि कौन-सा आयाम कम है या ज़्यादा तेज़ है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सिर्फ़ नमक और मसाले से न परखें। खटास, मिठास और खुशबू भी देखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>नाक दबाकर मसाला चाय या सब्ज़ी का एक निवाला खाएँ। फिर नाक छोड़ें और देखें कि क्या वापस आता है।</p></div>
 <p class="remember">स्वाद यानी रस, गंध और एहसास का मेल।</p>
@@ -78,8 +78,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

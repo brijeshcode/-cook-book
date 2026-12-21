@@ -38,11 +38,11 @@
 <text x="455" y="75" text-anchor="start" font-size="14" fill="var(--ink)">कोशिकाओं से पानी</text>
 <text x="455" y="100" text-anchor="start" font-size="14" fill="var(--ink)">नमक की ओर जाता है</text>
 </svg><figcaption>नमक लगे टमाटर पर आया पानी टमाटर के अंदर से आता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>नमक लगा खीरा, टमाटर या पत्तागोभी पानी छोड़ देता है, क्योंकि कोशिकाओं से पानी बाहर आता है।</li><li>नमक वाले पानी में आलू उबालने पर नमक अंदर जाता है, इसलिए पूरा आलू नमकीन होता है। बाद में ऊपर से छिड़का नमक सतह पर ही रहता है।</li><li>नमक के दो काम हैं: स्वाद देना, और पकाने का काम जैसे नमी खींचना।</li><li>नमक कड़वाहट भी घटाता है और दूसरे स्वादों का एहसास बदलता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>कटी सब्ज़ियों पर कुछ ही मिनटों में पानी की बूँदें।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>अगर सूखी, भूरी सब्ज़ी चाहिए तो नमक जल्दी न डालें। नमक आख़िर में डालें।</li><li>ज़्यादा नमक न डालें। थोड़ा डालें, चखें, फिर और डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>प्लेट पर टमाटर के दो टुकड़े रखें। सिर्फ़ एक पर नमक लगाएँ। 10-15 मिनट बाद पानी, कड़ापन और स्वाद की तुलना करें।</p></div>
 <p class="remember">नमक स्वाद भी देता है और पानी भी खींचता है।</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

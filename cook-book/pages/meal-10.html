@@ -29,7 +29,7 @@
     <div class="prose">
 <p class="key">A short journal turns one cook into a lesson. Note what you did, what changed and what to change next time.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Do, Observe, Write, Adjust"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="78" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Do</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="226" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Observe</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="374" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Write</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="522" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">Adjust</text></svg><figcaption>The learning loop.</figcaption></figure>
-<h2>What to record</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>What to record</h2>
 <table>
 <thead><tr><th>Item</th><th>Example</th></tr></thead>
 <tbody>
@@ -42,7 +42,7 @@
 <tr><td>Change next time</td><td>Less water, more salt</td></tr>
 </tbody>
 </table>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Writing only "it was good". Note specific details.</li><li>Changing many things at once. Change one and note the result.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook one dish this week and fill this table. Cook it again with one change and compare notes.</p></div>
 <p class="remember">Write it down and you will improve faster.</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

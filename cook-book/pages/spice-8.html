@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">Garam masala's aroma is volatile. The longer it cooks, the more escapes. Adding it late keeps the fresh smell.</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Timeline from beginning to middle to end of cooking"><rect x="20" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--warm)" fill-opacity="0.28" stroke="var(--warm)" stroke-width="2"/><text x="105.33333333333333" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Beginning</text><text x="105.33333333333333" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Whole spices</text><text x="105.33333333333333" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">build the base</text><polygon points="194.66666666666666,108 210.66666666666666,115 194.66666666666666,122" fill="var(--ink-soft)"/><rect x="214.66666666666666" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--spice)" fill-opacity="0.28" stroke="var(--spice)" stroke-width="2"/><text x="300" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Middle</text><text x="300" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Ground spices</text><text x="300" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">blend in</text><polygon points="389.3333333333333,108 405.3333333333333,115 389.3333333333333,122" fill="var(--ink-soft)"/><rect x="409.3333333333333" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="494.66666666666663" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">End</text><text x="494.66666666666663" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Finishing spice</text><text x="494.66666666666663" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">keeps aroma</text></svg><figcaption>Early builds a base; late keeps the fresh aroma.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Much of "spice flavour" is smell, not taste. That is why a blocked nose makes food seem bland.</li>
 <li>Heat helps aroma molecules leave the food. Cook too long and they evaporate or break down.</li>
 <li>Garam masala (cardamom, cinnamon, cloves, cumin, pepper) is rich in these molecules.</li>
 <li>Early addition gives a deeper, cooked-in spice. Late addition gives fresh, noticeable aroma. Neither is wrong; it is your goal.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Boiling garam masala for a long time in a thin gravy, then wondering why it is flat.</li>
 <li>Treating "add at the end" as a law. Rules are tools.</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

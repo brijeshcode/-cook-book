@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">पकाने से सब्ज़ी, दाल, अनाज और आटे की बनावट नरम होती है। कितना नरम सही है, यह डिश पर निर्भर है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="कच्चा सख़्त, नरम बिल्कुल सही, गला हुआ ज़्यादा हो गया"><rect x="15" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="102.66666666666667" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">कच्चा</text><text x="102.66666666666667" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">सख़्त</text><polygon points="194.33333333333334,114 208.33333333333334,120 194.33333333333334,126" fill="var(--ink)"/><rect x="212.33333333333334" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="300" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">नरम</text><text x="300" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">बिल्कुल सही</text><polygon points="391.6666666666667,114 405.6666666666667,120 391.6666666666667,126" fill="var(--ink)"/><rect x="409.6666666666667" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--char)" opacity=".8" stroke="var(--ink)"/><text x="497.33333333333337" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">गला हुआ</text><text x="497.33333333333337" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">ज़्यादा हो गया</text></svg><figcaption>पकने के समय के साथ खाना सख़्त से नरम और फिर गल जाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गर्मी और नमी सब्ज़ियों के रेशे और चावल-दाल के स्टार्च को नरम करती है।</li><li>चार बातें इसे तय करती हैं: समय, नमी, टुकड़े का आकार और खटास।</li><li>खटास (इमली, टमाटर, नींबू) सब्ज़ी और दाल को नरम होने में देर कराती है।</li><li>लक्ष्य बदलता है: दाल नरम चाहिए, पर भुनी भिंडी में थोड़ा कुरकुरापन रहे।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>चाकू या काँटा हल्के प्रतिरोध से अंदर जाता है।</li><li>दबाने पर अनाज या दाल उँगलियों में आसानी से टूटती है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>दाल गलने से पहले टमाटर या इमली डालना। पहले गलाएँ, फिर खटास डालें।</li><li>बड़े-छोटे टुकड़े मिलाना। एक-से काटें।</li><li>सिर्फ़ समय देखकर पकाना। छूकर जाँचें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आलू के दो टुकड़े उबालें, एक बड़ा और एक छोटा। हर 3 मिनट में चुभाकर देखें कि कौन-सा कब नरम हुआ।</p></div>
 <p class="remember">तय करें कितना नरम चाहिए, फिर बार-बार जाँचें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

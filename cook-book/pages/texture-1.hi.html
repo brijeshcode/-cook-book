@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">माउथफील (mouthfeel) यानी मुँह में खाने का एहसास। स्वाद और टेक्सचर साथ काम करते हैं, इसलिए सही नमक वाली डिश भी अटपटी लग सकती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="चिकना क्रीमी, सूखा तैलीय, कुरकुरा चबाने वाला, किरकिरा पनीला"><rect x="15" y="80" width="133.5" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="81.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">चिकना</text><text x="81.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">क्रीमी</text><rect x="160.5" y="80" width="133.5" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="227.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">सूखा</text><text x="227.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">तैलीय</text><rect x="306" y="80" width="133.5" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="372.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">कुरकुरा</text><text x="372.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">चबाने वाला</text><rect x="451.5" y="80" width="133.5" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="518.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">किरकिरा</text><text x="518.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">पनीला</text></svg><figcaption>माउथफील के आम शब्द।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>टेक्सचर के शब्द: चिकना, क्रीमी, सूखा, तैलीय, कुरकुरा, चबाने वाला, किरकिरा, पनीला।</li><li>टेक्सचर बनावट से आता है: पानी, चिकनाई, स्टार्च, प्रोटीन और रेशा।</li><li>अच्छी डिश में टेक्सचर जान-बूझकर मिलाए जाते हैं, जैसे नरम चावल के साथ कुरकुरा पापड़।</li><li>दिमाग स्वाद और एहसास को साथ परखता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>स्वाद परखने से पहले धीरे चबाएँ और टेक्सचर का नाम लें।</li><li>पूछें: बहुत गाढ़ा है, बहुत पतला, बहुत सख़्त या बहुत नरम?</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>पनीली दाल में सिर्फ़ नमक ठीक करना। टेक्सचर भी देखें।</li><li>सब कुछ नरम परोसना। कुछ कुरकुरा या ताज़ा भी जोड़ें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक चम्मच सादा दही, फिर भुनी मूँगफली, फिर सादा उबला चावल खाएँ। हर एक के लिए टेक्सचर का एक शब्द लिखें।</p></div>
 <p class="remember">स्वाद और टेक्सचर साथ परखे जाते हैं।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

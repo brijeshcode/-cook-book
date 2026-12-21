@@ -42,11 +42,11 @@
 <text x="150" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">soft, mild, little browning</text>
 <text x="450" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">browned, crisp, roasted</text>
 </svg><figcaption>Same potato, different environment, different result.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Water transfers heat, softens food, dissolves flavour and moves it around.</li><li>It also prevents burning, because water soaks up heat as it turns to steam.</li><li>Boiled potato: soft, moist, mild. Roasted potato: browned, crisp, richer.</li><li>The ingredient did not change. The cooking conditions did.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Liquid around food, bubbling: wet cooking.</li><li>Sizzle, then dry surface and colour: dry cooking.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Roasting food crowded and wet, then wondering why it will not brown. Give it space and let steam escape.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook one potato in two ways: boiled in water, and pan-roasted in oil with no water. Compare texture, surface, colour and flavour.</p></div>
 <p class="remember">Water softens. Dry heat browns.</p>
@@ -79,8 +79,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

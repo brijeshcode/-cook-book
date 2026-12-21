@@ -29,18 +29,18 @@
     <div class="prose">
 <p class="key">The finer a spice is ground, the faster heat acts on it. Whole spices go in early; powders need short, gentle heat.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Whole seed releases slowly, powder releases fast"><rect x="20" y="20" width="272" height="200" rx="10" fill="var(--veg)" fill-opacity="0.22" stroke="var(--veg)" stroke-width="2"/><text x="156" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Whole spice</text><text x="156" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Aroma sealed inside</text><text x="156" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Slow release</text><text x="156" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Forgiving</text><text x="156" y="138" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Goes in early</text><rect x="308" y="20" width="272" height="200" rx="10" fill="var(--spice)" fill-opacity="0.22" stroke="var(--spice)" stroke-width="2"/><text x="444" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Powdered spice</text><text x="444" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Many tiny particles</text><text x="444" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Fast release</text><text x="444" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Burns fast</text><text x="444" y="138" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Needs moisture</text></svg><figcaption>Same spice, very different behaviour in the pan.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>A whole seed keeps aroma inside, so it heats gradually.</li>
 <li>Grinding makes thousands of particles with huge surface area. They heat, release and burn quickly.</li>
 <li>Whole examples: cumin, mustard, fennel, cardamom, cloves, cinnamon.</li>
 <li>Turmeric's yellow (curcumin) mixes well with oil, but the powder is very fine, so heat it briefly.</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>Powder changes colour and smell within seconds; whole seeds take longer.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Frying powders for a long time. Add tomato or water right after them.</li>
 <li>Thinking "frying spices" means high heat. It means controlled heat.</li>
@@ -76,8 +76,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

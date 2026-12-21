@@ -29,7 +29,7 @@
     <div class="prose">
 <p class="key">A good session follows a clear order. Plan first, cook efficiently, finish delicate things last, then store leftovers.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Plan and check, Long tasks, Prep and cook, Finish and serve"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Plan</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and check</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Long</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">tasks</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Prep</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and cook</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">Finish</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">and serve</text></svg><figcaption>Four phases of a cooking session.</figcaption></figure>
-<h2>The order</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>The order</h2>
 <ol>
 <li>Read the plan.</li>
 <li>Check ingredients and equipment.</li>
@@ -40,7 +40,7 @@
 <li>Finish delicate textures and aromas (fresh coriander, tadka, crisp toppings).</li>
 <li>Serve, then store leftovers promptly.</li>
 </ol>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Starting without checking supplies. Check first.</li><li>Leaving leftovers on the counter. Store them soon after the meal.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook dal, rice and a sabzi using this order. Write the clock time at each step and see where you lost time.</p></div>
 <p class="remember">Plan, prep, cook in order, finish last, store promptly.</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -34,11 +34,11 @@
 <rect x="320" y="30" width="240" height="140" rx="8" fill="var(--card)" stroke="var(--spice)" stroke-width="2"/><text x="440" y="58" text-anchor="middle" font-size="15" fill="var(--ink)">Don't</text>
 <text x="340" y="88" font-size="13" fill="var(--ink)">Use dirty containers</text><text x="340" y="113" font-size="13" fill="var(--ink)">Keep batter too long</text><text x="340" y="138" font-size="13" fill="var(--ink)">Taste doubtful food</text>
 </svg><figcaption>Simple habits keep fermented foods safe.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Harmful microbes can grow alongside helpful ones if conditions are poor.</li><li>Clean tools and trusted methods favour helpful microbes.</li><li>Cold slows microbes, so refrigerate batter once it is ready.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Mould, strange colour or a rotten smell are warning signs.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Eating food that smells wrong because it is fermented. Discard it.</li><li>Leaving ready batter out for days. Refrigerate it.</li></ul>
 <div class="try"><strong>Try it</strong><p>When your batter is ready, move half to the fridge. Compare smell and taste of cooked results over the next two days.</p></div>
 <p class="remember">When in doubt, throw it out.</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

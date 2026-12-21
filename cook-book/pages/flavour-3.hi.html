@@ -37,11 +37,11 @@
 <rect x="360" y="50" width="200" height="90" rx="8" fill="var(--veg)" stroke="var(--ink)"/>
 <text x="460" y="100" text-anchor="middle" font-size="15" fill="var(--ink)">ताज़ा, संतुलित</text>
 </svg><figcaption>थोड़ी खटास रिचनेस को हल्का करती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>खटास से मुँह में पानी आता है और चिकनाई के बाद ताज़गी मिलती है।</li><li>यह मक्खन वाली ग्रेवी और तली चीज़ों का भारीपन संतुलित करती है।</li><li>नींबू का रस और ताज़ा धनिया ज़्यादा पकाने पर ताज़गी खो देते हैं, इसलिए आख़िर में डालें।</li><li>इमली और टमाटर पकने पर नरम और गहरे हो जाते हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>भारी या फीका पकवान जो नींबू निचोड़ने से जाग जाए, उसे खटास चाहिए थी।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>एक साथ बहुत न डालें। आधा चम्मच डालें, चखें, फिर दोहराएँ।</li><li>नींबू का रस देर तक न पकाएँ। वह कड़वा और बेस्वाद हो जाता है।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>रिच पनीर ग्रेवी का एक चम्मच लें। नींबू की कुछ बूँदें डालकर चलाएँ और सादे चम्मच से तुलना करें।</p></div>
 <p class="remember">खटास भारीपन उठाती है। ताज़ी खटास आख़िर में डालें।</p>
@@ -74,8 +74,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

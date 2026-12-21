@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">प्रेशर कुकर पानी का उबलने का तापमान बढ़ा देता है, इसलिए दालें बहुत जल्दी नरम होती हैं। अपने कुकर की हिदायतें मानें।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="प्रेशर कुकर"><path d="M210 70 H390 V170 Q390 185 375 185 H225 Q210 185 210 170 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="200" y="58" width="200" height="14" rx="4" fill="var(--ink-soft)"/><rect x="290" y="40" width="20" height="18" fill="var(--ink)"/><text x="300" y="135" font-size="14" text-anchor="middle" fill="var(--ink)">भाप: 100°C से ज़्यादा</text><text x="300" y="30" font-size="14" text-anchor="middle" fill="var(--ink)">सीटी</text></svg><figcaption>फँसी भाप दबाव और तापमान बढ़ाती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>ज़्यादा दबाव पानी का उबाल बिंदु बढ़ाता है, इसलिए पकना ज़्यादा गर्म और तेज़ होता है।</li><li>समय दाल के प्रकार, पुरानेपन, भिगोने, मात्रा और कुकर पर निर्भर है।</li><li>राजमा और छोले को आमतौर पर दाल से ज़्यादा सीटियाँ चाहिए।</li><li>खोलने से पहले कुकर बनाने वाले के बताए तरीके से दबाव निकालें।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>दाना दबाकर जाँचें। कड़ा हो तो कुछ मिनट और प्रेशर में पकाएँ।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>ज़बरदस्ती ढक्कन खोलना। उपाय: दबाव पूरा उतरने तक रुकें।</li><li>सीटियाँ बिना सोचे गिनना। उपाय: पुरानेपन और भिगोने के हिसाब से बदलें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>भिगोए और बिना भिगोए छोले को एक ही समय प्रेशर में पकाएँ। नरमी का फ़र्क देखें।</p></div>
 <p class="remember">प्रेशर पकाना तेज़ करता है; दबाव सुरक्षित तरीके से निकालें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

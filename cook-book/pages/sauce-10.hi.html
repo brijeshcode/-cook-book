@@ -33,7 +33,7 @@
 <rect x="330" y="30" width="230" height="100" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="445" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">स्टार्च का घोल</text><text x="445" y="100" text-anchor="middle" font-size="13" fill="var(--ink-soft)">चमकदार, हल्का</text>
 <text x="300" y="85" text-anchor="middle" font-size="16" fill="var(--ink)">बनाम</text>
 </svg><figcaption>एक ही ग्रेवी, दो तरीके।</figcaption></figure>
-<h2>याद रखने की बातें</h2>
+<h2><span class="ico" aria-hidden="true">📌</span>याद रखने की बातें</h2>
 <ul><li>बॉडी पिसी चीज़ों, मेवों, दूध-दही, स्टार्च, पानी सुखाने और कणों से आती है।</li><li>स्वाद के लिए सुखाएँ, जल्दी के लिए स्टार्च से गाढ़ा करें।</li><li>दही और मेवों के साथ आँच धीमी रखें।</li><li>गाढ़ापन धीरे-धीरे ठीक करें और दोबारा चखें।</li></ul>
 <div class="try"><strong>अभ्यास</strong><p>सादी टमाटर-प्याज़ की ग्रेवी बनाकर दो हिस्सों में बाँटें। एक को सुखाकर और दूसरी को थोड़े स्टार्च के घोल से गाढ़ा करें। स्वाद, चमक और बनावट की तुलना करें।</p></div>
 <p class="remember">तंत्र को समझें, फिर एक बार में एक ही चीज़ बदलें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

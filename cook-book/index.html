@@ -223,14 +223,14 @@
   <div class="band__head">How Every Lesson Works</div>
   <div class="two">
     <ul class="framework">
-      <li><strong>Big idea</strong> — the lesson in one sentence.</li>
-      <li><strong>Picture</strong> — a simple diagram of what happens.</li>
-      <li><strong>What’s happening</strong> — a few short bullets.</li>
+      <li>💡 <strong>Big idea</strong> — the lesson in one sentence.</li>
+      <li>🖼️ <strong>Picture</strong> — a simple diagram of what happens.</li>
+      <li>🔬 <strong>What’s happening</strong> — a few short bullets.</li>
     </ul>
     <ul class="framework">
-      <li><strong>How to spot it &amp; Avoid</strong> — signs and common mistakes.</li>
-      <li><strong>Try it</strong> — a small test you run yourself.</li>
-      <li><strong>Remember</strong> — one line to keep.</li>
+      <li>👀 <strong>How to spot it &amp; Avoid</strong> — signs and common mistakes.</li>
+      <li>🧪 <strong>Try it</strong> — a small test you run yourself.</li>
+      <li>📌 <strong>Remember</strong> — one line to keep.</li>
     </ul>
   </div>
 </section>
@@ -276,8 +276,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -40,11 +40,11 @@
 <circle cx="510" cy="100" r="26" fill="var(--warm)"/><text x="510" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">Fat</text>
 <text x="455" y="150" text-anchor="middle" font-size="13" fill="var(--ink-soft)">A few laws, any dish</text>
 </svg><figcaption>Learn the laws once. Every recipe then makes sense.</figcaption></figure>
-<h2>The idea</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>The idea</h2>
 <ul><li>In physics you learn force, motion and energy, not 500 answers.</li><li>Cooking works the same way. Learn how food behaves and you can solve any dish.</li><li>Ask "what is happening to my food?" instead of "what is the recipe?"</li></ul>
-<h2>Example: the onion</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>Example: the onion</h2>
 <ul><li>5 min: soft. 10 min: sweet. 15 min: golden. 20-30 min: deep brown. 40+ min: burnt and bitter.</li><li>Nothing magical happens. Heat changes the sugars inside the onion.</li></ul>
-<h2>What we will do</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>What we will do</h2>
 <ul><li>Start with heat, the most important topic.</li><li>Move on to water, fat, vegetables, spices, browning, flavour and texture.</li><li>Use Indian vegetarian dishes as our examples throughout.</li></ul>
 <p class="remember">Understand why a step exists and you no longer need the recipe.</p>
     </div>
@@ -76,8 +76,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

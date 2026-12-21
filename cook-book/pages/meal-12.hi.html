@@ -28,7 +28,7 @@
     </header>
     <div class="prose">
 <p class="key">आप तब पूरा कर चुके हैं जब नीचे हर बात अपने शब्दों में समझा सकें और अपने पकाने में दिखा सकें।</p>
-<h2>चेकलिस्ट</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>चेकलिस्ट</h2>
 <ul>
 <li>☐ समझाएँ कि खाने में गर्मी कैसे चलती है।</li>
 <li>☐ नमी और भाप बनने को नियंत्रित करें।</li>
@@ -76,8 +76,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

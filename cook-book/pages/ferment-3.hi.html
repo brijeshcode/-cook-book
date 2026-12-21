@@ -35,11 +35,11 @@
 <text x="480" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">बहुत गर्म: नुकसान</text>
 <text x="300" y="160" text-anchor="middle" font-size="14" fill="var(--ink)">तापमान बढ़ता है →</text>
 </svg><figcaption>सूक्ष्मजीव गर्माहट में सबसे अच्छा काम करते हैं और बहुत गर्मी से नुकसान होता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गर्म: सूक्ष्मजीव बढ़ते हैं और तेज़ी से गैस बनाते हैं।</li><li>ठंडा: उसी घोल को बहुत ज़्यादा समय लगता है।</li><li>बहुत गर्म: सूक्ष्मजीव ख़राब हो जाते हैं और फूलना रुक जाता है।</li><li>समय मौसम, रसोई के तापमान और घोल पर निर्भर करता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>गर्मी में घोल कुछ घंटों में तैयार हो सकता है; सर्दी में बहुत ज़्यादा समय लग सकता है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>घड़ी के हिसाब से तय समय। घंटों से नहीं, मात्रा और महक से परखें।</li><li>घोल को बहुत गर्म सतह पर रखना। हल्की गुनगुनी जगह चुनें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक घोल को दो साफ़ बर्तनों में बाँटें। एक गर्म जगह और एक ठंडी जगह रखें। उतने ही घंटे बाद फूलना देखकर तुलना करें।</p></div>
 <p class="remember">ख़मीर को घड़ी से नहीं, रूप और महक से परखें।</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -517,7 +517,7 @@ a:focus-visible, button:focus-visible {
 .prose .try { margin: 1.6rem 0; padding: 1rem 1.2rem; border: 2px dashed var(--accent); border-radius: 12px; }
 .prose .try > strong:first-child { display: block; font-family: var(--sans); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
 .prose .remember { font-weight: 600; padding: .9rem 1.2rem; background: var(--ink); color: var(--paper); border-radius: 10px; }
-.prose .remember::before { content: "★ Remember — "; color: var(--warm); }
+.prose .remember::before { content: "📌 Remember — "; color: var(--warm); }
 
 /* ---- index chapter grid --------------------------------------------------- */
 .chaps { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
@@ -565,4 +565,10 @@ html[lang="hi"] .toc__label, html[lang="hi"] .eyebrow, html[lang="hi"] .chap__ey
 html[lang="hi"] .pager .dir, html[lang="hi"] .prose .try > strong:first-child { letter-spacing: .02em; text-transform: none; font-size: .85rem; font-weight: 700; }
 html[lang="hi"] .toc a.toc__item { line-height: 1.55; }
 html[lang="hi"] .prose .fig svg, html[lang="hi"] .chap__fig svg { font-family: "Mukta", "Nirmala UI", sans-serif; }
-html[lang="hi"] .prose .remember::before { content: "★ याद रखें — "; }
+html[lang="hi"] .prose .remember::before { content: "📌 याद रखें — "; }
+
+.prose .key::before { content: "💡 "; }
+.prose .try > strong:first-child::before { content: "🧪 "; }
+.prose h2 .ico { margin-right: .45em; }
+.prose .fig figcaption::before { content: "🖼️ "; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

@@ -34,11 +34,11 @@
 <rect x="310" y="40" width="130" height="90" rx="8" fill="var(--warm)"/><text x="375" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">सरसों</text><text x="375" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">नाक में लगे</text>
 <rect x="450" y="40" width="125" height="90" rx="8" fill="var(--hot)"/><text x="512" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">अदरक</text><text x="512" y="105" text-anchor="middle" font-size="12" fill="var(--ink)">गरम, चटपटा</text>
 </svg><figcaption>अलग तीखापन, अलग एहसास।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>मिर्च ज़ुबान और होंठों में जलन करती है।</li><li>काली मिर्च तेज़ होती है और गले में देर तक रहती है।</li><li>सरसों और कच्चा अदरक नाक और मुँह में तेज़ लग सकते हैं।</li><li>खाना रखा रहे तो तीखापन बढ़ता है, और मिर्च के बीज व अंदर की सफ़ेद नसों में ज़्यादा होता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>एक मिनट बाद भी बढ़ता तीखापन बाद में और तेज़ लगेगा।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>तीखापन तुरंत न परखें। एक-दो मिनट रुकें।</li><li>मिर्च एक साथ ज़्यादा न डालें। थोड़ी डालें और इंतज़ार करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>मिर्च डालते ही सब्ज़ी का एक चम्मच चखें, फिर 5 मिनट बाद दोबारा। देखें कि तीखापन कैसे बदला।</p></div>
 <p class="remember">तीखापन धीरे डालें और उसे उभरने का समय दें।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

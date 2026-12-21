@@ -37,11 +37,11 @@
 </g>
 <path d="M145 85h15M290 85h15M435 85h15" stroke="var(--ink)" stroke-width="2"/>
 </svg><figcaption>Every lesson follows this loop.</figcaption></figure>
-<h2>The chef's questions</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>The chef's questions</h2>
 <ul><li>What is the main ingredient, and how much water does it hold?</li><li>Does it brown well? Does it cook fast?</li><li>Does it need high heat or gentle heat?</li><li>When should I add acid? Does it need to rest?</li></ul>
-<h2>Why Indian vegetarian cooking</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>Why Indian vegetarian cooking</h2>
 <ul><li>Its techniques are rich. Heat is the same for dal or risotto.</li><li>Browning is the same for paneer tikka or any grilled food.</li><li>Master these principles and other cuisines become easy.</li></ul>
-<h2>No memorising</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>No memorising</h2>
 <ul><li>Instead of "cook onions until golden", ask why they change colour.</li><li>Ask what happens if the heat is too high, or the pan is crowded.</li></ul>
 <p class="remember">The food is the final authority, not the recipe.</p>
     </div>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

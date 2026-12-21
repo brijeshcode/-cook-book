@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">कुरकुरे खाने की बनावट सूखी और कड़क होती है, जो काटने पर टूटती है। सतह की नमी और फँसी भाप इसकी दुश्मन हैं।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="खुली जाली पर कुरकुरा रहता है, ढकी प्लेट में नरम पड़ जाता है"><rect x="40" y="110" width="200" height="22" rx="4" fill="var(--warm)" stroke="var(--ink)"/><line x1="60" y1="140" x2="60" y2="190" stroke="var(--ink)" stroke-width="3"/><line x1="220" y1="140" x2="220" y2="190" stroke="var(--ink)" stroke-width="3"/><text x="140" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">खुली जाली: भाप निकलती है</text><text x="140" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">कुरकुरा रहता है</text><path d="M330 140 Q430 40 530 140 Z" fill="var(--card)" stroke="var(--ink)"/><rect x="350" y="140" width="160" height="22" rx="4" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><path d="M380 130 q10 -15 0 -30 M430 130 q10 -15 0 -30 M480 130 q10 -15 0 -30" fill="none" stroke="var(--cool)" stroke-width="2"/><text x="430" y="30" text-anchor="middle" font-size="14" fill="var(--ink)">ढका: भाप फँसती है</text><text x="430" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">नरम पड़ जाता है</text></svg><figcaption>ढक्कन के नीचे फँसी भाप कुरकुरी परत को नरम कर देती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>कुरकुरा यानी सूखा और कड़क; काटने पर टूट जाता है।</li><li>सतह का पानी भाप बनकर परत को नरम कर देता है।</li><li>गरम पकौड़े और समोसे भाप छोड़ते हैं। फँसी भाप से वे सीले हो जाते हैं।</li><li>सूखी, अच्छी भूरी परत ज़्यादा देर कुरकुरी रहती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>आवाज़: साफ़ कुरकुर या कड़क की।</li><li>देखने में: सूखी, एक-सी भूरी सतह।</li><li>छूने पर: कड़क, मुड़ता नहीं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>गरम तला खाना प्लेट में एक के ऊपर एक रखना। जाली या कागज़ पर निकालें।</li><li>गरम तले खाने को कसकर ढकना। खुला या हल्का ढका रखें।</li><li>तेल कम गरम होने से खाना तेल सोख लेता है। तेल गरम रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>दो पकौड़े तलें। एक जाली पर रखें, दूसरा बंद डिब्बे में। 10 मिनट बाद दोनों देखें।</p></div>
 <p class="remember">भाप निकलने दें तो कुरकुरा खाना कुरकुरा रहता है।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

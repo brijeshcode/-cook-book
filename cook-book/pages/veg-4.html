@@ -33,11 +33,11 @@
 <text x="30" y="95" font-size="14" fill="var(--ink)">Carrot</text><rect x="120" y="80" width="320" height="20" fill="var(--warm)"/>
 <text x="30" y="140" font-size="14" fill="var(--ink)">Peas</text><rect x="120" y="125" width="180" height="20" fill="var(--veg)"/>
 <text x="30" y="185" font-size="14" fill="var(--ink)">Spinach</text><rect x="120" y="170" width="70" height="20" fill="var(--veg)"/></svg><figcaption>Longer bar means longer cooking time (rough guide).</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Dense, starchy vegetables (potato, carrot) heat slowly.</li><li>Thin or tender ones (spinach, peas) heat fast.</li><li>Thickness matters more than weight.</li><li>High water does not mean fast cooking.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Mixed sabzi: potato still firm while peas are mush.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Adding everything together. Add slow vegetables first, fast ones last.</li><li>Raising the flame first. Check piece size, crowded pan, lid and moisture.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook large potato, medium carrot and whole peas together. Then repeat with everything the same size. Compare.</p></div>
 <p class="remember">Slow vegetables: cut smaller or start first. Fast ones: cut bigger or add last.</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

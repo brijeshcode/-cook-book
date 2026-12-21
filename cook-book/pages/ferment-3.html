@@ -35,11 +35,11 @@
 <text x="480" y="70" text-anchor="middle" font-size="14" fill="var(--ink)">Too hot: harmed</text>
 <text x="300" y="160" text-anchor="middle" font-size="14" fill="var(--ink)">Rising temperature →</text>
 </svg><figcaption>Microbes work best in warmth and are harmed by very high heat.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Warm: microbes multiply and produce gas quickly.</li><li>Cool: the same batter takes much longer.</li><li>Very hot: microbes are damaged and rising stops.</li><li>Time depends on season, kitchen temperature and the batter itself.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Summer batter may be ready in hours; winter batter may need much longer.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Fixed clock timings. Judge by volume and aroma, not hours.</li><li>Placing batter on a very hot surface. Choose a gently warm spot.</li></ul>
 <div class="try"><strong>Try it</strong><p>Split one batter into two clean vessels. Keep one in a warm spot and one in a cooler spot. Compare the rise after the same hours.</p></div>
 <p class="remember">Judge fermentation by how it looks and smells, not by the clock.</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

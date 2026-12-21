@@ -32,11 +32,11 @@
 <rect x="200" y="70" width="200" height="30" fill="var(--veg)"/><circle cx="240" cy="55" r="3" fill="var(--ink)"/><circle cx="300" cy="50" r="3" fill="var(--ink)"/><circle cx="360" cy="55" r="3" fill="var(--ink)"/>
 <path d="M230 100 v35 M300 100 v35 M370 100 v35" stroke="var(--cool)" stroke-width="4"/><ellipse cx="300" cy="150" rx="110" ry="12" fill="var(--cool)"/>
 <text x="300" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">ऊपर नमक, पानी बाहर खिंचा</text><text x="190" y="55" text-anchor="end" font-size="14" fill="var(--ink)">नमक</text></svg><figcaption>पानी नमकीन सतह की ओर जाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>कोशिकाओं के बाहर का नमक पानी खींचता है। खीरा नरम और गीला हो जाता है।</li><li>नमक मिठास और खटास (जैसे टमाटर की) को भी उभारता है।</li><li>पकाते समय नमक डालने से सब्ज़ी पकते-पकते नमकीन हो जाती है (आलू की सब्ज़ी)।</li><li>कुरकुरी तली सब्ज़ियों में जल्दी नमक सतह को गीला कर देता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>नमक लगी सब्ज़ियों के नीचे पानी जमा होना।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>पकौड़े की सब्ज़ियों या भिंडी में नमक बहुत पहले न डालें। तलने से ठीक पहले डालें।</li><li>कोई तयशुदा नियम न मानें। सोचें कि नमी और बनावट से आपको क्या चाहिए।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>खीरे के दो टुकड़े 15-20 मिनट रखें, एक पर नमक और दूसरे पर नहीं। पानी, कड़ेपन और स्वाद की तुलना करें।</p></div>
 <p class="remember">नमक स्वाद देता है, पानी खिसकाता है और स्वाद तीखा करता है।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

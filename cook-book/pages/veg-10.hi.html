@@ -32,11 +32,11 @@
 <rect x="30" y="50" width="120" height="60" fill="var(--hot)"/><rect x="170" y="50" width="120" height="60" fill="var(--warm)"/><rect x="310" y="50" width="120" height="60" fill="var(--veg)"/><rect x="450" y="50" width="120" height="60" fill="var(--cool)"/>
 <text x="90" y="85" text-anchor="middle" font-size="15" fill="var(--ink)">आँच</text><text x="230" y="85" text-anchor="middle" font-size="15" fill="var(--ink)">समय</text><text x="370" y="85" text-anchor="middle" font-size="15" fill="var(--ink)">आकार</text><text x="510" y="85" text-anchor="middle" font-size="15" fill="var(--ink)">माहौल</text>
 <text x="300" y="150" text-anchor="middle" font-size="14" fill="var(--ink-soft)">पानी, भाप, तेल, प्रेशर, खटास</text></svg><figcaption>चार घुंडियाँ जो आपके हाथ में हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गरमी पेक्टिन बदलती है, कोशिकाओं के जोड़ ढीले होते हैं, सब्ज़ी नरम होती है।</li><li>ज़्यादा पकाने से टूटना जारी रहता है: कड़ी, नरम, मुलायम, गली हुई।</li><li>खटास (टमाटर, इमली, नींबू, अमचूर) सब्ज़ियों को कड़ा रख सकती है। बहुत नरम चाहिए तो देर से डालें।</li><li>प्रेशर कुकर उबालने से ज़्यादा गरम होता है: बहुत जल्दी पकता है, ज़्यादा पक जाना आसान है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>टुकड़ा दबाकर देखें: कड़ा, ठोस, नरम या बिखरता हुआ।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सब्ज़ियों के लिए कुकर में लंबा समय न रखें। कम समय रखें और जाँचें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>गाजर के टुकड़े उबालें और 5, 10, 15 और 20 मिनट पर कुछ निकालें। हर एक को दबाकर देखें।</p></div>
 <p class="remember">नरम होना और अच्छी तरह पकना एक बात नहीं है। बनावट व्यंजन के हिसाब से रखें।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -37,11 +37,11 @@
 </g>
 <path d="M145 85h15M290 85h15M435 85h15" stroke="var(--ink)" stroke-width="2"/>
 </svg><figcaption>हर पाठ इसी क्रम में चलता है।</figcaption></figure>
-<h2>शेफ़ के सवाल</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>शेफ़ के सवाल</h2>
 <ul><li>मुख्य सामग्री क्या है, और उसमें कितना पानी है?</li><li>क्या यह अच्छा भूनता है? क्या जल्दी पकता है?</li><li>इसे तेज़ आँच चाहिए या धीमी?</li><li>खटाई कब डालनी है? क्या इसे आराम देना है?</li></ul>
-<h2>भारतीय शाकाहारी खाना ही क्यों</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>भारतीय शाकाहारी खाना ही क्यों</h2>
 <ul><li>इसकी तकनीकें समृद्ध हैं। आँच का नियम दाल और रिसोतो, दोनों में एक ही है।</li><li>भूरापन पनीर टिक्का और किसी भी ग्रिल किए खाने में एक जैसा है।</li><li>ये सिद्धांत सीख लें तो दूसरे व्यंजन भी आसान हो जाते हैं।</li></ul>
-<h2>रटना नहीं</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>रटना नहीं</h2>
 <ul><li>"प्याज़ सुनहरा होने तक भूनें" रटने के बजाय पूछिए कि उसका रंग क्यों बदलता है।</li><li>पूछिए कि आँच ज़्यादा हो या कड़ाही भरी हो तो क्या होगा।</li></ul>
 <p class="remember">आख़िरी फ़ैसला खाने का होता है, रेसिपी का नहीं।</p>
     </div>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

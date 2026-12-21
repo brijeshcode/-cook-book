@@ -42,11 +42,11 @@
 <text x="455" y="135" text-anchor="middle" font-size="12" fill="var(--ink-soft)">नमी बची रहती है</text>
 <text x="455" y="165" text-anchor="middle" font-size="12" fill="var(--ink-soft)">भुना आलू</text>
 </svg><figcaption>गीली ग्रेवी कुरकुरे पकौड़ों को नरम कर देती है। भुना आलू अंदर से गीला और बाहर से सूखा रहता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>एक आलू उबला, भाप में पका, भुना, तला या मसला जा सकता है। फ़र्क़ नमी और समय का है।</li><li>कुरकुरे खाने की सतह सूखी होती है जो भूरा होने लायक़ गर्म हुई। सतह पर पानी कुरकुरापन ख़त्म कर देता है।</li><li>नमी का खिसकना: ग्रेवी में पकौड़े नरम पड़ जाते हैं क्योंकि पानी अंदर चला जाता है।</li><li>खुली रखी रोटी सूखकर सख़्त हो जाती है। ढकी रखी रोटी नरम रहती है।</li><li>पका चावल ठंडा होने पर बदल जाता है क्योंकि स्टार्च फिर से जम जाता है (रेट्रोग्रेडेशन, retrogradation)। ठंडा होने से भी बनावट बदलती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>भाप या ग्रेवी के पास तले खाने का गीला पड़ जाना। बासी रोटी। ठंडा, कड़ा चावल।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>तली चीज़ों पर पहले से ग्रेवी न डालें। परोसते समय डालें।</li><li>रोटी खुली न छोड़ें। उसे कपड़े या डिब्बे में लपेटकर रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक आलू तीन तरह से पकाएँ: उबला, भाप में और कड़ाही में भुना। नमी, सतह, बनावट और रंग की तुलना छोटी तालिका में लिखें।</p></div>
 <p class="remember">बनावट यानी नमी को संभालना।</p>
@@ -79,8 +79,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

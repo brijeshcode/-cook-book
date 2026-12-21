@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">दालें और फलियाँ (pulses) फलीदार पौधों (legumes) के सूखे खाने लायक बीज हैं। उनका छिलका और भीतरी बनावट तय करती है कि वे कितनी देर में पकेंगी।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="सूखे चने का कटाव"><ellipse cx="300" cy="105" rx="120" ry="85" fill="var(--warm)" opacity="0.4" stroke="var(--ink)" stroke-width="3"/><ellipse cx="300" cy="105" rx="95" ry="62" fill="var(--card)" stroke="var(--ink-soft)"/><text x="300" y="110" font-size="14" text-anchor="middle" fill="var(--ink)">स्टार्च + प्रोटीन</text><text x="100" y="40" font-size="14" text-anchor="start" fill="var(--ink)">सख़्त छिलका</text><line x1="190" y1="45" x2="215" y2="62" stroke="var(--ink)"/><text x="300" y="212" font-size="14" text-anchor="middle" fill="var(--ink)">चना, राजमा, मूँग, तूर, मसूर</text></svg><figcaption>सूखा बीज: बाहर सख़्त छिलका, अंदर घना स्टार्च और प्रोटीन।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>फलियाँ पौधे हैं। दालें उनके सूखे बीज हैं: चना, राजमा, मसूर, दालें।</li><li>बीजों में प्रोटीन, स्टार्च, रेशा और खनिज भरपूर होते हैं।</li><li>मोटा छिलका (राजमा, छोले) पानी को धीरे घुसने देता है। छिलका उतरी, टूटी दालें (मूँग दाल, मसूर दाल) जल्दी पकती हैं।</li><li>घने, सूखे बीज पानी और गर्मी के बिना कड़े रहते हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>छिलके वाली साबुत दालों को ज़्यादा भिगोना और पकाना पड़ता है।</li><li>छिलका उतरी, टूटी दालें चपटी या आधी दिखती हैं और जल्दी नरम होती हैं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सब दालों को एक जैसा मानना। उपाय: आकार, छिलके और टूटी होने के हिसाब से तय करें।</li><li>पुराना और नया स्टॉक एक बर्तन में मिलाना। उपाय: अलग-अलग बैच में पकाएँ।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>तीन कटोरियों में एक चम्मच साबुत मूँग, मूँग दाल और राजमा रखें। पकाने से पहले आकार, छिलका और कड़ापन देखें।</p></div>
 <p class="remember">छिलका और बनावट पकने का समय तय करते हैं।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

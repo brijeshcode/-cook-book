@@ -36,7 +36,7 @@
 </g>
 <path d="M185 90h30M385 90h30" stroke="var(--ink)" stroke-width="2"/>
 </svg><figcaption>बुनियादी नियमों से सामग्री तक, फिर पूरे भोजन तक।</figcaption></figure>
-<h2>15 अध्याय</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>15 अध्याय</h2>
 <ol>
 <li><strong>आँच</strong></li>
 <li><strong>पानी और नमी</strong></li>
@@ -84,8 +84,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

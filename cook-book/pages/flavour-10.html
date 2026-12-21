@@ -37,9 +37,9 @@
 <text x="35" y="168" font-size="14" fill="var(--ink)">Too hot</text><text x="260" y="168" font-size="14" fill="var(--ink)">Dilute, add dairy or fat</text>
 <text x="35" y="200" font-size="14" fill="var(--ink)">Flat</text><text x="260" y="200" font-size="14" fill="var(--ink)">Salt, acid, aroma, depth</text>
 </svg><figcaption>Quick fixes for common problems.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Too salty: add more of the unsalted base, such as extra dal or boiled potato. Potato does not remove salt but dilutes the dish.</li><li>Too sour: add a little sweetness or richness, or dilute.</li><li>Too rich: add acid, or serve with something light like raita or salad.</li><li>Too hot: dilute, or add curd or cream if the dish suits it.</li><li>Flat: check salt, acid, aroma and depth before adding more chilli.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Fixing one problem and creating another. Go slowly and re-taste.</li></ul>
 <div class="try"><strong>Try it</strong><p>Over-salt a small bowl of dal on purpose. Fix it by diluting and adding a little lemon. Taste how it recovers.</p></div>
 <p class="remember">Name the problem, then use the matching fix.</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

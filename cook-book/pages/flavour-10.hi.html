@@ -37,9 +37,9 @@
 <text x="35" y="168" font-size="14" fill="var(--ink)">बहुत तीखा</text><text x="215" y="168" font-size="14" fill="var(--ink)">पानी, दही या चिकनाई डालें</text>
 <text x="35" y="200" font-size="14" fill="var(--ink)">फीका</text><text x="215" y="200" font-size="14" fill="var(--ink)">नमक, खटास, खुशबू, गहराई</text>
 </svg><figcaption>आम समस्याओं के झटपट उपाय।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>बहुत नमकीन: बिना नमक वाला आधार बढ़ाएँ, जैसे और दाल या उबला आलू। आलू नमक नहीं खींचता, बस पकवान को पतला करता है।</li><li>बहुत खट्टा: थोड़ी मिठास या चिकनाई डालें, या पतला करें।</li><li>बहुत रिच: खटास डालें, या रायता-सलाद जैसी हल्की चीज़ के साथ परोसें।</li><li>बहुत तीखा: पतला करें, या पकवान के हिसाब से दही या क्रीम डालें।</li><li>फीका: और मिर्च डालने से पहले नमक, खटास, खुशबू और गहराई जाँचें।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>एक समस्या सुधारते हुए दूसरी न बना दें। धीरे चलें और दोबारा चखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक छोटी कटोरी दाल में जान-बूझकर नमक ज़्यादा डालें। पतला करके और थोड़ा नींबू डालकर सुधारें। चखें कि वह कैसे सँभलती है।</p></div>
 <p class="remember">समस्या का नाम लें, फिर सही उपाय अपनाएँ।</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

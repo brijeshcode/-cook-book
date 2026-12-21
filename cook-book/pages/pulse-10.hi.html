@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">पानी सोखना, पुरानापन, किस्म, आँच, खटास और समय तय करते हैं कि दालें कैसे पकेंगी। नरमी ही पकने की जाँच है।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="छह बातें"><rect x="40" y="40" width="160" height="50" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="120" y="72" font-size="14" text-anchor="middle" fill="var(--ink)">पानी सोखना</text><rect x="220" y="40" width="160" height="50" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="300" y="72" font-size="14" text-anchor="middle" fill="var(--ink)">पुरानापन</text><rect x="400" y="40" width="160" height="50" rx="8" fill="var(--veg)" opacity="0.35" stroke="var(--ink-soft)"/><text x="480" y="72" font-size="14" text-anchor="middle" fill="var(--ink)">किस्म</text><rect x="40" y="120" width="160" height="50" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="120" y="152" font-size="14" text-anchor="middle" fill="var(--ink)">आँच</text><rect x="220" y="120" width="160" height="50" rx="8" fill="var(--spice)" opacity="0.35" stroke="var(--ink-soft)"/><text x="300" y="152" font-size="14" text-anchor="middle" fill="var(--ink)">खटास</text><rect x="400" y="120" width="160" height="50" rx="8" fill="var(--accent)" opacity="0.35" stroke="var(--ink-soft)"/><text x="480" y="152" font-size="14" text-anchor="middle" fill="var(--ink)">समय</text></svg><figcaption>ये बातें दाल पकाना तय करती हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>भिगोने से पानी सोखता है; पुराने बीजों को ज़्यादा समय चाहिए।</li><li>हर किस्म अपनी रफ़्तार से नरम होती है।</li><li>जल्दी डाली खटास नरम होना धीमा करती है।</li><li>राजमा को पूरा उबालना ज़रूरी है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>दाना दबाएँ: वह आसानी से मसल जाए, बीच में कड़ापन न हो।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सिर्फ़ घड़ी देखकर समय तय करना। उपाय: हमेशा नरमी जाँचें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक दाल (छोले) और एक मसूर भिगोकर पकाएँ। पानी सोखने, समय, छिलके और अंतिम बनावट की तुलना करें।</p></div>
 <p class="remember">नरमी से परखें, घड़ी से नहीं।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

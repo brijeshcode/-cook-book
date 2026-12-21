@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">किरकिरापन न घुले कणों, मोटी पिसाई या अलग हो चुकी चीज़ों से आता है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="भिगोएँ, पकाएँ, पीसें, छानें"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">भिगोएँ</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="226" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">पकाएँ</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="374" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">पीसें</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="522" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">छानें</text></svg><figcaption>किरकिरापन हटाने के चार कदम।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>सख़्त बीज, मेवे और सूखे मसाले बिना भिगोए या बारीक पीसे मोटे रहते हैं।</li><li>कच्चा रह गया स्टार्च या आटा कच्चा और पाउडर जैसा लगता है।</li><li>दही या दूध उबलने पर फटकर छेना और पानी में बँट सकता है।</li><li>कभी टेक्सचर जान-बूझकर होता है, जैसे रवा उपमा या दरदरी चटनी।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>जीभ या दाँतों पर कण महसूस होना।</li><li>ठोस टुकड़ों से पानी अलग होना।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>काजू या खसखस बिना भिगोए पीसना। गुनगुने पानी में 20 मिनट भिगोएँ।</li><li>बेसन या आटा सूखा ही डालना। पहले चिकना घोल बना लें।</li><li>दही तेज़ उबालना। फेंटकर धीमी आँच पर डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>उतने ही पानी के साथ पहले सूखे काजू, फिर भीगे काजू पीसें। चिकनापन देखें।</p></div>
 <p class="remember">पहले देखें कि यह टेक्सचर होना चाहिए या नहीं।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

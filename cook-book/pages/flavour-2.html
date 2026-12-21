@@ -36,11 +36,11 @@
 <text x="470" y="60" text-anchor="middle" font-size="14" fill="var(--ink)">Too salty</text>
 <text x="300" y="135" text-anchor="middle" font-size="14" fill="var(--ink-soft)">The sweet spot is narrow</text>
 </svg><figcaption>Small steps keep you in the sweet spot.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Salt brings out aroma and sweetness while muting harsh notes.</li><li>Too little makes dal or sabzi taste flat, not just bland.</li><li>Salt stays in the dish as water leaves, so reducing makes it saltier.</li><li>Salty ingredients like pickles, papad, cheese and butter add up.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Flat food that improves with a pinch needs salt.</li><li>Dry mouth and sharp saltiness mean too much.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Salting heavily early on a dish you will reduce. Season lightly, then adjust at the end.</li><li>Adding salt without stirring and tasting. Wait for it to dissolve.</li></ul>
 <div class="try"><strong>Try it</strong><p>Taste plain boiled dal. Add a tiny pinch, stir, taste again. Repeat three times and notice when it comes alive.</p></div>
 <p class="remember">Season in small steps, taste each time.</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

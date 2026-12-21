@@ -42,11 +42,11 @@
 <text x="150" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">नरम, फीका, कम भूरा</text>
 <text x="450" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">भूरा, कुरकुरा, भुना हुआ</text>
 </svg><figcaption>वही आलू, अलग माहौल, अलग नतीजा।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>पानी आँच पहुँचाता है, खाने को नरम करता है, स्वाद घोलता है और उसे फैलाता है।</li><li>यह जलने से भी बचाता है, क्योंकि भाप बनते समय पानी बहुत आँच सोख लेता है।</li><li>उबला आलू: नरम, नम, फीका। भुना आलू: भूरा, कुरकुरा, ज़्यादा स्वादिष्ट।</li><li>सामग्री नहीं बदली। पकाने की स्थितियाँ बदलीं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>खाने के चारों ओर बुलबुले मारता पानी: गीला पकाना।</li><li>छन-छन, फिर सूखी सतह और रंग: सूखा पकाना।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>खाने को ठूँसकर और गीला रखकर भूनना, फिर सोचना कि भूरा क्यों नहीं हो रहा। जगह दें और भाप निकलने दें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक आलू दो तरह से पकाएँ: पानी में उबालकर, और बिना पानी के तेल में कड़ाही में भूनकर। बनावट, सतह, रंग और स्वाद की तुलना करें।</p></div>
 <p class="remember">पानी नरम करता है। सूखी आँच भूनती है।</p>
@@ -79,8 +79,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

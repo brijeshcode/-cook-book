@@ -42,11 +42,11 @@
 <line x1="300" y1="20" x2="300" y2="170" stroke="var(--line)"/>
 <text x="300" y="205" text-anchor="middle" font-size="13" fill="var(--ink-soft)">कड़ाही भरने से आँच गिरती है: भाप बनती है, भूरापन नहीं</text>
 </svg><figcaption>मोटा धातु ज़्यादा ऊर्जा जमा रखता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गर्म कड़ाही ठंडे खाने को ऊर्जा देकर ख़ुद ठंडी हो जाती है। चूल्हे को उसे फिर भरना पड़ता है।</li><li>पहले से गर्म कड़ाही: सतह की नमी तेज़ी से उड़ जाती है, इसलिए आलू भूरे होते हैं। ठंडी कड़ाही: नमी रुकी रहती है और भूरापन कमज़ोर रहता है।</li><li>भारतीय व्यंजनों में अक्सर पहले तेज़, फिर मध्यम, फिर धीमी आँच रखी जाती है। तेज़ आँच कड़ाही गर्म करती और भूनती है। मध्यम पर मसाला पकता है। धीमी आँच स्वाद बनाती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>ठीक से गर्म कड़ाही पर पानी की बूँद नाचती है और उड़ जाती है।</li><li>ठूँसा हुआ खाना पहले छनछनाता है, फिर शांत और गीला हो जाता है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सारी सब्ज़ियाँ एक साथ न डालें। थोड़ी-थोड़ी करके पकाएँ।</li><li>कड़ाही इतनी गर्म न हो कि मसाले जल जाएँ। मसाले डालने से पहले आँच कम करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आलू के टुकड़े पहले ठंडी कड़ाही में, फिर पहले से गर्म कड़ाही में भूनें। भूरापन और आवाज़ की तुलना करें।</p></div>
 <p class="remember">भूरेपन के लिए कड़ाही पहले गर्म करें, पर धुआँ उठने तक नहीं।</p>
@@ -79,8 +79,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

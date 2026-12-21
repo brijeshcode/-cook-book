@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">Match the problem to its cause. Most texture problems come from time, liquid or heat.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Problem to fix table"><g font-size="14" fill="var(--ink)"><rect x="20" y="15" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="40" text-anchor="middle">Mushy</text><text x="170" y="40">Less time and liquid, bigger pieces</text><rect x="20" y="65" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="90" text-anchor="middle">Rubbery</text><text x="170" y="90">Cook less, rest dough</text><rect x="20" y="115" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="140" text-anchor="middle">Watery</text><text x="170" y="140">Reduce liquid, drain</text><rect x="20" y="165" width="130" height="40" rx="6" fill="var(--warm)" opacity=".8"/><text x="85" y="190" text-anchor="middle">Greasy</text><text x="170" y="190">Less fat, right heat, drain</text></g></svg><figcaption>Common texture problems and the usual fixes.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Mushy: too much time or liquid, or pieces too small. Cook less, use less water, cut larger.</li><li>Rubbery: overcooked protein or overworked dough. Cook less, rest the dough.</li><li>Watery: too much liquid. Simmer uncovered or drain.</li><li>Greasy: too much fat, too low heat, or no draining. Use less oil, heat well, drain.</li><li>Gritty: soak, cook, grind and strain.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Taste and press the food. Is it too soft, too tough, too loose or too oily?</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Changing many things at once. Change one and note the result.</li><li>Adding water to fix everything. Often less is better.</li></ul>
 <div class="try"><strong>Try it</strong><p>Pick one dish that came out wrong. Name the texture problem, change one thing, cook it again.</p></div>
 <p class="remember">Name the problem, find the cause, change one thing.</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

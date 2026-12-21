@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">Pulses are the dried edible seeds of bean-family plants (legumes). Their skin and inner structure decide how long they cook.</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Cross-section of a dried chickpea"><ellipse cx="300" cy="105" rx="120" ry="85" fill="var(--warm)" opacity="0.4" stroke="var(--ink)" stroke-width="3"/><ellipse cx="300" cy="105" rx="95" ry="62" fill="var(--card)" stroke="var(--ink-soft)"/><text x="300" y="110" font-size="14" text-anchor="middle" fill="var(--ink)">Starch + protein</text><text x="100" y="40" font-size="14" text-anchor="start" fill="var(--ink)">Tough skin</text><line x1="190" y1="45" x2="215" y2="62" stroke="var(--ink)"/><text x="300" y="212" font-size="14" text-anchor="middle" fill="var(--ink)">Chickpea, rajma, moong, toor, masoor</text></svg><figcaption>A dried seed: tough skin outside, dense starch and protein inside.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Legumes are the plants. Pulses are the dried seeds: chickpeas, rajma, lentils, dals.</li><li>Seeds are rich in protein, starch, fibre and minerals.</li><li>A thick skin (rajma, chole) slows water entry. Split, skinless dals (moong dal, masoor dal) cook fast.</li><li>Dense, dry seeds stay hard until water and heat loosen them.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Whole pulses with skins need more soaking and cooking time.</li><li>Split, husked dals look flat or halved and soften quickly.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Treating all pulses the same. Fix: judge by size, skin and whether it is split.</li><li>Mixing old and new stock in one pot. Fix: cook by batch.</li></ul>
 <div class="try"><strong>Try it</strong><p>Put a spoon of whole moong, split moong dal and rajma in three bowls. Compare size, skin and hardness before cooking.</p></div>
 <p class="remember">Skin and structure set cooking time.</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

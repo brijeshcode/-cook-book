@@ -33,11 +33,11 @@
 <polyline points="60,150 250,140 330,120 400,70 460,35" fill="none" stroke="var(--hot)" stroke-width="4"/>
 <text x="150" y="125" text-anchor="middle" font-size="14" fill="var(--cool)">गीली: तापमान स्थिर</text><text x="560" y="95" text-anchor="end" font-size="14" fill="var(--char)">सूखी: जल्दी जलती है</text>
 <text x="310" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">समय</text></svg><figcaption>पानी ख़त्म होने के बाद तापमान तेज़ी से चढ़ता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गरमी पानी उड़ाने में लगती है, इसलिए सतह लगभग उबाल के तापमान पर रहती है।</li><li>पानी ख़त्म होते ही गरमी सतह का तापमान तेज़ी से बढ़ाती है।</li><li>भूरे से गहरा भूरा और फिर काला होने में कम समय लगता है, ख़ासकर गरम तेल में।</li><li>चलाने से टुकड़े घूमते हैं और गरमी फैलती है। बहुत चलाने से भूरापन रुकता है; बहुत कम चलाने से कुछ जगह जल जाती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>छन-छन की आवाज़ तेज़ और सूखी हो जाए: अब ध्यान से देखें।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>कड़ाही सूखते ही वहाँ से न हटें। आँच धीमी करें और चलाएँ।</li><li>जलने की महक को पानी डालकर ठीक करने की कोशिश न करें। बिना जला हिस्सा नई कड़ाही में निकाल लें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>थोड़े तेल में आलू के टुकड़े तलें और आवाज़ सुनें। नमी से सुनहरे और फिर गहरे रंग तक आवाज़ और रंग देखें।</p></div>
 <p class="remember">आवाज़ बताती है कि कितना पानी बचा है। सूखा मतलब ख़तरा।</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

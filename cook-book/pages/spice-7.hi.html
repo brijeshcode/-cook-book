@@ -29,19 +29,19 @@
     <div class="prose">
 <p class="key">सूखा भूनने से मसाले की रसायन-रचना बदल जाती है। भुना धनिया भुना और नटी महकता है, सिर्फ़ तेज़ नहीं।</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="भूनना कच्चे से भुने और फिर जले तक जाता है"><rect x="20" y="60" width="125" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="82.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">कच्चा</text><text x="82.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">हरा, हल्का</text><polygon points="149,108 161,115 149,122" fill="var(--ink-soft)"/><rect x="165" y="60" width="125" height="110" rx="10" fill="var(--warm)" fill-opacity="0.28" stroke="var(--warm)" stroke-width="2"/><text x="227.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">भुना</text><text x="227.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">भुना, नटी</text><polygon points="294,108 306,115 294,122" fill="var(--ink-soft)"/><rect x="310" y="60" width="125" height="110" rx="10" fill="var(--hot)" fill-opacity="0.28" stroke="var(--hot)" stroke-width="2"/><text x="372.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">गहरा</text><text x="372.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">काला, तेज़</text><polygon points="439,108 451,115 439,122" fill="var(--ink-soft)"/><rect x="455" y="60" width="125" height="110" rx="10" fill="var(--char)" fill-opacity="0.28" stroke="var(--char)" stroke-width="2"/><text x="517.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">जला</text><text x="517.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">कड़वा</text></svg><figcaption>भुनी अवस्था पर रुकें।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>सूखी कड़ाही में पानी कम होता है, इसलिए मसाला ग्रेवी की तुलना में बहुत ज़्यादा गरम होता है।</li>
 <li>नमी घटती है, ख़ुशबू के यौगिक टूटते हैं और नए बनते हैं। इसमें कुछ मेयार्ड (Maillard) जैसा भूरापन है, जो हम अध्याय 6 में पढ़ेंगे।</li>
 <li>इसीलिए उबला धनिया और भुना धनिया अलग होते हैं।</li>
 <li>साबुत दाने अंदर की नमी भाप बनने से चटक सकते हैं।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>ज़्यादा तेज़, भुनी महक और रंग थोड़ा गहरा।</li>
 <li>चटकना गरमी का इशारा है, पर सिर्फ़ उसी पर भरोसा न करें।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>बिना चलाए तेज़ आँच पर न भूनें। धीमी से मध्यम आँच रखें और मसाला हिलाते रहें।</li>
 <li>काला होने तक न भूनें। महक चरम पर हो तो निकालकर थाली में ठंडा करें।</li>
@@ -77,8 +77,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

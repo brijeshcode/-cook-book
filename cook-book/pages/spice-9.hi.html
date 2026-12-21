@@ -29,18 +29,18 @@
     <div class="prose">
 <p class="key">पीसने से एक दाना हज़ारों कणों में बँट जाता है। बहुत ज़्यादा सतह खुल जाती है, इसलिए ख़ुशबू तेज़ी से निकलती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="साबुत दाना, ताज़ा पिसा और पुराना पाउडर"><rect x="20" y="20" width="176" height="200" rx="10" fill="var(--veg)" fill-opacity="0.22" stroke="var(--veg)" stroke-width="2"/><text x="108" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">साबुत दाना</text><text x="108" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">ख़ुशबू बंद</text><text x="108" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">छोटी सतह</text><text x="108" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">हल्की महक</text><rect x="212" y="20" width="176" height="200" rx="10" fill="var(--spice)" fill-opacity="0.22" stroke="var(--spice)" stroke-width="2"/><text x="300" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">ताज़ा पिसा</text><text x="300" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">सतह खुली</text><text x="300" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">ख़ुशबू फूटती है</text><text x="300" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">तेज़ महक</text><rect x="404" y="20" width="176" height="200" rx="10" fill="var(--cool)" fill-opacity="0.22" stroke="var(--cool)" stroke-width="2"/><text x="492" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">पुराना पाउडर</text><text x="492" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कुछ ख़ुशबू गई</text><text x="492" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">फीका, बेजान</text></svg><figcaption>वही मसाला, तीन पल।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>साबुत दाने के अंदर ख़ुशबू के यौगिक सुरक्षित रहते हैं।</li>
 <li>पीसने से कोशिकाएँ टूटती हैं और वे खुल जाते हैं, इसलिए उड़ने वाले यौगिक निकलते हैं और आपकी नाक पकड़ती है।</li>
 <li>काली मिर्च इसका बढ़िया उदाहरण है: ताज़ा पिसी हुई तीखी और जीवंत होती है।</li>
 <li>पीसने से ज़्यादा स्वाद नहीं बनता। वही स्वाद आप तक जल्दी पहुँचता है।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>ताज़ा पाउडर साफ़ और जटिल महकता है। पुराना कमज़ोर, धूल जैसा या एक-सुर वाला महकता है।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>पुराना पाउडर भी ताज़े जितनी मात्रा में न डालें। चखें और घटाएँ-बढ़ाएँ। पुराना मसाला फिर भी रंग और बुनियादी स्वाद देता है।</li>
 </ul>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

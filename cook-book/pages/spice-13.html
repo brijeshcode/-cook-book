@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">Hing is very concentrated. A pinch in hot ghee turns a sharp raw smell into a savoury background note.</p>
 <figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Too little, right amount and too much hing"><rect x="20" y="70" width="186" height="60" fill="var(--cool)" fill-opacity="0.4" stroke="var(--cool)" stroke-width="2"/><text x="113" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Too little</text><text x="113" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Hard to notice</text><rect x="207" y="70" width="186" height="60" fill="var(--warm)" fill-opacity="0.4" stroke="var(--warm)" stroke-width="2"/><text x="300" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Right</text><text x="300" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Savoury</text><text x="300" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">background</text><rect x="394" y="70" width="186" height="60" fill="var(--char)" fill-opacity="0.4" stroke="var(--char)" stroke-width="2"/><text x="487" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Too much</text><text x="487" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Harsh, dominant</text><text x="300" y="45" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Heat and time  →</text></svg><figcaption>The right pinch makes the dish feel complete.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Hing (asafoetida) has strong sulfur compounds. Raw, it smells sharp and unpleasant.</li>
 <li>Warm fat disperses them and mellows the smell. Add hing to hot oil or ghee before cumin or mustard, for dal, khichdi, bean and some vegetable dishes.</li>
 <li>Many shop hing powders are mixed with flour or starch, so strength varies by brand.</li>
 <li>A dish has primary flavours (potato), supporting ones (cumin, coriander, chilli) and background ones (hing).</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Adding a spoonful because more feels better. Start with a pinch and judge by smell.</li>
 <li>Leaving it in dry hot oil for long. It scorches fast.</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

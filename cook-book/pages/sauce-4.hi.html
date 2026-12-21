@@ -36,11 +36,11 @@
 <circle cx="430" cy="100" r="30" fill="var(--warm)"/><circle cx="500" cy="80" r="30" fill="var(--warm)"/><circle cx="490" cy="130" r="30" fill="var(--warm)"/>
 <text x="470" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">गर्म: फूले, गाढ़ा</text>
 </svg><figcaption>दाने फूलकर तरल में भर जाते हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>कॉर्नफ़्लोर, बेसन, आटा और चावल का आटा सब में स्टार्च होता है।</li><li>स्टार्च तभी ठीक से फूलता है जब वह गर्म और गीला हो।</li><li>सूखा स्टार्च गर्म तरल में डालें तो बाहर से गुठली बन जाती है।</li><li>गाढ़ापन एक-दो मिनट तक बढ़ता रहता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>ग्रेवी चमकदार हो जाती है और कलछी पर चढ़ती है।</li><li>कच्चा स्टार्च किरकिरा लगता है, इसलिए दो-तीन मिनट उबालें।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सूखा आटा सीधे न डालें। पहले ठंडे पानी का घोल बनाएँ।</li><li>एक साथ न डालें। चलाते हुए धीरे-धीरे डालें, फिर इंतज़ार करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>1 छोटा चम्मच कॉर्नफ़्लोर 2 बड़े चम्मच ठंडे पानी में घोलें। इसे एक कप उबलती पतली ग्रेवी में चलाते हुए डालें और जाँचने से पहले 2 मिनट रुकें।</p></div>
 <p class="remember">पहले घोल, फिर धीरे-धीरे डालें, और समय दें।</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

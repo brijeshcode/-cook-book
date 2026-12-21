@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">The same spice added at two times gives two layers: a deep background and a bright top note.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Early spice is foundation, late spice is top aroma"><rect x="20" y="20" width="176" height="200" rx="10" fill="var(--warm)" fill-opacity="0.22" stroke="var(--warm)" stroke-width="2"/><text x="108" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Early</text><text x="108" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Cooked in oil</text><text x="108" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Deep, blended</text><text x="108" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Background</text><rect x="212" y="20" width="176" height="200" rx="10" fill="var(--veg)" fill-opacity="0.22" stroke="var(--veg)" stroke-width="2"/><text x="300" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Middle</text><text x="300" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Cooked with food</text><text x="300" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Integrated</text><text x="300" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Body</text><rect x="404" y="20" width="176" height="200" rx="10" fill="var(--hot)" fill-opacity="0.22" stroke="var(--hot)" stroke-width="2"/><text x="492" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Late</text><text x="492" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Hot tadka on top</text><text x="492" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Fresh, bright</text><text x="492" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Aroma first</text></svg><figcaption>Layers from foundation to finish.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Early cumin spends time in the dish, so it blends into the background.</li>
 <li>Late cumin (roasted powder or a final tadka) keeps its fresh smell and meets your nose first.</li>
 <li>Chilli works the same way. Early gives built-in heat; late adds fresh chilli aroma and top-level kick.</li>
 <li>Dal is the classic: cook it with spices, then pour a hot ghee tadka of cumin, dried chilli and hing on top.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Putting the whole quantity in at one moment. Split it.</li>
 <li>Adding the late spice long before serving. Do it just before.</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

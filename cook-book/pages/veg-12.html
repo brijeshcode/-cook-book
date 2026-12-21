@@ -32,9 +32,9 @@
 <ellipse cx="300" cy="100" rx="130" ry="70" fill="var(--spice)"/><ellipse cx="300" cy="100" rx="115" ry="57" fill="var(--warm)"/>
 <text x="300" y="105" text-anchor="middle" font-size="14" fill="var(--ink)">potato</text>
 <line x1="185" y1="55" x2="215" y2="75" stroke="var(--ink)"/><text x="180" y="50" text-anchor="end" font-size="14" fill="var(--ink)">oil + spice coat</text></svg><figcaption>Most of the masala sits on the outside.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Spice with oil or water clings to the vegetable surface.</li><li>Many spice aromas dissolve in oil, so oil carries and spreads flavour.</li><li>Potato's starchy, slightly rough surface holds masala well.</li><li>Less water gives a more concentrated coating.</li><li>Bhindi releases slippery mucilage when cut. Cook it dry, with little water, to reduce it.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Adding more spice to fix a bland dish. Control water, oil and heat first.</li><li>Drowning bhindi in liquid. Use space and dry heat.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook potato with spices three ways: lots of water, little water, oil until the surface dries. Compare the coating.</p></div>
 <p class="remember">Good masala is control of water, oil, heat and surface, not just more spice.</p>
@@ -67,8 +67,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

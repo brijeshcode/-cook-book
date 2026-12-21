@@ -29,18 +29,18 @@
     <div class="prose">
 <p class="key">ब्लूमिंग (blooming) का मतलब है मसाले को चिकनाई में बस इतना गरम करना कि उसकी ख़ुशबू खुल जाए, पर वह जले नहीं।</p>
 <figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="जीरे को खिलाने की तीन अवस्थाएँ"><rect x="20" y="70" width="186" height="60" fill="var(--cool)" fill-opacity="0.4" stroke="var(--cool)" stroke-width="2"/><text x="113" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बहुत कम</text><text x="113" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कच्ची महक,</text><text x="113" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कमज़ोर ख़ुशबू</text><rect x="207" y="70" width="186" height="60" fill="var(--warm)" fill-opacity="0.4" stroke="var(--warm)" stroke-width="2"/><text x="300" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बिल्कुल सही</text><text x="300" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">ख़ुशबूदार, भुना,</text><text x="300" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">हल्का सुनहरा</text><rect x="394" y="70" width="186" height="60" fill="var(--char)" fill-opacity="0.4" stroke="var(--char)" stroke-width="2"/><text x="487" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बहुत ज़्यादा</text><text x="487" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">गहरा, तीखा,</text><text x="487" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">कड़वा</text><text x="300" y="45" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">आँच और समय  →</text></svg><figcaption>बीच की अवस्था का लक्ष्य रखें।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>चिकनाई ख़ुशबू के रसायनों को घोलकर प्याज़, आलू, दाल पर फैलाती है।</li>
 <li>ब्लूमिंग डीप-फ़्राई नहीं है। आपको इतनी गरमी चाहिए कि ख़ुशबू निकले, जितनी हो सके उतनी नहीं।</li>
 <li>राई इसलिए चटकती है क्योंकि उसकी नमी भाप बन जाती है। आवाज़ बताती है कि मसाला गरम तेल से मिल रहा है।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>छनछनाहट, फिर दाने काले पड़ने से पहले तेज़ अच्छी महक।</li>
 <li>अनुभवी रसोइये सेकंड नहीं, महक और रंग देखते हैं।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>तेल को धुआँ उठने तक गरम न करें। इससे मसाले खिलने से पहले झुलस सकते हैं; तेल अच्छी तरह गरम हो, धुआँ देता हुआ नहीं।</li>
 <li>वहाँ से हटें नहीं। अगली चीज़ तैयार रखें।</li>
@@ -76,8 +76,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

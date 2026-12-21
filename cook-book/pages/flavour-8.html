@@ -35,11 +35,11 @@
 <circle cx="385" cy="35" r="8" fill="var(--veg)"/><text x="400" y="40" font-size="13" fill="var(--ink)">Added last: bright</text>
 <text x="40" y="150" font-size="14" fill="var(--ink-soft)">Start</text><text x="520" y="150" font-size="14" fill="var(--ink-soft)">Serve</text>
 </svg><figcaption>Aroma weakens with long cooking.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Aroma compounds evaporate easily, so long simmering removes them.</li><li>Fresh coriander, kasuri methi and garam masala work best at the end.</li><li>A hot tadka of ghee, cumin and curry leaves gives aroma right before serving.</li><li>Whole spices release flavour slowly, so add them early.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Smell the pot at the end. Weak aroma means a finishing touch will help.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Adding fresh herbs at the start of a long cook. Add them last.</li><li>Overloading with finishing spices. Keep it balanced.</li></ul>
 <div class="try"><strong>Try it</strong><p>Finish half a bowl of dal with a hot ghee-jeera tadka. Compare aroma with the plain half.</p></div>
 <p class="remember">Add fragile aromas near the end.</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

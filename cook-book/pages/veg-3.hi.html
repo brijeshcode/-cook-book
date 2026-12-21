@@ -33,11 +33,11 @@
 <text x="160" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">बड़ा: अंदर का रास्ता लंबा</text>
 <rect x="380" y="70" width="80" height="60" fill="var(--warm)" stroke="var(--ink)"/><line x1="380" y1="100" x2="420" y2="100" stroke="var(--ink)" stroke-width="3"/><circle cx="420" cy="100" r="5" fill="var(--hot)"/>
 <text x="420" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">छोटा: अंदर का रास्ता छोटा</text></svg><figcaption>बीच तक कम दूरी यानी जल्दी पकना।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>छोटे टुकड़े: बीच सतह के पास होता है, इसलिए जल्दी पकते हैं।</li><li>छोटे टुकड़ों में तेल, मसाले और गरमी के लिए ज़्यादा सतह भी होती है।</li><li>इसलिए वे पानी जल्दी छोड़ते हैं, जल्दी भूरे होते हैं, स्वाद जल्दी सोखते हैं, और जल्दी ज़्यादा भी पक जाते हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>आलू के बड़े टुकड़े: बाहर से भूरे, अंदर से कच्चे।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>"सब एक जैसे कटें?" मत पूछिए। पूछिए "हर सब्ज़ी कैसी बननी चाहिए?" देर से पकने वाली सब्ज़ियाँ (आलू, गाजर) छोटी काटें; मटर साबुत रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक आलू को एक बड़े टुकड़े, चार मध्यम और कई छोटे टुकड़ों में काटें। साथ पकाएँ और देखें कौन पहले नरम होता है।</p></div>
 <p class="remember">टुकड़े का आकार पकने की रफ़्तार तय करता है।</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

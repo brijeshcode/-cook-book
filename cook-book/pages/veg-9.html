@@ -32,11 +32,11 @@
 <ellipse cx="150" cy="110" rx="100" ry="70" fill="var(--veg)"/><rect x="290" y="100" width="40" height="20" fill="var(--ink-soft)"/><polygon points="350,110 325,92 325,128" fill="var(--ink-soft)"/>
 <ellipse cx="450" cy="140" rx="50" ry="25" fill="var(--veg)"/>
 <text x="150" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">Raw</text><text x="450" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">Cooked</text></svg><figcaption>A big pile becomes a small portion.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>A fresh leaf stays stiff from water pressure inside its cells (turgor).</li><li>Heat releases the water, pressure drops, leaf wilts and shrinks.</li><li>Much of the volume was water and air.</li><li>Long cooking dulls the chlorophyll colour.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Wilted and bright: done. Watery pan: too much water or too long.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Adding extra water to palak or methi. The leaves bring their own.</li><li>Adding greens early. Add them late, in the last minutes.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook spinach briefly, then keep cooking another batch. Compare volume, colour and water released.</p></div>
 <p class="remember">The thinner the vegetable, the faster it cooks.</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

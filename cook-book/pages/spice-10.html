@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">Oil and water extract different parts of a spice. Indian cooking uses both, which is why a masala tastes richer than spices boiled in water.</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="Oil carries aroma, water carries soluble compounds"><rect x="20" y="20" width="176" height="200" rx="10" fill="var(--warm)" fill-opacity="0.22" stroke="var(--warm)" stroke-width="2"/><text x="108" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Oil / ghee</text><text x="108" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Fat-loving aroma</text><text x="108" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">compounds</text><text x="108" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Quick, vivid smell</text><rect x="212" y="20" width="176" height="200" rx="10" fill="var(--cool)" fill-opacity="0.22" stroke="var(--cool)" stroke-width="2"/><text x="300" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Water</text><text x="300" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Water-soluble</text><text x="300" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">compounds</text><text x="300" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Spreads through gravy</text><rect x="404" y="20" width="176" height="200" rx="10" fill="var(--spice)" fill-opacity="0.22" stroke="var(--spice)" stroke-width="2"/><text x="492" y="50" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">Oil + water</text><text x="492" y="90" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Broadest range</text><text x="492" y="106" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">Deeper, layered</text><text x="492" y="122" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">flavour</text></svg><figcaption>Different media, different flavours.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>A spice holds many compounds: aroma, taste, pungency, colour. Some prefer fat, some prefer water.</li>
 <li>A masala has both a fat phase and a water phase: oil, whole spice, onion, powders, tomato or water.</li>
 <li>Tadka on plain dal adds aroma fast. You change how the spice is delivered, not how much.</li>
 <li>Hot fat releases volatile aroma at once, so the kitchen smells good in seconds.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Thinking "oil extracts flavour, water does not." Both extract; they extract different things.</li>
 <li>Dropping dry spice powder into watery dal and expecting a tadka effect.</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

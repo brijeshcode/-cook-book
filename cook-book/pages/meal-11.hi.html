@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">एक शाकाहारी खाना योजना बनाकर पकाएँ, फिर हर कदम के पीछे का विज्ञान समझाएँ।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="अनाज या रोटी, दाल की डिश, सब्ज़ी भूरी, ताज़ी संगत"><rect x="15" y="80" width="133.5" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="81.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">अनाज</text><text x="81.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">या रोटी</text><rect x="160.5" y="80" width="133.5" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="227.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">दाल</text><text x="227.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">की डिश</text><rect x="306" y="80" width="133.5" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="372.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">सब्ज़ी</text><text x="372.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">भूरी</text><rect x="451.5" y="80" width="133.5" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="518.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">ताज़ी</text><text x="518.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">संगत</text></svg><figcaption>प्रोजेक्ट वाले खाने के चार हिस्से।</figcaption></figure>
-<h2>खाना</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>खाना</h2>
 <ul>
 <li>एक अनाज या रोटी (चावल, रोटी, मोटा अनाज)।</li>
 <li>एक दाल की डिश (दाल, छोले, राजमा)।</li>
 <li>एक सब्ज़ी जिसमें भूरापन या नमी का नियंत्रण हो।</li>
 <li>एक ताज़ी या खट्टी संगत (रायता, कचुंबर, नींबू का अचार)।</li>
 </ul>
-<h2>हर कदम समझाएँ</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>हर कदम समझाएँ</h2>
 <ul>
 <li>गर्मी का फैलना: कड़ाही और खाने में गर्मी कैसे पहुँची।</li>
 <li>नमी: पानी कहाँ डाला, रोका या भाप बना।</li>
@@ -45,7 +45,7 @@
 <li>मसाला: नमक, मसाले और खटास कब और क्यों डाली।</li>
 <li>टेक्सचर: उसे पाने के लिए आपने क्या किया।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सुरक्षा छोड़ना। राजमा पूरा पकाएँ, बचा खाना जल्दी ठंडा करके रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>पकाने का क्रम तय करें, खाना पकाएँ, अवलोकन तालिका भरें और हर कदम की छोटी व्याख्या लिखें।</p></div>
 <p class="remember">समझा सकते हैं तो समझ गए हैं।</p>
@@ -78,8 +78,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

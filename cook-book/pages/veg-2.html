@@ -32,11 +32,11 @@
 <rect x="40" y="60" width="130" height="30" fill="var(--veg)"/><rect x="170" y="60" width="130" height="30" fill="var(--warm)"/><rect x="300" y="60" width="130" height="30" fill="var(--hot)"/><rect x="430" y="60" width="130" height="30" fill="var(--char)"/>
 <text x="105" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">Raw</text><text x="235" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">Tender</text><text x="365" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">Very soft</text><text x="495" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">Mushy</text>
 <text x="300" y="40" text-anchor="middle" font-size="14" fill="var(--ink-soft)">more time and heat</text></svg><figcaption>Cooking is a slope, not an on/off switch.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>A raw vegetable is millions of firm cells packed together.</li><li>Heat softens the material gluing them and loosens their firmness.</li><li>Boiling keeps moisture high: soft all through.</li><li>Roasting dries the outside: browned outside, soft inside.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Press or pierce with a fork. Hard resistance means more time.</li><li>Falls apart at a touch: fine for mash, too far for dry sabzi.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Cooking by the clock only. Test by texture.</li><li>Aiming for one softness. Stir-fry wants firm; dal sabzi wants very soft.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook one potato piece until just tender and another much longer. Compare firmness and shape.</p></div>
 <p class="remember">The right texture depends on the dish. Use the fork, not the clock.</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

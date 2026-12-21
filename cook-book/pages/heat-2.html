@@ -41,11 +41,11 @@
 <text x="375" y="180" text-anchor="middle" font-size="12" fill="var(--paper)">burnt outside, raw inside</text>
 <text x="90" y="212" font-size="12" fill="var(--ink-soft)">start</text><text x="580" y="212" text-anchor="end" font-size="12" fill="var(--ink-soft)">time</text>
 </svg><figcaption>Same 10 minutes, three very different onions.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Food temperature depends on pan material, thickness, amount of food, water, oil and lid.</li><li>"Medium flame" is a rough instruction, not a temperature.</li><li>High heat browns the outside before the inside softens: burnt outside, raw inside.</li><li>Low heat softens slowly and builds sweetness. Cooking is control of energy over time.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Too high: fast browning, smoke, bitter smell.</li><li>Too low: no sizzle, food just sits and turns pale.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>"High is faster so it is better." Match heat to the goal.</li><li>Stopping at 8 minutes because the recipe says so. Look at the food. Your pan, onion and flame differ from the author's.</li></ul>
 <div class="try"><strong>Try it</strong><p>Split one sliced onion into three batches. Cook on low, medium and high. Note colour, smell, sound, texture and taste of each.</p></div>
 <p class="remember">The food is the final authority, not the clock.</p>
@@ -78,8 +78,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

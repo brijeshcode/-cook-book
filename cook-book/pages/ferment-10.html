@@ -34,7 +34,7 @@
 <rect x="310" y="50" width="120" height="70" rx="8" fill="var(--veg)"/><text x="370" y="92" text-anchor="middle" font-size="14" fill="var(--paper)">Hydration</text>
 <rect x="450" y="50" width="120" height="70" rx="8" fill="var(--hot)"/><text x="510" y="92" text-anchor="middle" font-size="14" fill="var(--ink)">Hygiene</text>
 </svg><figcaption>Four things you can control.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Microbes make acid, gas and aroma.</li><li>Soda and powder make gas chemically.</li><li>Steam also lifts food.</li></ul>
 <div class="try"><strong>Try it</strong><p>Ferment a small batch of idli batter. At set intervals, record volume, aroma and texture. Never taste batter that shows spoilage.</p></div>
 <p class="remember">Observe, record, and discard anything spoiled.</p>
@@ -67,8 +67,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

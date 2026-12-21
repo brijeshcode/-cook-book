@@ -29,19 +29,19 @@
     <div class="prose">
 <p class="key">Many spice aromas dissolve in fat, not water. Hot oil pulls them out and spreads them through the food. This is why tadka works.</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Cumin in hot oil gives flavoured oil that coats the dish"><rect x="20" y="60" width="125" height="110" rx="10" fill="var(--spice)" fill-opacity="0.28" stroke="var(--spice)" stroke-width="2"/><text x="82.5" y="110" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">Cumin seed</text><polygon points="149,108 161,115 149,122" fill="var(--ink-soft)"/><rect x="165" y="60" width="125" height="110" rx="10" fill="var(--hot)" fill-opacity="0.28" stroke="var(--hot)" stroke-width="2"/><text x="227.5" y="110" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">+ hot oil</text><polygon points="294,108 306,115 294,122" fill="var(--ink-soft)"/><rect x="310" y="60" width="125" height="110" rx="10" fill="var(--warm)" fill-opacity="0.28" stroke="var(--warm)" stroke-width="2"/><text x="372.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">Aroma moves</text><text x="372.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">into the oil</text><polygon points="439,108 451,115 439,122" fill="var(--ink-soft)"/><rect x="455" y="60" width="125" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="517.5" y="101" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">Oil carries it</text><text x="517.5" y="116" font-size="12" font-weight="400" text-anchor="middle" fill="var(--ink)">through the dish</text></svg><figcaption>Oil is the flavour carrier.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Spices are bundles of aroma chemicals. Many are fat-soluble.</li>
 <li>Heat makes these chemicals move out of the spice and into the oil.</li>
 <li>Heat also makes them airy (volatile), so you smell cumin almost at once.</li>
 <li>Spices are small and dry, so they get hot fast. Too much heat turns aroma into bitter, burnt taste.</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>Seeds sizzle and the smell jumps from mild to strong.</li>
 <li>The oil looks slightly tinted and smells of the spice.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Waiting for a timer. Watch and smell; add the next ingredient as soon as the aroma peaks.</li>
 <li>Leaving dry spice in hot oil with nothing wet. Add onion, tomato or water to cool the pan.</li>
@@ -77,8 +77,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

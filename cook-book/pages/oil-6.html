@@ -40,19 +40,19 @@
 </svg><figcaption>Rough order; ground spices burn fastest.</figcaption></figure>
 <figure class="fig"><img src="../assets/img/oil4-fig1.jpg" alt="Cumin, dried red chillies and curry leaves cooking in hot oil in a pan"><figcaption>Whole spices bloom in hot oil.</figcaption></figure>
 <figure class="fig"><img src="../assets/img/oil4-fig3.jpg" alt="Cumin seeds dropped into shimmering oil in a steel pan"><figcaption>Cumin hits shimmering oil and fizzes.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Many spice flavour compounds dissolve in fat, not water. Cumin in oil tastes different from cumin boiled in dal.</li>
 <li>Whole spices need real heat to bloom. Chilli powder, turmeric and hing need only brief contact.</li>
 <li>Mustard seeds pop and cumin darkens and smells nutty when ready. Garlic turns golden, then burns suddenly.</li>
 <li>Poured over dal, the oil spreads the flavour evenly.</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>Smell is the best signal: nutty and fragrant is ready; sharp and acrid is burnt.</li>
 <li>Colour: cumin goes golden-brown; garlic goes pale gold.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Burnt, bitter spices: prepare everything first and move on at the first aroma.</li>
 <li>Powder in very hot oil: lower the heat first.</li>
@@ -88,8 +88,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

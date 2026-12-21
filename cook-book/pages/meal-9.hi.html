@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">जब पूरा खाना अटपटा लगे तो संतुलन ठीक करें। अक्सर एक ताज़ी या कुरकुरी चीज़ से बात बन जाती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="बहुत जल्दी गरम रखें, बहुत भारी ताज़ा जोड़ें, सब नरम कुरकुरा जोड़ें, टकराव सरल करें"><rect x="15" y="80" width="133.5" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="81.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">बहुत जल्दी</text><text x="81.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">गरम रखें</text><rect x="160.5" y="80" width="133.5" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="227.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">बहुत भारी</text><text x="227.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">ताज़ा जोड़ें</text><rect x="306" y="80" width="133.5" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="372.75" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">सब नरम</text><text x="372.75" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">कुरकुरा जोड़ें</text><rect x="451.5" y="80" width="133.5" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="518.25" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">टकराव</text><text x="518.25" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">सरल करें</text></svg><figcaption>पूरे खाने के जल्दी हल।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>बहुत जल्दी तैयार: सुरक्षित रूप से गरम रखें, या ठंडा करके बाद में गरम करें।</li><li>बहुत भारी: सलाद, नींबू या रायते जैसी ताज़ी या खट्टी चीज़ जोड़ें।</li><li>सब नरम: पापड़ या भुनी मूँगफली जैसी कुरकुरी चीज़ जोड़ें।</li><li>स्वाद आपस में टकराएँ: सरल करें और एक डिश को आगे रहने दें।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>एक थाली भारी या फीकी लगती है।</li><li>कोई डिश अलग नहीं दिखती क्योंकि सब बराबर तेज़ हैं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>भारीपन ठीक करने के लिए और मसाला डालना। इसकी जगह ताज़गी जोड़ें।</li><li>खाना घंटों गुनगुना छोड़ना। ठंडा करें और बाद में गरम करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>कोई भारी खाना लें, जैसे नान के साथ पनीर की ग्रेवी। नींबू-प्याज़ का सलाद जोड़ें और देखें थाली कैसे बदलती है।</p></div>
 <p class="remember">ताज़ी, खट्टी या कुरकुरी चीज़ से थाली संतुलित करें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

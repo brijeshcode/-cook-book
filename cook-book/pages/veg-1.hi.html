@@ -34,11 +34,11 @@
 <text x="155" y="190" text-anchor="middle" font-size="14" fill="var(--ink)">गीली: भाप, भूरापन नहीं</text>
 <rect x="330" y="150" width="230" height="14" fill="var(--ink-soft)"/><circle cx="400" cy="130" r="18" fill="var(--hot)"/><circle cx="450" cy="130" r="18" fill="var(--hot)"/><circle cx="500" cy="130" r="18" fill="var(--hot)"/>
 <text x="445" y="190" text-anchor="middle" font-size="14" fill="var(--ink)">सूखी: सतह भूरी होती है</text></svg><figcaption>भूरापन शुरू होने से पहले सतह का पानी उड़ना ज़रूरी है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>कोशिकाओं में पानी भरा होता है। काटने और गरमी से वे खुल जाती हैं।</li><li>पानी भाप बनकर उड़ता है।</li><li>जब तक पानी उड़ रहा है, सतह ठंडी रहती है।</li><li>सूखने पर सतह ज़्यादा गरम होती है और भूरी पड़ती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>कड़ाही में पानी और भाप; हल्की छन-छन।</li><li>बाद में: भाप कम, छनछनाहट तेज़, टुकड़े सूखे।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>धोए हुए गीले आलू गरम तेल में न डालें। पहले पोंछकर सुखा लें।</li><li>कड़ाही में भीड़ न लगाएँ: फँसी भाप भूरा नहीं होने देती। थोड़ा-थोड़ा करके पकाएँ।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आलू की सब्ज़ी दो बार में बनाएँ: एक में गीले आलू, दूसरी में पोंछकर सुखाए हुए। भाप, भूरापन और कुरकुरापन की तुलना करें।</p></div>
 <p class="remember">पानी अंदर, भाप बाहर, फिर भूरापन। सतह की नमी सबसे ज़रूरी है।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

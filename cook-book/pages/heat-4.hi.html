@@ -38,11 +38,11 @@
 </g>
 <path d="M110 80h50M240 80h50M370 80h50M500 80h35" stroke="var(--ink)" stroke-width="2"/>
 </svg><figcaption>पानी निकलता है तो तापमान चढ़ता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>धीमी आँच: हल्के बुलबुले, धीमी छन-छन, धीरे-धीरे नरम होना।</li><li>मध्यम: लगातार छन-छन, लगातार भाप बनना, प्याज़ का धीरे-धीरे रंग बदलना।</li><li>तेज़: तेज़ छनछनाहट, जल्दी भाप बनना, जल्दी भूरापन।</li><li>आँख, कान, नाक, स्पर्श और स्वाद, सब साथ इस्तेमाल करें। अकेला एक संकेत धोखा दे सकता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>आवाज़: तेज़ छन-छन यानी पानी उड़ रहा है। धीमी आवाज़ यानी पानी लगभग ख़त्म।</li><li>गंध: कच्चा लहसुन, फिर पका, फिर भूरा, फिर जला। हर एक की गंध अलग है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>कड़ाही अचानक शांत हो जाए तो अनदेखा न करें। सूखा खाना जल्दी गर्म होता है, इसलिए चलाएँ या थोड़ा पानी छिड़कें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>थोड़े तेल में कटा प्याज़ भूनें। नोट करें कि आवाज़ कब बदली, वह कब नरम हुआ और रंग कब आना शुरू हुआ। फिर थोड़ा पानी छिड़ककर देखें।</p></div>
 <p class="remember">आँच + नमी + समय = बदलाव।</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

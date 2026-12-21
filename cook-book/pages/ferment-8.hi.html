@@ -34,11 +34,11 @@
 <rect x="30" y="110" width="540" height="40" fill="var(--card)" stroke="var(--line)"/><text x="50" y="135" font-size="14" fill="var(--ink)">बनावट ख़राब → पिसाई, पानी, अनाज की क्वालिटी</text>
 <rect x="30" y="155" width="540" height="40" fill="var(--card)" stroke="var(--spice)" stroke-width="2"/><text x="50" y="180" font-size="14" fill="var(--ink)">फफूँद, अजीब रंग, सड़ी महक → फेंक दें</text>
 </svg><figcaption>घोल की आम समस्याएँ और उनके कारण।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>फूला नहीं: कम तापमान, कमज़ोर जामन या बहुत गाढ़ा घोल।</li><li>बहुत खट्टा: बहुत देर या बहुत गर्मी में ख़मीर उठा।</li><li>बनावट ख़राब: पिसाई, पानी का अनुपात, अनाज की क्वालिटी या ख़मीर।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>अजीब रंग, फफूँद या सड़ी महक मतलब घोल ख़राब हो गया है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>जाँचने के लिए ख़राब घोल चखना। उसे फेंक दें।</li><li>एक साथ कई चीज़ें बदलना। एक बदलें और नतीजा देखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>हर बार के घोल का छोटा रिकॉर्ड रखें: तापमान, घंटे, पानी की मात्रा, नतीजा। अगली बार एक चीज़ सुधारें।</p></div>
 <p class="remember">फफूँद या सड़ी महक हो तो फेंक दें, कभी न चखें।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

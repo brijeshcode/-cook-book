@@ -32,11 +32,11 @@
 <rect x="40" y="60" width="130" height="30" fill="var(--veg)"/><rect x="170" y="60" width="130" height="30" fill="var(--warm)"/><rect x="300" y="60" width="130" height="30" fill="var(--hot)"/><rect x="430" y="60" width="130" height="30" fill="var(--char)"/>
 <text x="105" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">कच्ची</text><text x="235" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">नरम</text><text x="365" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">बहुत नरम</text><text x="495" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">गली हुई</text>
 <text x="300" y="40" text-anchor="middle" font-size="14" fill="var(--ink-soft)">ज़्यादा समय और आँच</text></svg><figcaption>पकाना एक ढलान है, ऑन/ऑफ़ का स्विच नहीं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>कच्ची सब्ज़ी में लाखों कड़ी कोशिकाएँ कसकर जुड़ी होती हैं।</li><li>गरमी उन्हें जोड़ने वाले पदार्थ को नरम करती है और कड़ापन ढीला करती है।</li><li>उबालने में नमी ज़्यादा रहती है: पूरी सब्ज़ी अंदर तक नरम।</li><li>भूनने में बाहर सूखता है: बाहर भूरा, अंदर नरम।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>काँटे से दबाएँ या चुभोएँ। कड़ा लगे तो और पकाएँ।</li><li>छूते ही बिखर जाए: मैश के लिए ठीक, सूखी सब्ज़ी के लिए ज़्यादा पकी।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सिर्फ़ घड़ी देखकर न पकाएँ। बनावट से जाँचें।</li><li>हर बार एक जैसी नरमी न चाहें। स्टिर-फ़्राई में कुरकुरी चाहिए; दाल वाली सब्ज़ी में बहुत नरम।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आलू का एक टुकड़ा बस नरम होने तक पकाएँ और दूसरा काफ़ी देर तक। कड़ापन और आकार की तुलना करें।</p></div>
 <p class="remember">सही बनावट व्यंजन पर निर्भर है। घड़ी नहीं, काँटा देखें।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

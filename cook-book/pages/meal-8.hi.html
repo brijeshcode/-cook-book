@@ -29,7 +29,7 @@
     <div class="prose">
 <p class="key">अच्छा सत्र साफ़ क्रम में चलता है। पहले योजना, फिर कुशलता से पकाना, नाज़ुक चीज़ें आख़िर में, फिर बचा खाना रखना।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="योजना और जाँच, लंबे काम, तैयारी और पकाना, आख़िरी और परोसना"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">योजना</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">और जाँच</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">लंबे</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">काम</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">तैयारी</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">और पकाना</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">आख़िरी</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">और परोसना</text></svg><figcaption>पकाने के सत्र के चार चरण।</figcaption></figure>
-<h2>क्रम</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>क्रम</h2>
 <ol>
 <li>योजना पढ़ें।</li>
 <li>सामग्री और बर्तन जाँचें।</li>
@@ -40,7 +40,7 @@
 <li>नाज़ुक टेक्सचर और ख़ुशबू आख़िर में डालें (ताज़ा धनिया, तड़का, कुरकुरी टॉपिंग)।</li>
 <li>परोसें, फिर बचा खाना जल्दी रखें।</li>
 </ol>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सामान जाँचे बिना शुरू करना। पहले जाँचें।</li><li>बचा खाना काउंटर पर छोड़ना। खाने के बाद जल्दी रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>इसी क्रम से दाल, चावल और एक सब्ज़ी बनाएँ। हर कदम पर घड़ी का समय लिखें और देखें कि समय कहाँ गया।</p></div>
 <p class="remember">योजना, तैयारी, क्रम से पकाना, आख़िर में नाज़ुक चीज़ें, जल्दी रखना।</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

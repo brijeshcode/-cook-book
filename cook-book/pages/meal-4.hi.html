@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">एक साथ ज़्यादा पकाने से समय तभी बचता है जब ठंडा करना, रखना और दोबारा गरम करना सुरक्षित हो। जल्दी ठंडा करें, जल्दी फ़्रिज में रखें, तारीख़ लिखें, बचा हुआ फ़्रीज़ करें।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="गहरा बर्तन धीरे ठंडा होता है, चौड़ा उथला डिब्बा जल्दी"><rect x="60" y="60" width="130" height="130" rx="6" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><text x="125" y="40" text-anchor="middle" font-size="14" fill="var(--ink)">गहरा बर्तन: धीरे</text><rect x="300" y="130" width="260" height="55" rx="6" fill="var(--cool)" opacity=".7" stroke="var(--ink)"/><text x="430" y="110" text-anchor="middle" font-size="14" fill="var(--ink)">उथला डिब्बा: जल्दी</text><text x="125" y="215" text-anchor="middle" font-size="14" fill="var(--spice)">बहुत देर गरम रहता है</text><text x="430" y="215" text-anchor="middle" font-size="14" fill="var(--veg)">जल्दी ठंडा होता है</text></svg><figcaption>उथले डिब्बों में खाना जल्दी ठंडा होता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गरम और नम पके खाने में बैक्टीरिया तेज़ी से बढ़ते हैं।</li><li>उथले डिब्बे गहरे बर्तन से जल्दी ठंडे होते हैं।</li><li>ठंडा होते ही फ़्रिज में रखें; खाना घंटों बाहर न छोड़ें।</li><li>तारीख़ लिखें। बचा हुआ हिस्सों में फ़्रीज़ करें।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>ढक्कन लगाने से पहले खाना छूने पर ठंडा है।</li><li>हर डिब्बे पर तारीख़ का लेबल है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>दाल का बड़ा पतीला रात भर बाहर छोड़ना। बाँटकर जल्दी फ़्रिज में रखें।</li><li>बिना लेबल के डिब्बे। तारीख़ लिखें।</li><li>गरम खाना फ़्रिज के दरवाज़े में रखना। पहले थोड़ा ठंडा करें, फिर फ़्रिज में रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक पतीला दाल बनाएँ। उसे एक उथली ट्रे और एक छोटे गहरे बर्तन में बाँटें। 20 मिनट बाद देखें कौन-सी जल्दी ठंडी हुई।</p></div>
 <p class="remember">जल्दी ठंडा करें, जल्दी फ़्रिज में रखें, तारीख़ लिखें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

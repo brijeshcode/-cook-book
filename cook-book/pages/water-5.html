@@ -38,11 +38,11 @@
 <text x="275" y="100" text-anchor="middle" font-size="13" fill="var(--hot)">simmer, no lid</text>
 <text x="130" y="205" text-anchor="middle" font-size="13" fill="var(--ink)">Thin, mild</text><text x="420" y="205" text-anchor="middle" font-size="13" fill="var(--ink)">Thick, strong</text>
 </svg><figcaption>Same amount of flavour, less water.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Lid on: steam hits the lid and drips back. Food stays moist and softens. Lid off: steam escapes and the dish dries.</li><li>Reduction concentrates what is already there. It does not make new flavour.</li><li>A too-salty or too-spicy curry gets saltier or spicier when reduced.</li><li>Tomato masala: water releases, then evaporates, the masala thickens, then browns. "Cook until oil separates" means most water has gone.</li><li>A wide pan reduces faster than a narrow one because more surface is exposed.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Thicker, darker, stronger smell. Oil appearing at the edges of masala.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Walking away at the end. A thick masala burns at the bottom, so stir and lower the flame.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook a tomato mixture in two pans, one covered and one uncovered, at the same heat. Compare thickness, colour and strength.</p></div>
 <p class="remember">Adding water dilutes. Removing water concentrates.</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

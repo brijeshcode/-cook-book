@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">जब दालों के पकने के समय में बहुत फ़र्क हो, तो उन्हें अलग पकाएँ और बाद में मिलाएँ।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="पकने का समय"><rect x="130" y="45" width="100" height="26" rx="5" fill="var(--veg)" opacity="0.5"/><text x="120" y="63" font-size="14" text-anchor="end" fill="var(--ink)">मूँग दाल</text><rect x="130" y="95" width="230" height="26" rx="5" fill="var(--warm)" opacity="0.5"/><text x="120" y="113" font-size="14" text-anchor="end" fill="var(--ink)">तूर दाल</text><rect x="130" y="145" width="380" height="26" rx="5" fill="var(--hot)" opacity="0.5"/><text x="120" y="163" font-size="14" text-anchor="end" fill="var(--ink)">राजमा</text></svg><figcaption>जल्दी और देर से पकने वाली दालें अलग समय पर तैयार होती हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>हर दाल अपनी रफ़्तार से नरम होती है।</li><li>एक बर्तन में जल्दी पकने वाली गल जाती हैं और धीमी वाली कड़ी रह जाती हैं।</li><li>मिलते-जुलते समय वाली दालें (मूँग और मसूर दाल) साथ पक सकती हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>गली दाल में कड़े दाने हों, तो पकने के समय मेल नहीं खाए।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>चना दाल और मूँग दाल शुरू से साथ डालना। उपाय: अलग पकाएँ, फिर मिलाएँ।</li><li>बनावट पर काबू खोना। उपाय: आख़िर में मिलाएँ और थोड़ा उबालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>मूँग दाल और चना दाल एक ही बर्तन में पकाएँ, फिर अलग बर्तनों में। हर एक की बनावट की तुलना करें।</p></div>
 <p class="remember">अलग पकाएँ, बाद में मिलाएँ।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

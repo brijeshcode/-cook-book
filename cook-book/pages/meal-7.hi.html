@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">क्रॉस-कंटैमिनेशन (cross-contamination) में कीटाणु एक खाने, हाथ या औज़ार से दूसरे तक पहुँच जाते हैं। साफ़ और सीधे खाए जाने वाले खाने को कच्ची और बिना धुली चीज़ों से अलग रखें।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="धोएँ हाथ, साफ़ करें औज़ार, अलग रखें कच्चा, तैयार, धोएँ सब्ज़ी-फल"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">धोएँ</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">हाथ</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">साफ़ करें</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">औज़ार</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">अलग रखें</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">कच्चा, तैयार</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">धोएँ</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">सब्ज़ी-फल</text></svg><figcaption>इसे रोकने की चार आदतें।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>पकाने से पहले और कच्ची चीज़ें छूने या सतह पोंछने के बाद हाथ धोएँ।</li><li>हर काम के बीच चाकू, चौकी और चम्मच साफ़ करें।</li><li>कच्चा खाना पके और सीधे खाए जाने वाले खाने, जैसे सलाद और रायते, से अलग रखें।</li><li>सब्ज़ियाँ और फल अच्छे से धोएँ, ख़ासकर जो कच्चे खाए जाते हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>हर चरण के लिए साफ़ चौकी और चाकू।</li><li>परोसने से पहले सलाद और पका खाना एक प्लेट में नहीं आते।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>कच्ची सब्ज़ी और कटे फल या सलाद के लिए एक ही चौकी। बीच में धो लें।</li><li>पकाने वाले चम्मच से चखकर फिर चलाना। साफ़ चम्मच लें।</li><li>पका खाना उस प्लेट में रखना जिसमें कच्ची चीज़ें थीं। साफ़ प्लेट लें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>हाथ धोएँ, फिर किसी भी कच्ची सब्ज़ी से पहले साफ़ चौकी पर सलाद काटें। लिखें कि कौन-से चरणों में आपने सफ़ाई की।</p></div>
 <p class="remember">साफ़ हाथ, साफ़ औज़ार, अलग-अलग खाना।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -36,11 +36,11 @@
 <text x="420" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">Wide: fast</text>
 <path d="M330 120 L330 60 M315 75 L330 60 L345 75 M420 120 L420 60 M405 75 L420 60 L435 75 M510 120 L510 60 M495 75 L510 60 L525 75" stroke="var(--ink-soft)" stroke-width="2" fill="none"/>
 </svg><figcaption>More surface means faster evaporation.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Steam leaves, but salt, sugar and flavour molecules stay.</li><li>A wide pan has more surface, so it reduces faster.</li><li>Gravy gets saltier and stronger as it reduces.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Gravy clings to the back of the spoon.</li><li>A line drawn with the spoon on the pan stays open for a moment.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Salting fully before reducing. Season lightly, then adjust at the end.</li><li>Walking away. Thick gravy sticks and burns, so stir often near the end.</li></ul>
 <div class="try"><strong>Try it</strong><p>Simmer two equal cups of tomato puree, one in a narrow pan and one in a wide pan, for 5 minutes. Compare thickness and saltiness.</p></div>
 <p class="remember">Reduction thickens and concentrates everything, including salt.</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

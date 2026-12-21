@@ -35,11 +35,11 @@
 <rect x="455" y="60" width="125" height="60" rx="8" fill="var(--warm)" stroke="var(--ink)"/><text x="517" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">धीमी आँच</text>
 <path d="M135 90 L165 90 M280 90 L310 90 M425 90 L455 90" stroke="var(--ink)" stroke-width="2"/>
 </svg><figcaption>चिकनी मेवे की ग्रेवी का सीधा रास्ता।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>भिगोने से काजू और बीज नरम होते हैं, इसलिए ज़्यादा महीन पिसते हैं।</li><li>पेस्ट में चिकनाई और ठोस कण साथ होते हैं, जो ग्रेवी को रिच बनाते हैं।</li><li>पीसते समय पानी धीरे-धीरे डालें, जितना गाढ़ापन चाहिए उतना।</li><li>तेज़ उबाल से चिकनाई ठोस कणों से अलग हो सकती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>अच्छा पेस्ट चिकना होता है, उसमें किरकिरापन नहीं होता।</li><li>फटी ग्रेवी में ऊपर तेल और नीचे दानेदार परत दिखती है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सूखे मेवे न पीसें। पहले गर्म पानी में 15 से 20 मिनट भिगोएँ।</li><li>एक साथ ज़्यादा पानी न डालें। थोड़ा डालें, पीसें, फिर दोहराएँ।</li><li>नारियल का दूध डालने के बाद तेज़ न उबालें। धीमे-धीमे पकाएँ।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>भीगे और बिना भीगे काजू बराबर पानी के साथ पीसें। दोनों को उँगलियों के बीच रगड़कर फ़र्क महसूस करें।</p></div>
 <p class="remember">भिगोएँ, चिकना पीसें, पानी धीरे डालें, हल्का पकाएँ।</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">खाने की सुरक्षा समय, तापमान, सफ़ाई और खाने की किस्म पर निर्भर है। शक हो तो फेंक दें; चखकर कभी जाँच न करें।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="ठंडा फ़्रिज, ख़तरा कमरे का तापमान, गरम अच्छे से गरम किया"><rect x="15" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="102.66666666666667" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">ठंडा</text><text x="102.66666666666667" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">फ़्रिज</text><polygon points="194.33333333333334,114 208.33333333333334,120 194.33333333333334,126" fill="var(--ink)"/><rect x="212.33333333333334" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--spice)" opacity=".8" stroke="var(--ink)"/><text x="300" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">ख़तरा</text><text x="300" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">कमरे का तापमान</text><polygon points="391.6666666666667,114 405.6666666666667,120 391.6666666666667,126" fill="var(--ink)"/><rect x="409.6666666666667" y="80" width="175.33333333333334" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="497.33333333333337" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">गरम</text><text x="497.33333333333337" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">अच्छे से गरम किया</text></svg><figcaption>जल्दी खराब होने वाला खाना ठंडा या गरम रखें, गुनगुना नहीं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>जल्दी खराब होने वाली चीज़ें फ़्रिज में रखें: पका चावल, दाल, पनीर, कटे फल, दही।</li><li>पका खाना ज़्यादा देर बाहर न छोड़ें, ख़ासकर गर्मी में।</li><li>नम, पका खाना सूखे खाने से जल्दी खराब होता है।</li><li>रखने की अवधि के लिए अपने इलाक़े के फ़ूड-सेफ़्टी नियम देखें।</li><li>पका चावल गुनगुना रह जाए तो ख़तरा होता है; जल्दी ठंडा करें।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>खट्टी बास, लिजलिजापन, फफूँद या ऐसे खाने में बुलबुले जहाँ नहीं होने चाहिए।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>चखकर देखना कि ठीक है या नहीं। फेंक दें।</li><li>बचा खाना बहुत दिन रखना। जल्दी खाएँ या फ़्रीज़ करें।</li><li>रखे डिब्बों में गंदे हाथ या चम्मच डालना। साफ़ चम्मच लें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>अपना फ़्रिज देखें: हर बचे खाने पर तारीख़ लिखें। तय करें क्या जल्दी खाना है और क्या फ़्रीज़ करना है।</p></div>
 <p class="remember">शक हो तो फेंक दें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

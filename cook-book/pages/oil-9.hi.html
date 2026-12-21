@@ -38,19 +38,19 @@
 <rect x="360" y="50" width="200" height="110" rx="8" fill="var(--warm)"/>
 <text x="460" y="190" font-size="14" text-anchor="middle" fill="var(--ink)">घी: लगभग शुद्ध चिकनाई</text>
 </svg><figcaption>पकाने से पानी और दूध के ठोस हिस्से निकल जाते हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>पानी उबलकर उड़ने पर मक्खन झाग देता है। फिर दूध के ठोस हिस्से भूरे होते हैं और जल्दी जल जाते हैं।</li>
 <li>घी में पानी या ठोस हिस्से नहीं होते, इसलिए वह झाग नहीं देता और ज़्यादा आँच सह लेता है।</li>
 <li>उसकी मेवे जैसी ख़ुशबू घी बनते समय दूध के ठोस हिस्सों के भूरे होने से आती है। इसीलिए थोड़ा-सा घी दाल बदल देता है।</li>
 <li>दूध और दही में चिकनाई, पानी और प्रोटीन साथ होते हैं। मलाई गर्म किए दूध पर बनने वाली परत है। ज़्यादा गर्म दही फट सकता है।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>मक्खन: झाग बैठता है और हल्का भूरा हो जाता है (मेवे जैसा चरण); अगला चरण जला हुआ है।</li>
 <li>घी: साफ़ और ख़ुशबूदार।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>तड़के के लिए तेज़ आँच पर मक्खन न लें: घी या तेल लें।</li>
 <li>दाल को घी में न डुबोएँ: एक चम्मच काफ़ी है। ज़्यादा चिकनाई हमेशा बेहतर नहीं होती।</li>
@@ -87,8 +87,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

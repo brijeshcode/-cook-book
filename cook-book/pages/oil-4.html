@@ -37,19 +37,19 @@
 <g stroke="var(--veg)" stroke-width="4" fill="none"><polyline points="360,60 400,60 420,80 450,50 480,60 540,60"/><polyline points="360,100 410,100 430,120 460,90 490,100 540,100"/></g>
 <text x="450" y="150" font-size="13" text-anchor="middle" fill="var(--ink)">kinked, loose: liquid (most oils)</text>
 </svg><figcaption>Bent chains cannot pack tightly.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Saturated fats have straight chains, so they pack tight and tend to be solid (ghee, butter). Unsaturated ones have kinks and stay liquid (most plant oils).</li>
 <li>Coconut oil is plant-based yet semi-solid and high in saturated fat. Looks can mislead.</li>
 <li>Refined oils are filtered and neutral in flavour. Unrefined oils (mustard, cold-pressed sesame) keep their aroma.</li>
 <li>Fat is an ingredient. Dal with ghee, mustard oil or sesame oil tastes different each time.</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>Smell: refined oil is nearly odourless; mustard oil is sharp and pungent.</li>
 <li>Touch: at room temperature, ghee and coconut oil are semi-solid.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Judging health by smoke point or label alone. Use a suitable fat, don't overheat it, don't reuse it endlessly.</li>
 </ul>
@@ -84,8 +84,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

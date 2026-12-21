@@ -37,19 +37,19 @@
 <text x="300" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">Pan-cooked</text><text x="300" y="190" font-size="13" text-anchor="middle" fill="var(--ink-soft)">golden, rich</text>
 <text x="490" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">Burnt</text><text x="490" y="190" font-size="13" text-anchor="middle" fill="var(--ink-soft)">bitter</text>
 </svg><figcaption>Same potato, three environments.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Water holds food near 100°C, so no browning. Oil can go higher, and a dry hot surface browns.</li>
 <li>Onions in oil turn sweet, savoury and roasted, with no added sugar.</li>
 <li>Onions steam and stay pale if the pan is crowded or too cool. Use a wider pan or cook in batches.</li>
 <li>Gravy stages: soften onion, brown it, add tomato and spices, add water, simmer to thicken.</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>Colour goes pale, golden, then brown. Smell turns sweet and roasted.</li>
 <li>Sound: a steady sizzle, not wet bubbling.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Cranking the flame to brown faster: it burns. Reduce moisture and stir.</li>
 <li>Confusing browned with cooked. A browned aloo can still be raw inside.</li>
@@ -85,8 +85,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

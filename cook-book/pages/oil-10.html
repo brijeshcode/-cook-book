@@ -39,19 +39,19 @@
 <text x="20" y="178" font-size="14" fill="var(--ink)">Finishing and tadka: ghee or aromatic oil.</text>
 <text x="20" y="206" font-size="14" fill="var(--ink)">Everyday sabzi: neutral oil.</text>
 </svg><figcaption>Job first, flavour second.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Tadka and jeera rice: pick the aroma you want (ghee, mustard, sesame).</li>
 <li>Sabzi and sautéing: neutral oil lets the vegetables lead; use aromatic oil when the dish expects it.</li>
 <li>Deep frying needs a stable temperature. Add food, oil drops, let it recover.</li>
 <li>Amount depends on the job: enough to coat and carry spices, not so much the dish turns greasy.</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>Too little: sticking, burnt spices, dry taste.</li>
 <li>Too much: pooled oil and heavy mouthfeel.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Cutting oil to the bare minimum. Use the minimum that does the job.</li>
 <li>Reusing fry oil that is dark, foamy or smells off. Strain it, and store sealed away from heat and light.</li>
@@ -87,8 +87,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

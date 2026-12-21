@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">खाने को अच्छे से और बराबर गरम करें। ठंडे हिस्से हटाने के लिए चलाएँ, और सिर्फ़ उतना गरम करें जितना खाना हो।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="बिना चलाए कटोरी का बीच ठंडा रहता है, चलाने पर बराबर गरम"><circle cx="150" cy="120" r="70" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><circle cx="150" cy="120" r="28" fill="var(--cool)" stroke="var(--ink)"/><text x="150" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">बीच में ठंडा</text><circle cx="450" cy="120" r="70" fill="var(--hot)" opacity=".7" stroke="var(--ink)"/><text x="450" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">चलाया: बराबर गरम</text></svg><figcaption>चलाने से ठंडे हिस्से मिट जाते हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गाढ़ी दाल और ग्रेवी बीच में धीरे गरम होती हैं।</li><li>चलाने से गर्मी बराबर फैलती है।</li><li>पूरा खाना भाप उठने तक गरम करें।</li><li>सिर्फ़ उतना गरम करें जितना खाएँगे। हर बार ठंडा-गरम करने से ख़तरा बढ़ता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>पूरी डिश से भाप उठती है।</li><li>किनारे और बीच दोनों में बुलबुले उठते हैं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>हर दिन पूरा पतीला गरम करना। एक हिस्सा निकालें।</li><li>सिर्फ़ गुनगुना करना। पूरा गरम करें।</li><li>माइक्रोवेव में बिना चलाए गरम करना। बीच में चलाएँ।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>माइक्रोवेव या कड़ाही में एक कटोरी दाल गरम करें। बीच में चलाएँ और चम्मच से बीच को सावधानी से छूकर देखें।</p></div>
 <p class="remember">बराबर गरम करें, एक ही बार दोबारा गरम करें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -41,11 +41,11 @@
 <g fill="var(--hot)"><circle cx="410" cy="85" r="4"/><circle cx="450" cy="80" r="4"/><circle cx="490" cy="88" r="4"/></g>
 <text x="450" y="200" text-anchor="middle" font-size="13" fill="var(--ink)">100°C से ज़्यादा, अंदर बंद</text>
 </svg><figcaption>बंद भाप दबाव और गर्मी बनाती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>उबालना: खाना गर्म पानी में रहता है। भाप में पकाना: खाना गर्म भाप में रहता है, इसलिए सब्ज़ियाँ ज़्यादा कड़ी रहती हैं और पानी नहीं सोखतीं।</li><li>भाप ठंडे खाने पर जमकर बहुत आँच छोड़ती है। इसीलिए भाप से जल्दी पकता है।</li><li>प्रेशर कुकर: ज़्यादा तापमान और पानी का कम नुक़सान। दाल, छोले, राजमा और आलू के लिए बढ़िया।</li><li>साधारण ढक्कन दबाव नहीं बनाता, पर माहौल को नम रखता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>दाल जो गलकर नरम, चिकनी हो जाती है। सब्ज़ियाँ कड़ी से नरम और फिर लिजलिजी होती हुई।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>ज़्यादा पकाना: लिजलिजी सब्ज़ियाँ, टूटे दाने। समय मायने रखता है, इसलिए सब्ज़ियों के लिए कम समय रखें।</li><li>दबाव पूरी तरह निकलने से पहले प्रेशर कुकर न खोलें। इंतज़ार करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आलू के बराबर टुकड़े उतने ही समय भाप में और उबालकर पकाएँ। कड़ेपन और पानीदार होने की तुलना करें।</p></div>
 <p class="remember">पकाना यानी काबू में बदलाव, ज़्यादा से ज़्यादा बदलाव नहीं।</p>
@@ -78,8 +78,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

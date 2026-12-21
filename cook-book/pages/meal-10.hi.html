@@ -29,7 +29,7 @@
     <div class="prose">
 <p class="key">छोटी डायरी एक बार पकाने को सबक बना देती है। लिखें कि आपने क्या किया, क्या बदला और अगली बार क्या बदलना है।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="करें, देखें, लिखें, सुधारें"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="78" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">करें</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="226" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">देखें</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="374" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">लिखें</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="522" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">सुधारें</text></svg><figcaption>सीखने का चक्र।</figcaption></figure>
-<h2>क्या लिखें</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>क्या लिखें</h2>
 <table>
 <thead><tr><th>बात</th><th>उदाहरण</th></tr></thead>
 <tbody>
@@ -42,7 +42,7 @@
 <tr><td>अगली बार क्या बदलें</td><td>कम पानी, ज़्यादा नमक</td></tr>
 </tbody>
 </table>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सिर्फ़ "अच्छा बना" लिखना। ख़ास बातें लिखें।</li><li>एक साथ कई चीज़ें बदलना। एक बदलें और नतीजा लिखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>इस हफ़्ते एक डिश बनाएँ और यह तालिका भरें। फिर एक बदलाव के साथ दोबारा बनाएँ और नोट्स की तुलना करें।</p></div>
 <p class="remember">लिखते जाएँगे तो जल्दी सुधरेंगे।</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

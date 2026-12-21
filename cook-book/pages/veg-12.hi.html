@@ -32,9 +32,9 @@
 <ellipse cx="300" cy="100" rx="130" ry="70" fill="var(--spice)"/><ellipse cx="300" cy="100" rx="115" ry="57" fill="var(--warm)"/>
 <text x="300" y="105" text-anchor="middle" font-size="14" fill="var(--ink)">आलू</text>
 <line x1="185" y1="55" x2="215" y2="75" stroke="var(--ink)"/><text x="180" y="50" text-anchor="end" font-size="14" fill="var(--ink)">तेल + मसाले की परत</text></svg><figcaption>ज़्यादातर मसाला बाहर ही रहता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>तेल या पानी के साथ मसाला सब्ज़ी की सतह पर चिपकता है।</li><li>मसालों की कई ख़ुशबुएँ तेल में घुलती हैं, इसलिए तेल स्वाद को ले जाकर फैलाता है।</li><li>आलू की स्टार्च वाली, थोड़ी खुरदरी सतह मसाला अच्छी तरह पकड़ती है।</li><li>कम पानी से परत ज़्यादा गाढ़ी बनती है।</li><li>भिंडी काटने पर लसलसा रस छोड़ती है। उसे कम पानी में सूखा पकाएँ ताकि लिसलिसापन कम हो।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>फीकी सब्ज़ी सुधारने के लिए और मसाला न डालें। पहले पानी, तेल और आँच सँभालें।</li><li>भिंडी को पानी में न डुबोएँ। जगह और सूखी आँच दें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आलू को मसाले के साथ तीन तरह से पकाएँ: खूब पानी में, कम पानी में, तेल में सतह सूखने तक। परत की तुलना करें।</p></div>
 <p class="remember">अच्छा मसाला पानी, तेल, आँच और सतह के नियंत्रण से बनता है, सिर्फ़ ज़्यादा मसाले से नहीं।</p>
@@ -67,8 +67,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

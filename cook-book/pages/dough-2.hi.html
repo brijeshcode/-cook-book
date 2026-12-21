@@ -34,11 +34,11 @@
 <rect x="390" y="100" width="150" height="40" fill="var(--cool)"/><text x="465" y="125" text-anchor="middle" font-size="14" fill="var(--ink)">ज़्यादा पानी</text><text x="465" y="165" text-anchor="middle" font-size="13" fill="var(--ink)">चिपचिपा / पतला</text>
 <text x="300" y="60" text-anchor="middle" font-size="14" fill="var(--ink)">पानी बढ़ता है →</text>
 </svg><figcaption>ज़्यादा पानी से मिश्रण नरम और ढीला होता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>मिलाते समय स्टार्च और प्रोटीन पानी सोखते हैं।</li><li>अलग आटे अलग मात्रा सोखते हैं: गेहूँ का आटा मैदे से ज़्यादा पानी लेता है।</li><li>नम मौसम और पुराने आटे में पानी की ज़रूरत बदल जाती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>नरम पर चिपचिपा नहीं आटा मतलब पानी सही है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सारा पानी एक साथ डालना। तरल धीरे-धीरे डालें।</li><li>नाप आँख मूँदकर कॉपी करना। अपने आटे के हिसाब से बदलें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>1 कप आटा थोड़ा-थोड़ा पानी डालकर गूँधें। जब आटा नरम हो और चिपके नहीं तब रुकें; कितना पानी लगा, यह याद रखें।</p></div>
 <p class="remember">पानी धीरे-धीरे डालें; मात्रा आटा तय करता है।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

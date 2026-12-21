@@ -42,11 +42,11 @@
 <text x="455" y="135" text-anchor="middle" font-size="12" fill="var(--ink-soft)">moisture kept</text>
 <text x="455" y="165" text-anchor="middle" font-size="12" fill="var(--ink-soft)">Roasted potato</text>
 </svg><figcaption>Wet curry makes crisp pakoras soft. A roasted potato keeps wet inside, dry outside.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>One potato can be boiled, steamed, roasted, fried or mashed. Moisture and time make the difference.</li><li>Crisp food has a dry surface that got hot enough to brown. Water on the surface kills the crisp.</li><li>Moisture migration: pakoras in curry go soft as water moves in.</li><li>Roti left open dries and hardens. Covered, it stays soft.</li><li>Cooked rice changes on cooling because starch reorganises (retrogradation). Cooling changes texture too.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Soggy fried food near steam or gravy. Stale roti. Firm cold rice.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Pouring gravy over fried items early. Add it at serving.</li><li>Leaving roti uncovered. Wrap it in a cloth or box.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook a potato three ways: boiled, steamed and pan-roasted. Compare moisture, surface, texture and colour in a small table.</p></div>
 <p class="remember">Texture is moisture management.</p>
@@ -79,8 +79,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

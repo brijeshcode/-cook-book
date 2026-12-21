@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">लंबे काम पहले शुरू करें। जो चीज़ें टिकती हैं उन्हें पहले पकाएँ और नाज़ुक चीज़ें परोसने के पास खत्म करें।</p>
 <figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="भिगोएँ और चावल, दाल और ग्रेवी, सूखी सब्ज़ी, रोटी और तड़का"><rect x="15" y="80" width="126" height="80" rx="8" fill="var(--cool)" opacity=".8" stroke="var(--ink)"/><text x="78" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">भिगोएँ</text><text x="78" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">और चावल</text><polygon points="145,114 159,120 145,126" fill="var(--ink)"/><rect x="163" y="80" width="126" height="80" rx="8" fill="var(--hot)" opacity=".8" stroke="var(--ink)"/><text x="226" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">दाल</text><text x="226" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">और ग्रेवी</text><polygon points="293,114 307,120 293,126" fill="var(--ink)"/><rect x="311" y="80" width="126" height="80" rx="8" fill="var(--veg)" opacity=".8" stroke="var(--ink)"/><text x="374" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">सूखी</text><text x="374" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">सब्ज़ी</text><polygon points="441,114 455,120 441,126" fill="var(--ink)"/><rect x="459" y="80" width="126" height="80" rx="8" fill="var(--warm)" opacity=".8" stroke="var(--ink)"/><text x="522" y="116" text-anchor="middle" font-size="14" fill="var(--ink)">रोटी</text><text x="522" y="134" text-anchor="middle" font-size="14" fill="var(--ink)">और तड़का</text></svg><figcaption>सबसे धीमे से सबसे तेज़ के क्रम में।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>लंबे काम पहले: भिगोना, अनाज उबालना, दाल को प्रेशर कुकर में पकाना।</li><li>कड़ाही गरम करने से पहले तैयारी कर लें, ताकि काटते समय कुछ जले नहीं।</li><li>दाल और ग्रेवी देर तक गरम रहती हैं। उन्हें पहले पका लें।</li><li>रोटी, तली चीज़ें और ताज़ा तड़का आख़िर में सबसे अच्छे लगते हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>सब कुछ लगभग एक साथ तैयार होता है।</li><li>गरम खाना गरम है और कुरकुरा खाना अब भी कुरकुरा।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>रोटियाँ पहले बनाना। वे ठंडी और सूखी हो जाती हैं। आख़िर में बनाएँ।</li><li>तेल गरम करके फिर काटना शुरू करना। पहले तैयारी करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>दाल, चावल, सब्ज़ी और रोटी की योजना बनाएँ। क्रम लिखें, फिर पकाएँ और देखें कि सब साथ तैयार हुआ या नहीं।</p></div>
 <p class="remember">धीमी चीज़ें पहले, नाज़ुक चीज़ें आख़िर में।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -34,11 +34,11 @@
 <circle cx="300" cy="110" r="9" fill="var(--hot)"/><text x="300" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">रखा रहने दें</text><text x="300" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">गैस निकल जाती है</text>
 <circle cx="500" cy="110" r="9" fill="var(--spice)"/><text x="500" y="80" text-anchor="middle" font-size="14" fill="var(--ink)">आँच</text><text x="500" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">और गैस, जम जाता है</text>
 </svg><figcaption>मिलाने के तुरंत बाद पकाएँ, गैस निकलने से पहले।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>सूखा पाउडर शांत रहता है; पानी से क्रिया शुरू होती है।</li><li>कुछ प्रकार गर्म करने पर ज़्यादा क्रिया करते हैं।</li><li>खाना जमने के साथ गैस अंदर फँस जाती है, जिससे नरम फुलाव मिलता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>मिलाने के बाद छोटे बुलबुले; पकने के बाद एक-सा, हल्का अंदरूनी हिस्सा।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>ढेर लगाकर या अंदाज़े से डालना। सही नाप लें।</li><li>मिला हुआ घोल देर तक रखना। जल्दी पका लें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>बेकिंग पाउडर के साथ पैनकेक का घोल बनाएँ। आधा तुरंत और आधा 30 मिनट बाद पकाएँ। ऊँचाई की तुलना करें।</p></div>
 <p class="remember">ध्यान से नापें और मिलाने के बाद जल्दी पकाएँ।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

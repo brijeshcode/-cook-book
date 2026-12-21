@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">पकी दालों को जल्दी ठंडा करें, ढककर फ्रिज में रखें और खाने से पहले खूब गर्म करें।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="सुरक्षित भंडारण"><rect x="50" y="55" width="150" height="70" rx="8" fill="var(--spice)" opacity="0.35" stroke="var(--ink-soft)"/><text x="125" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">कमरे का तापमान</text><text x="125" y="108" font-size="14" text-anchor="middle" fill="var(--ink)">देर तक नहीं</text><rect x="225" y="55" width="150" height="70" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="300" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">फ्रिज</text><text x="300" y="108" font-size="14" text-anchor="middle" fill="var(--ink)">ढककर</text><rect x="400" y="55" width="150" height="70" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="475" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">फ्रीज़र</text><text x="475" y="108" font-size="14" text-anchor="middle" fill="var(--ink)">हिस्सों में</text></svg><figcaption>कमरे के तापमान पर देर तक: जोखिम। फ्रिज या फ्रीज़र: सुरक्षित।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>नम, स्टार्च वाला खाना गर्म छोड़ने पर बैक्टीरिया पनपते हैं।</li><li>जल्दी ठंडा करने और ठंडा रखने से उनका बढ़ना धीमा होता है।</li><li>छोटे हिस्से जल्दी ठंडे होते हैं और जितना चाहिए उतना ही पिघलाना पड़ता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>खट्टी गंध, चिपचिपी परत या बुलबुले मतलब खाना ख़राब है। फेंक दें; चखकर जाँचें नहीं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>दाल को दिन भर बाहर छोड़ना। उपाय: एक-दो घंटे में फ्रिज में रखें।</li><li>बचा खाना आधा गर्म करना। उपाय: पूरा भाप निकलने तक गर्म करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>पके छोले छोटे डिब्बों में बाँटें, तारीख़ लिखें और फ्रीज़ करें। ज़रूरत पड़ने पर एक हिस्सा पूरा गर्म करें।</p></div>
 <p class="remember">जल्दी ठंडा करें, ठंडा रखें, खूब गर्म करें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

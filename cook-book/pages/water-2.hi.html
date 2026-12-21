@@ -38,11 +38,11 @@
 <text x="220" y="145" text-anchor="middle" font-size="13" fill="var(--ink)">पानी उड़ रहा है</text>
 <text x="400" y="150" text-anchor="middle" font-size="13" fill="var(--ink)">पानी ख़त्म: भूरापन</text>
 </svg><figcaption>तापमान उबाल के पास रुकता है, फिर पानी ख़त्म होते ही चढ़ता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>मसाला चिपक रहा है? एक छींटा पानी आँच सोख लेता है और जलने से रोकता है। आप इसे तापमान के लिए डालते हैं, तरल के लिए नहीं।</li><li>बहुत पानी: ऊर्जा भाप बनाने में लग जाती है, इसलिए प्याज़ नरम होता है पर भूरा नहीं।</li><li>कम पानी से सतह जल्दी गर्म होती है, ज़्यादा भूरापन और कुरकुरापन आता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>भाप के साथ तेज़ छन-छन: खूब पानी है। शांत, चिपकता और गहरा होता हुआ: पानी ख़त्म हो गया।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>प्याज़ भूनने में बहुत पानी न डालें। थोड़ा डालें, या न डालें, और धैर्य रखें।</li><li>मसाले को लगने न दें। थोड़ा छींटा डालकर चलाएँ।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>कटे प्याज़ दो कड़ाहियों में भूनें। एक में शुरू में चौथाई कप पानी डालें। देखें कि कौन-सा कितनी जल्दी भूरा होता है।</p></div>
 <p class="remember">पूछिए: पानी अभी कहाँ है, और कहाँ जा रहा है?</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

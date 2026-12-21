@@ -37,11 +37,11 @@
 <text x="35" y="181" font-size="14" fill="var(--ink)">तैलीय</text><text x="305" y="181" font-size="14" fill="var(--ink)">चलाएँ, पानी डालें, दोबारा भूनें</text>
 <line x1="20" y1="95" x2="580" y2="95" stroke="var(--line)"/><line x1="20" y1="128" x2="580" y2="128" stroke="var(--line)"/><line x1="20" y1="161" x2="580" y2="161" stroke="var(--line)"/>
 </svg><figcaption>समस्या से उपाय की झटपट गाइड।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>पतली ग्रेवी में पानी ज़्यादा है। उसे सुखाएँ, या थोड़ा स्टार्च का घोल डालें।</li><li>गाढ़ी ग्रेवी में पानी कम है। गर्म पानी या स्टॉक एक-एक चम्मच डालें।</li><li>दानेदार ग्रेवी में मोटे कण हैं या पेस्ट कच्चा है। पीसें या छानें, और पकना जाँचें।</li><li>तैलीय ग्रेवी में चिकनाई अलग हो गई है। ज़ोर से चलाएँ, थोड़ा गर्म पानी डालें, या नया पेस्ट भूनकर मिलाएँ।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>उपाय चुनने से पहले चखें और देखें।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>गाढ़ी ग्रेवी में ठंडा पानी न डालें। इससे स्वाद फीका होता है और ग्रेवी फट सकती है। गर्म तरल डालें।</li><li>गाढ़ापन ठीक करके दोबारा चखे बिना न छोड़ें। बाद में नमक ठीक करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>जान-बूझकर पतली ग्रेवी बनाएँ। आधी को सुखाकर और आधी को घोल से ठीक करें, और देखें कौन-सी स्वादिष्ट है।</p></div>
 <p class="remember">पहले पहचानें, फिर धीरे-धीरे ठीक करें।</p>
@@ -74,8 +74,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

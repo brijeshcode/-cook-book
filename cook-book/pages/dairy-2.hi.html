@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">दूध का प्रोटीन जुड़ने पर थक्के (छेना) बनते हैं। यह खटाई, एंज़ाइम या गर्मी से हो सकता है। पनीर में खटाई से छेना और पानी (whey) अलग किए जाते हैं।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="दूध छेने और पानी में बँटता है"><rect x="50" y="60" width="120" height="80" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="110" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">दूध</text><line x1="190" y1="100" x2="330" y2="100" stroke="var(--ink)" stroke-width="2"/><polygon points="330,100 321,95 321,105" fill="var(--ink)"/><text x="260" y="85" font-size="14" text-anchor="middle" fill="var(--ink)">खटाई</text><rect x="350" y="40" width="110" height="70" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="405" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">छेना</text><rect x="350" y="120" width="200" height="50" rx="8" fill="var(--cool)" opacity="0.35" stroke="var(--ink-soft)"/><text x="450" y="150" font-size="14" text-anchor="middle" fill="var(--ink)">पानी (whey)</text></svg><figcaption>खटाई से प्रोटीन जुड़ता है; बचा पानी (whey) निथर जाता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>खटाई (नींबू, सिरका) से प्रोटीन जुड़कर छेना बनता है।</li><li>बचा तरल पानी (whey) है।</li><li>गर्मी और खटाई की मात्रा से बनावट बदलती है: ज़्यादा खटाई से छेना सख़्त और रबर जैसा बनता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>अलग होना पूरा हो जाए तो छोटे थक्के हल्के हरे-से साफ़ पानी में तैरते दिखते हैं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सारी खटाई एक साथ डालना। उपाय: थोड़ा-थोड़ा डालें, जब तक दूध फट न जाए।</li><li>फटने के बाद तेज़ उबालना। उपाय: पानी साफ़ होते ही आँच बंद करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>दो कप दूध गर्म करें। एक में नींबू का रस चम्मच-चम्मच करके डालें और फटते ही रुक जाएँ। दूसरे में दोगुना डालें। छेने की तुलना करें।</p></div>
 <p class="remember">खटाई से दूध फटता है; सोच-समझकर डालें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

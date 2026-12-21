@@ -32,11 +32,11 @@
 <ellipse cx="150" cy="110" rx="80" ry="45" fill="var(--warm)"/><text x="150" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">आटा</text><text x="150" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">आकार टिकता है: रोटी, पूरी</text>
 <path d="M360 80 L520 80 L500 140 L380 140 Z" fill="var(--cool)"/><text x="440" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">घोल</text><text x="440" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">बहता है: चीला, पकोड़ा</text>
 </svg><figcaption>आटा अपना आकार रखता है; घोल बहता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>आटा: कम पानी, बेला या ढाला जा सकता है।</li><li>घोल: ज़्यादा पानी, उसे उड़ेला, फैलाया या डाला जाता है।</li><li>रोटी और पूरी आटे से बनती हैं; चीला, डोसा और पकोड़े घोल से।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>आटा: उठाया जा सकता है। घोल: चम्मच से टपकता है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>घोल इतना गाढ़ा कि फैले ही नहीं। थोड़ा पानी डालें।</li><li>आटा इतना गीला कि बेला न जाए। थोड़ा सूखा आटा डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>1 कप बेसन लें। धीरे-धीरे पानी डालें। देखें कि वह कब भुरभुरे से आटे में और फिर बहने वाले घोल में बदलता है।</p></div>
 <p class="remember">पानी की मात्रा से तय होता है कि क्या बनेगा।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

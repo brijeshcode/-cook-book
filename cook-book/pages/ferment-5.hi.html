@@ -33,11 +33,11 @@
 <rect x="220" y="40" width="160" height="110" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="300" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">रासायनिक</text><text x="300" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">सोडा, पाउडर</text><text x="300" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">ढोकला, केक</text>
 <rect x="410" y="40" width="160" height="110" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="490" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">भाप</text><text x="490" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">पानी से भाप</text><text x="490" y="130" text-anchor="middle" font-size="13" fill="var(--ink)">पूरी, कचौरी</text>
 </svg><figcaption>गैस जीवित सूक्ष्मजीवों, रासायनिक क्रिया या भाप से आती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गैस के बुलबुले घोल या आटे में फँसकर उसे बाहर की ओर धकेलते हैं।</li><li>जैविक: सूक्ष्मजीव धीरे-धीरे कार्बन डाइऑक्साइड बनाते हैं।</li><li>रासायनिक: बेकिंग सोडा या पाउडर तेज़ी से कार्बन डाइऑक्साइड देता है।</li><li>भाप: गर्म तेल या ओवन में पानी भाप बनकर खाने को फुलाता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>अंदर बुलबुले, फूला हुआ आकार, नरम और हवादार अंदरूनी हिस्सा।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>बहुत पतला घोल या कमज़ोर आटा गैस रोक नहीं पाता, इसलिए सही गाढ़ापन रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक पूरी ठीक से बेले आटे की और एक बहुत पतले, फटे आटे की तलें। देखें कौन-सी भाप से फूलती है।</p></div>
 <p class="remember">खाना हल्का बनाने के लिए गैस बनानी भी है और रोकनी भी।</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

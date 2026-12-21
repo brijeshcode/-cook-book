@@ -35,11 +35,11 @@
 <circle cx="385" cy="35" r="8" fill="var(--veg)"/><text x="400" y="40" font-size="13" fill="var(--ink)">आख़िर में: ताज़ी</text>
 <text x="40" y="150" font-size="14" fill="var(--ink-soft)">शुरू</text><text x="520" y="150" font-size="14" fill="var(--ink-soft)">परोसना</text>
 </svg><figcaption>देर तक पकाने से खुशबू कम होती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>खुशबू के कण आसानी से उड़ जाते हैं, इसलिए देर तक उबालने से चले जाते हैं।</li><li>ताज़ा धनिया, कसूरी मेथी और गरम मसाला आख़िर में सबसे अच्छे लगते हैं।</li><li>घी, जीरा और कढ़ी पत्ते का गर्म तड़का परोसने से ठीक पहले खुशबू देता है।</li><li>साबुत मसाले धीरे-धीरे स्वाद छोड़ते हैं, इसलिए उन्हें पहले डालें।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>आख़िर में बर्तन सूँघें। खुशबू कमज़ोर हो तो ऊपर से तड़का मदद करेगा।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>लंबी पकाई की शुरुआत में ताज़ी पत्तियाँ न डालें। आख़िर में डालें।</li><li>आख़िरी मसाले ज़्यादा न डालें। संतुलन रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आधी कटोरी दाल पर गर्म घी-जीरे का तड़का लगाएँ। सादी आधी से खुशबू की तुलना करें।</p></div>
 <p class="remember">नाज़ुक खुशबू आख़िर में डालें।</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

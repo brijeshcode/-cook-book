@@ -34,11 +34,11 @@
 <rect x="340" y="40" width="210" height="80" rx="8" fill="var(--char)"/>
 <text x="445" y="75" text-anchor="middle" font-size="15" fill="var(--paper)">बेकार</text><text x="445" y="98" text-anchor="middle" font-size="13" fill="var(--paper)">जला लहसुन, मसाले</text>
 </svg><figcaption>दो बिल्कुल अलग कड़वे स्वाद।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>मेथी, करेला और कुछ साग स्वभाव से कड़वे होते हैं, और यह पकवान का हिस्सा है।</li><li>जला लहसुन, मसाले या ज़्यादा भुना मसाला कसैला और तीखा लगता है।</li><li>चिकनाई, नमक और मिठास कड़वाहट को नरम करते हैं।</li><li>पतला करने से भी कड़वाहट फैलकर कम लगती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>अच्छी कड़वाहट देर तक रहती है पर संतुलित लगती है।</li><li>जली कड़वाहट में धुएँ जैसी तीखी गंध होती है और मुँह में चिपकती है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>तड़का न जलाएँ। आँच धीमी करें, मसाले थोड़ी देर डालें और जल्दी आगे बढ़ें।</li><li>जले खाने को चीनी से छिपाने की कोशिश न करें। सच में जला हो तो दोबारा बनाएँ।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>मेथी के पत्ते सादे पकाएँ, फिर एक चम्मच में चुटकी नमक और थोड़ा गुड़ डालें। देखें कि कड़वाहट कैसे नरम होती है।</p></div>
 <p class="remember">थोड़ी कड़वाहट अच्छी है। जली कड़वाहट गलती है।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

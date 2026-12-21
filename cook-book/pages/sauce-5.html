@@ -35,11 +35,11 @@
 <circle cx="390" cy="60" r="8" fill="var(--warm)"/><circle cx="440" cy="90" r="8" fill="var(--warm)"/><circle cx="500" cy="55" r="8" fill="var(--warm)"/><circle cx="410" cy="120" r="8" fill="var(--warm)"/><circle cx="500" cy="115" r="8" fill="var(--warm)"/><circle cx="465" cy="130" r="8" fill="var(--warm)"/>
 <text x="450" y="180" text-anchor="middle" font-size="14" fill="var(--ink)">Emulsion</text>
 </svg><figcaption>Oil droplets scattered in water.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Stirring or blending breaks oil into tiny droplets.</li><li>Without help, droplets merge and rise again.</li><li>Emulsifiers sit between oil and water. Examples are proteins in milk and curd, and compounds in onion and nut pastes.</li><li>Some emulsions are temporary, like a quick tadka in water. Others stay stable, like a creamy paneer gravy.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Stable gravy looks uniform and glossy.</li><li>A broken one shows oil pooling on top.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Adding oil or hot liquid all at once. Add gradually while stirring.</li><li>Harsh boiling, which can break an emulsion.</li></ul>
 <div class="try"><strong>Try it</strong><p>Shake oil and water in a jar, then watch it separate. Repeat with a spoon of curd added and compare.</p></div>
 <p class="remember">Emulsifiers and gentle mixing keep oil and water together.</p>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

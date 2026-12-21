@@ -32,11 +32,11 @@
 <circle cx="110" cy="75" r="40" fill="var(--veg)"/><circle cx="300" cy="75" r="40" fill="var(--warm)"/><circle cx="490" cy="75" r="40" fill="var(--char)"/>
 <line x1="155" y1="75" x2="250" y2="75" stroke="var(--ink)" stroke-width="2"/><line x1="345" y1="75" x2="440" y2="75" stroke="var(--ink)" stroke-width="2"/>
 <text x="110" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">Fresh</text><text x="300" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">Short cook</text><text x="490" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">Long + acid</text></svg><figcaption>Colour fades as time and acid increase.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Chlorophyll gives spinach, peas, beans and coriander their green.</li><li>Long heat changes it into olive-brown compounds.</li><li>Acid (tomato, lemon, tamarind) speeds this up.</li><li>Long boiling also moves colour into the water.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Bright green, firm and fresh-smelling means just done.</li><li>Dull, soft and flat-smelling means overcooked.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Cooking longer "to be safe". Stop at the texture you want.</li><li>Adding tomato or lemon early to palak if you want bright green. Add later.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook spinach briefly and another portion much longer. Compare colour, smell and texture.</p></div>
 <p class="remember">Colour, flavour and softness trade off. Pick the one you want.</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -69,6 +69,10 @@ const UI = {
 };
 
 /* ---- helpers ------------------------------------------------------------- */
+const H2_ICON = { "What's happening": "🔬", "How to spot it": "👀", "Avoid": "⚠️", "What to remember": "📌",
+  "क्या हो रहा है": "🔬", "कैसे पहचानें": "👀", "क्या न करें": "⚠️", "याद रखने की बातें": "📌" };
+const iconize = (b) => b.replace(/<h2>([^<]*)<\/h2>/g, (m, t) => `<h2><span class="ico" aria-hidden="true">${H2_ICON[t] || "✦"}</span>${t}</h2>`);
+const HOW_ICON = ["💡", "🖼️", "🔬", "👀", "🧪", "📌"];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // sets the theme before first paint (no flash): stored choice, else system pref
@@ -85,8 +89,14 @@ const THEME_JS = `var tb=document.getElementById('themeToggle');
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});`;
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});`;
 
 const HEAD = (lang, title, accent, css) => `<!doctype html>
 <html lang="${lang}">
@@ -203,7 +213,7 @@ ${LANG_BTN(T, page.slug + other.suf + '.html')}
       <p class="lede">${esc(page.sub)}</p>
     </header>
     <div class="prose">
-${page.body}
+${iconize(page.body)}
     </div>
     ${pager}
   </article>
@@ -239,7 +249,7 @@ function writeIndex(L, other) {
       <details><summary>${T.lessonsBtn}</summary><ol>${list}</ol></details>
     </article>`;
   }).join("");
-  const how = (a) => a.map(([k, v]) => `<li><strong>${k}</strong> — ${v}</li>`).join("\n      ");
+  const how = (a, o = 0) => a.map(([k, v], i) => `<li>${HOW_ICON[i + o]} <strong>${k}</strong> — ${v}</li>`).join("\n      ");
 
   const indexHtml = `${HEAD(L.code, T.indexTitle, 'heat', 'assets/style.css')}
 <div class="progress"><div class="progress__fill" id="pf"></div></div>
@@ -274,7 +284,7 @@ ${LANG_BTN(T, 'index' + other.suf + '.html')}
       ${how(T.how.slice(0, 3))}
     </ul>
     <ul class="framework">
-      ${how(T.how.slice(3))}
+      ${how(T.how.slice(3), 3)}
     </ul>
   </div>
 </section>

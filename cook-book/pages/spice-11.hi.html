@@ -29,19 +29,19 @@
     <div class="prose">
 <p class="key">पीसने से स्वाद निकलना आसान हो जाता है, और खोना भी। साबुत रखें; जब ज़रूरत हो तब पीसें।</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="साबुत सुरक्षित रहता है, पिसा समय के साथ ख़ुशबू खोता है"><rect x="20" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="105.33333333333333" y="101" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">साबुत</text><text x="105.33333333333333" y="118" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">सुरक्षित</text><polygon points="194.66666666666666,108 210.66666666666666,115 194.66666666666666,122" fill="var(--ink-soft)"/><rect x="214.66666666666666" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--spice)" fill-opacity="0.28" stroke="var(--spice)" stroke-width="2"/><text x="300" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">ताज़ा</text><text x="300" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">पिसा</text><text x="300" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">खुला</text><polygon points="389.3333333333333,108 405.3333333333333,115 389.3333333333333,122" fill="var(--ink-soft)"/><rect x="409.3333333333333" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--cool)" fill-opacity="0.28" stroke="var(--cool)" stroke-width="2"/><text x="494.66666666666663" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">रखा</text><text x="494.66666666666663" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">पिसा</text><text x="494.66666666666663" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">फीका</text></svg><figcaption>स्वाद सुरक्षित से खुला और फिर खोया हुआ बनता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>ज़्यादा सतह यानी हवा, नमी, गरमी और रोशनी से ज़्यादा संपर्क।</li>
 <li>ऑक्सीजन कुछ यौगिक बदल देती है, और उड़ने वाले बस उड़ जाते हैं।</li>
 <li>पुराना पाउडर रंग और कुछ स्वाद देता है, पर जीवंत ख़ुशबू खो देता है।</li>
 <li>साबुत मसालों की ख़ुशबू अंदर रहने से ज़्यादा टिकती है।</li>
 </ul>
-<h2>सही तरह रखें</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>सही तरह रखें</h2>
 <ul>
 <li>पिसे मसाले ठंडी, सूखी, अँधेरी जगह में छोटे एयरटाइट डिब्बों में रखें।</li>
 <li>डिब्बे कम खोलें। हर बार खोलने से ताज़ी हवा अंदर जाती है।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>मसाले चूल्हे के ऊपर न रखें। गरमी और भाप नुक़सान तेज़ करती हैं।</li>
 <li>डिब्बे में गीला चम्मच न डालें। नमी से मसाला जम जाता है और ख़राब होता है।</li>
@@ -77,8 +77,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

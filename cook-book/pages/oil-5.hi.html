@@ -37,18 +37,18 @@
 <circle cx="535" cy="90" r="9" fill="var(--spice)"/><text x="535" y="125" font-size="13" text-anchor="middle" fill="var(--ink)">सरसों</text><text x="535" y="143" font-size="13" text-anchor="middle" fill="var(--ink)">तिल</text>
 <text x="40" y="60" font-size="14" fill="var(--ink)">तटस्थ</text><text x="560" y="60" font-size="14" text-anchor="end" fill="var(--ink)">तेज़ स्वाद</text>
 </svg><figcaption>बाएँ: पीछे रहने वाले तेल। दाएँ: स्वाद वाले तेल।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>सूरजमुखी, सोयाबीन, राइस ब्रान, रिफ़ाइंड मूँगफली: हल्के, रोज़ की भुनाई और तलने के लिए अच्छे।</li>
 <li>सरसों का तेल: तीखा और तेज़। बंगाली और उत्तर भारतीय अचार और सब्ज़ियों में पारंपरिक।</li>
 <li>तिल और नारियल का तेल: मेवे जैसा या मीठा, दक्षिण भारतीय व्यंजनों में आम।</li>
 <li>घी: मेवे जैसा, गाढ़ा स्वाद, दाल और ऊपर से डालने के लिए बढ़िया।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>कच्चे तेल को सूँघें। तेज़ गंध का मतलब है कि वह व्यंजन में महसूस होगी।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>यह न मानें कि कोई एक बोतल "सबसे सेहतमंद" है। सही मात्रा और विविधता ज़्यादा मायने रखती है।</li>
 <li>तेल को तब तक दोबारा इस्तेमाल न करें जब तक वह काला न पड़े, जल्दी धुआँ न दे या बास न आए। छानें, बंद करके रखें, और उसके बाद फेंक दें।</li>
@@ -84,8 +84,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

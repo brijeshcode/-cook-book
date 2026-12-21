@@ -36,11 +36,11 @@
 <rect x="402" y="50" width="88" height="56" rx="6" fill="var(--card)" stroke="var(--ink)"/><text x="446" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">उबालना</text>
 <rect x="500" y="50" width="88" height="56" rx="6" fill="var(--warm)" stroke="var(--ink)"/><text x="544" y="82" text-anchor="middle" font-size="13" fill="var(--ink)">आख़िरी</text>
 </svg><figcaption>पहले से आख़िरी तक के चरण।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>खुशबूदार चीज़ें (प्याज़, अदरक, लहसुन) तेल में भुनकर आधार बनाती हैं।</li><li>मसाले थोड़ी देर तेल में भुनते हैं ताकि उनका स्वाद फैले।</li><li>मुख्य चीज़ें (टमाटर, पेस्ट, सब्ज़ी) तब तक पकती हैं जब तक तेल अलग न हो जाए।</li><li>पानी डालकर उबालने से स्वाद घुलता है और गाढ़ापन तय होता है।</li><li>आख़िर में गरम मसाला, कसूरी मेथी, नींबू या क्रीम ताज़ी खुशबू देते हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>हर चरण में गंध बदलती है: कच्ची से मीठी, मीठी से गहरी और मसालेदार।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सब कुछ एक साथ न डालें। स्वाद सपाट रहता है। परतों में बनाएँ।</li><li>मसाले न जलाएँ। कड़ाही बहुत गर्म हो तो जल्दी से पानी डाल दें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>प्याज़ के बाद, टमाटर के बाद और उबालने के बाद एक छोटा चम्मच चखें। देखें कि स्वाद कैसे बढ़ता है।</p></div>
 <p class="remember">चरणों में बनाएँ और चखते चलें।</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

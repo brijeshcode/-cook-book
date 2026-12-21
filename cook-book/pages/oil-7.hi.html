@@ -37,19 +37,19 @@
 <g fill="var(--warm)"><circle cx="360" cy="70" r="4"/><circle cx="410" cy="100" r="4"/><circle cx="460" cy="65" r="4"/><circle cx="510" cy="120" r="4"/><circle cx="380" cy="140" r="4"/><circle cx="450" cy="150" r="4"/><circle cx="540" cy="80" r="4"/></g>
 <text x="450" y="30" font-size="14" text-anchor="middle" fill="var(--ink)">इमल्शन: मलाईदार</text>
 </svg><figcaption>वही चिकनाई, अलग बनावट।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>सादा तेल और पानी अलग हो जाते हैं, इसलिए सब्ज़ी ऊपर से तैलीय दिख सकती है।</li>
 <li>पीसने, फेंटने या घोंटने से तेल बारीक बूँदों में टूटता है। इसे इमल्शन (emulsion) कहते हैं।</li>
 <li>प्याज़, टमाटर, मेवे और डेयरी इन बूँदों को अलग रखते हैं। इसीलिए पिसी ग्रेवी चिकनी दिखती है।</li>
 <li>मलाईदार और तैलीय एक ही बात नहीं है। मलाईदारपन बारीक बूँदों और महीन कणों से आता है, ढेर सारी चिकनाई से नहीं।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>ग्रेवी के ऊपर तेल जमा होना यानी वह फट गई है।</li>
 <li>एक-सा रंग और मखमली बनावट यानी इमल्शन बन गया है।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>चिकनी सब्ज़ी को पानी डालकर ठीक करना। यह तेल को पल भर के लिए ही छुपाता है; बल्कि ऊपर का फालतू तेल निकाल लें।</li>
 <li>यह मान लेना कि मसाला तैयार होने से पहले तेल हमेशा अलग होना चाहिए। गंध और गाढ़ेपन से परखें।</li>
@@ -85,8 +85,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">नमक अपने आप दाल को कड़ा नहीं करता। टमाटर, इमली और अमचूर जैसी खटास जल्दी डालने पर नरम होना धीमा करती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="खटास पहले या बाद में"><text x="150" y="40" font-size="14" text-anchor="middle" fill="var(--ink)">खटास पहले</text><rect x="60" y="55" width="180" height="40" rx="8" fill="var(--spice)" opacity="0.35" stroke="var(--ink-soft)"/><text x="150" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">कड़ी, धीमी</text><text x="450" y="40" font-size="14" text-anchor="middle" fill="var(--ink)">नरम होने के बाद खटास</text><rect x="360" y="55" width="180" height="40" rx="8" fill="var(--veg)" opacity="0.35" stroke="var(--ink-soft)"/><text x="450" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">नरम, फिर स्वाद</text><text x="300" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">पहले पकाएँ, खट्टी चीज़ें बाद में</text></svg><figcaption>खटास दाल के नरम होने के बाद डालें।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>खटास कोशिका की दीवारें मज़बूत रखती है, इसलिए बीज देर तक कड़े रहते हैं।</li><li>टमाटर, इमली, कोकम, नींबू और अमचूर सब खट्टे हैं।</li><li>अगर दाल देर से नरम हो रही हो, तो तेज़ खटास डालने से पहले उसे नरम होने तक पका लें।</li><li>पकाते समय सही मात्रा का नमक अंदर तक स्वाद देता है और नरम होने से नहीं रोकता।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>टमाटर की ग्रेवी में देर तक पकाने के बाद भी दाल कड़ी हो, तो खटास जल्दी डाली गई है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>कड़े छोले में शुरू में ही इमली डालना। उपाय: नरम होने तक पकाएँ, फिर डालें।</li><li>नमक सिर्फ़ आख़िर में डालना। उपाय: पकाते समय नमक डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>साबुत मूँग के दो बर्तन पकाएँ। एक में शुरू में नींबू का रस डालें और दूसरे में नरम होने के बाद। नरमी की तुलना करें।</p></div>
 <p class="remember">पहले नरम, खटास बाद में।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

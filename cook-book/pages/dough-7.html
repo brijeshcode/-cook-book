@@ -32,11 +32,11 @@
 <rect x="50" y="90" width="200" height="60" rx="8" fill="var(--warm)"/><circle cx="110" cy="115" r="14" fill="var(--hot)"/><circle cx="170" cy="115" r="14" fill="var(--hot)"/><text x="150" y="175" text-anchor="middle" font-size="14" fill="var(--ink)">Hot oil: coating sets</text>
 <line x1="360" y1="110" x2="560" y2="110" stroke="var(--ink)" stroke-width="2"/><line x1="360" y1="130" x2="560" y2="130" stroke="var(--ink)" stroke-width="2"/><circle cx="440" cy="98" r="12" fill="var(--hot)"/><circle cx="490" cy="98" r="12" fill="var(--hot)"/><text x="460" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">Drain on a rack</text>
 </svg><figcaption>Right oil heat, then draining, keeps coatings crisp.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Hot oil drives water out of the surface and sets the coating.</li><li>Overly wet coatings steam inside and turn soft.</li><li>Oil that is too cool soaks in; oil that is too hot burns the outside.</li><li>Steam trapped on a plate softens crisp food.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Steady bubbling around the food; golden colour; a crackle when cooled.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Dripping wet pieces into oil. Let excess batter drip off.</li><li>Stacking hot pakoras on a plate. Drain on a rack.</li></ul>
 <div class="try"><strong>Try it</strong><p>Fry two pakoras: one drained on a rack and one on a plate. Check crispness after 5 minutes.</p></div>
 <p class="remember">Dry surface, right oil heat, drain on a rack.</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

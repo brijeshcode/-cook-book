@@ -37,19 +37,19 @@
 <g stroke="var(--veg)" stroke-width="4" fill="none"><polyline points="360,60 400,60 420,80 450,50 480,60 540,60"/><polyline points="360,100 410,100 430,120 460,90 490,100 540,100"/></g>
 <text x="450" y="150" font-size="13" text-anchor="middle" fill="var(--ink)">मुड़ी, ढीली: तरल (ज़्यादातर तेल)</text>
 </svg><figcaption>मुड़ी श्रृंखलाएँ कसकर नहीं जम पातीं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>संतृप्त चिकनाई (saturated fat) की श्रृंखलाएँ सीधी होती हैं, इसलिए कसकर जमती हैं और अक्सर ठोस होती हैं (घी, मक्खन)। असंतृप्त (unsaturated) में मोड़ होते हैं और वे तरल रहती हैं (ज़्यादातर पौधों के तेल)।</li>
 <li>नारियल का तेल पौधे से है, फिर भी अर्ध-ठोस है और उसमें संतृप्त चिकनाई ज़्यादा है। दिखावट धोखा दे सकती है।</li>
 <li>रिफ़ाइंड तेल छना हुआ और स्वाद में तटस्थ होता है। अनरिफ़ाइंड तेल (सरसों, कोल्ड-प्रेस्ड तिल) अपनी ख़ुशबू रखते हैं।</li>
 <li>चिकनाई एक सामग्री है। घी, सरसों या तिल के तेल वाली दाल हर बार अलग स्वाद देती है।</li>
 </ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul>
 <li>गंध: रिफ़ाइंड तेल लगभग गंधहीन होता है; सरसों का तेल तीखा और तेज़ होता है।</li>
 <li>छूकर: कमरे के तापमान पर घी और नारियल का तेल अर्ध-ठोस होते हैं।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>सिर्फ़ स्मोक पॉइंट या लेबल से सेहत का फ़ैसला न करें। उचित चिकनाई इस्तेमाल करें, उसे ज़्यादा गर्म न करें, और बार-बार दोबारा न इस्तेमाल करें।</li>
 </ul>
@@ -84,8 +84,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

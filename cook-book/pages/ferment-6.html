@@ -36,11 +36,11 @@
 <circle cx="480" cy="80" r="14" fill="var(--cool)"/><circle cx="510" cy="110" r="10" fill="var(--cool)"/><circle cx="475" cy="125" r="8" fill="var(--cool)"/>
 <text x="500" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">CO₂ gas</text>
 </svg><figcaption>Soda plus acid makes carbon dioxide bubbles.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Acid and soda react and release carbon dioxide.</li><li>Dhokla uses lemon juice or citric acid, plus curd, as the acid.</li><li>Extra soda that finds no acid stays alkaline, giving a soapy taste and sometimes a yellow tinge.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Fizzing when soda meets acid.</li><li>Soapy or bitter taste means too much soda.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Guessing the amount. Measure accurately.</li><li>Using soda with no acid in the recipe. Add the acid it needs.</li></ul>
 <div class="try"><strong>Try it</strong><p>Add a pinch of soda to a spoon of lemon juice and watch it fizz. Then add the same pinch to plain water; nothing fizzes.</p></div>
 <p class="remember">Soda needs acid, and the right quantity.</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

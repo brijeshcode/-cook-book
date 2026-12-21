@@ -38,11 +38,11 @@
 <text x="275" y="100" text-anchor="middle" font-size="13" fill="var(--hot)">धीमी आँच, खुला</text>
 <text x="130" y="205" text-anchor="middle" font-size="13" fill="var(--ink)">पतला, हल्का</text><text x="420" y="205" text-anchor="middle" font-size="13" fill="var(--ink)">गाढ़ा, तेज़</text>
 </svg><figcaption>स्वाद उतना ही, पानी कम।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>ढक्कन लगा हो: भाप ढक्कन से टकराकर वापस टपकती है। खाना नम रहता है और नरम होता है। ढक्कन हटा हो: भाप निकल जाती है और खाना सूखता है।</li><li>रिडक्शन (गाढ़ा करना) जो पहले से है उसे गाढ़ा करता है। यह नया स्वाद नहीं बनाता।</li><li>ज़्यादा नमकीन या तीखी सब्ज़ी गाढ़ा करने पर और नमकीन या तीखी हो जाती है।</li><li>टमाटर का मसाला: पानी निकलता है, फिर उड़ता है, मसाला गाढ़ा होता है, फिर भूरा। "तेल छोड़ने तक पकाएँ" का मतलब है कि ज़्यादातर पानी उड़ चुका है।</li><li>चौड़ी कड़ाही संकरी से जल्दी गाढ़ा करती है, क्योंकि ज़्यादा सतह खुली रहती है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>ज़्यादा गाढ़ा, गहरा, तेज़ गंध। मसाले के किनारों पर तेल दिखना।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>आख़िर में कड़ाही छोड़कर न जाएँ। गाढ़ा मसाला तले में जल जाता है, इसलिए चलाएँ और आँच कम करें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>टमाटर का मिश्रण दो कड़ाहियों में एक ही आँच पर पकाएँ, एक ढककर और एक खुला। गाढ़ापन, रंग और तेज़ी की तुलना करें।</p></div>
 <p class="remember">पानी डालने से हल्का होता है। पानी हटाने से गाढ़ा होता है।</p>
@@ -75,8 +75,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

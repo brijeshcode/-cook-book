@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">दूध पानी है जिसमें फैट, प्रोटीन, दूध की शक्कर (लैक्टोज़) और मिनरल घुले-मिले होते हैं। गर्म करने पर प्रोटीन बदलता है और तली जल सकती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="दूध के हिस्से"><rect x="150" y="30" width="300" height="140" rx="12" fill="var(--cool)" opacity="0.25" stroke="var(--ink)" stroke-width="2"/><circle cx="220" cy="80" r="9" fill="var(--warm)"/><circle cx="300" cy="110" r="9" fill="var(--warm)"/><circle cx="380" cy="75" r="9" fill="var(--warm)"/><text x="300" y="60" font-size="14" text-anchor="middle" fill="var(--ink)">पानी + प्रोटीन + लैक्टोज़</text><text x="300" y="150" font-size="14" text-anchor="middle" fill="var(--ink)">फैट की बूँदें</text><text x="300" y="200" font-size="14" text-anchor="middle" fill="var(--ink)">गर्म करने पर मलाई और तली में जलना</text></svg><figcaption>दूध ज़्यादातर पानी है, उसमें फैट की छोटी बूँदें और घुले ठोस तत्व होते हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गर्म करने पर दूध का प्रोटीन बदलता है। ऊपर मलाई की परत बन जाती है।</li><li>प्रोटीन और शक्कर तली में चिपककर जल जाते हैं।</li><li>खीर के लिए दूध गाढ़ा करना हो तो चलाते रहें और आँच मध्यम रखें।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>ऊपर परत बनी है तो प्रोटीन जमने लगा है।</li><li>जलने की गंध या काले कण दिखें तो दूध तली में लग गया है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>पतले बर्तन में तेज़ आँच। उपाय: भारी तले का बर्तन और धीमी-मध्यम आँच लें।</li><li>दूध छोड़कर चले जाना। उपाय: बार-बार चलाएँ और तली खुरचते रहें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>एक कप दूध को हल्का गर्म करें और परत बनते देखें। उसे चलाकर तोड़ दें, फिर बिना चलाए रखे दूसरे कप से तुलना करें।</p></div>
 <p class="remember">दूध चलाते रहें और आँच मध्यम रखें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

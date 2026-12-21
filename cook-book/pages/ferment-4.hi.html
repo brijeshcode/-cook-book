@@ -33,11 +33,11 @@
 <rect x="260" y="60" width="140" height="100" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="262" y="110" width="136" height="48" fill="var(--warm)"/><text x="330" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">ज़्यादा नमक</text>
 <text x="130" y="85" text-anchor="middle" font-size="13" fill="var(--ink)">तेज़</text><text x="330" y="85" text-anchor="middle" font-size="13" fill="var(--ink)">धीमा</text>
 </svg><figcaption>नमक सूक्ष्मजीवों को धीमा कर सकता है; असर मात्रा और तरीके पर निर्भर है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>नमक तय करता है कि कौन-से सूक्ष्मजीव पनपें और कितनी तेज़ी से काम करें।</li><li>इससे स्वाद भी बदलता है।</li><li>डिश और आदत के हिसाब से लोग ख़मीर उठाने से पहले या बाद में नमक डालते हैं।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>दो घोल की तुलना करें: फूलने की रफ़्तार और खटास अलग हो सकती है।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>मान लेना कि हर ख़मीर पर एक ही नियम चलता है। अपनी रसोई में आज़माएँ।</li><li>क्या किया, यह न लिखना। मात्रा और समय लिख लें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>घोल को दो हिस्सों में बाँटें। एक में अभी नमक डालें और दूसरे में ख़मीर उठने के बाद। पकाने के बाद फूलना, महक और स्वाद देखें।</p></div>
 <p class="remember">नमक के फ़ैसले लिखें; आपके अपने नतीजे सबसे अच्छा रास्ता दिखाते हैं।</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

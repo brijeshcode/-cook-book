@@ -33,11 +33,11 @@
 <polyline points="60,150 250,140 330,120 400,70 460,35" fill="none" stroke="var(--hot)" stroke-width="4"/>
 <text x="150" y="125" text-anchor="middle" font-size="14" fill="var(--cool)">wet: temp held</text><text x="470" y="95" font-size="14" fill="var(--char)">dry: burns fast</text>
 <text x="310" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">time</text></svg><figcaption>Temperature rises sharply after the water is gone.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Heat goes into evaporating water, so the surface stays near boiling.</li><li>When water is gone, heat raises the surface temperature quickly.</li><li>Brown goes to dark brown to black in a short time, especially in hot oil.</li><li>Stirring moves pieces around and spreads heat. Too much stops browning; too little burns spots.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Sizzle changes to a sharper, drier frying sound: watch closely now.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Walking away once the pan dries. Lower the flame and stir.</li><li>Fixing a burn smell with water. Move unburnt food to a new pan.</li></ul>
 <div class="try"><strong>Try it</strong><p>Fry potato cubes in a little oil and listen. Note sound and colour as it goes from moist to golden to dark.</p></div>
 <p class="remember">Sound tells you how much water is left. Dry means danger.</p>
@@ -70,8 +70,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

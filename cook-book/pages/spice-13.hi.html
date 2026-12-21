@@ -29,14 +29,14 @@
     <div class="prose">
 <p class="key">हींग बहुत गाढ़ी होती है। गरम घी में एक चुटकी उसकी तीखी कच्ची महक को स्वादिष्ट पृष्ठभूमि की ख़ुशबू बना देती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="हींग कम, सही और बहुत ज़्यादा"><rect x="20" y="70" width="186" height="60" fill="var(--cool)" fill-opacity="0.4" stroke="var(--cool)" stroke-width="2"/><text x="113" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बहुत कम</text><text x="113" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">पता नहीं चलती</text><rect x="207" y="70" width="186" height="60" fill="var(--warm)" fill-opacity="0.4" stroke="var(--warm)" stroke-width="2"/><text x="300" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">सही</text><text x="300" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">स्वादिष्ट</text><text x="300" y="174" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">पृष्ठभूमि</text><rect x="394" y="70" width="186" height="60" fill="var(--char)" fill-opacity="0.4" stroke="var(--char)" stroke-width="2"/><text x="487" y="106" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">बहुत ज़्यादा</text><text x="487" y="158" font-size="13" font-weight="400" text-anchor="middle" fill="var(--ink)">तीखी, हावी</text><text x="300" y="45" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">आँच और समय  →</text></svg><figcaption>सही चुटकी व्यंजन को पूरा बनाती है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul>
 <li>हींग (asafoetida) में तेज़ सल्फ़र यौगिक होते हैं। कच्ची हींग तीखी और अप्रिय महकती है।</li>
 <li>गरम चिकनाई उन्हें फैलाती है और महक नरम कर देती है। दाल, खिचड़ी, फलियों और कुछ सब्ज़ियों में जीरे या राई से पहले हींग गरम तेल या घी में डालें।</li>
 <li>बाज़ार की कई हींग आटे या स्टार्च के साथ मिली होती हैं, इसलिए ब्रांड के हिसाब से तेज़ी अलग होती है।</li>
 <li>व्यंजन में मुख्य स्वाद (आलू), सहायक (जीरा, धनिया, मिर्च) और पृष्ठभूमि वाले (हींग) होते हैं।</li>
 </ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul>
 <li>ज़्यादा अच्छा लगने के लिए चम्मच भर न डालें। चुटकी से शुरू करें और महक से परखें।</li>
 <li>सूखे गरम तेल में देर तक न छोड़ें। वह जल्दी झुलसती है।</li>
@@ -72,8 +72,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

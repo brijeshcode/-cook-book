@@ -29,19 +29,19 @@
     <div class="prose">
 <p class="key">Grinding makes flavour easy to release, and also easy to lose. Store whole; grind when you need it.</p>
 <figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Whole stays protected, ground loses aroma over time"><rect x="20" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--veg)" fill-opacity="0.28" stroke="var(--veg)" stroke-width="2"/><text x="105.33333333333333" y="101" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Whole</text><text x="105.33333333333333" y="118" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">protected</text><polygon points="194.66666666666666,108 210.66666666666666,115 194.66666666666666,122" fill="var(--ink-soft)"/><rect x="214.66666666666666" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--spice)" fill-opacity="0.28" stroke="var(--spice)" stroke-width="2"/><text x="300" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Freshly</text><text x="300" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">ground</text><text x="300" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">released</text><polygon points="389.3333333333333,108 405.3333333333333,115 389.3333333333333,122" fill="var(--ink-soft)"/><rect x="409.3333333333333" y="60" width="170.66666666666666" height="110" rx="10" fill="var(--cool)" fill-opacity="0.28" stroke="var(--cool)" stroke-width="2"/><text x="494.66666666666663" y="92" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">Stored</text><text x="494.66666666666663" y="109" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">ground</text><text x="494.66666666666663" y="126" font-size="14" font-weight="400" text-anchor="middle" fill="var(--ink)">fading</text></svg><figcaption>Flavour moves from protected to released to lost.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>More surface means more contact with air, moisture, heat and light.</li>
 <li>Oxygen changes some compounds, and volatile ones simply evaporate.</li>
 <li>Old powder still gives colour and some taste, but loses its lively aroma.</li>
 <li>Whole spices keep aroma longer because it stays inside.</li>
 </ul>
-<h2>Store it right</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>Store it right</h2>
 <ul>
 <li>Keep ground spices cool, dry, dark and airtight, in small jars.</li>
 <li>Open jars less. Each opening lets in fresh air.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Storing spices above the stove. Heat and steam speed up loss.</li>
 <li>Using a wet spoon in the jar. Moisture clumps spice and spoils it.</li>
@@ -77,8 +77,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

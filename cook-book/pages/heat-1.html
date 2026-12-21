@@ -39,11 +39,11 @@
 <g fill="var(--ink)"><polygon points="162,84 174,90 162,96"/><polygon points="317,84 329,90 317,96"/><polygon points="472,84 484,90 472,96"/></g>
 <text x="300" y="160" text-anchor="middle" font-size="14" fill="var(--ink-soft)">Energy flows hot to cold, step by step</text>
 </svg><figcaption>Flame, pan, oil, onion: each step hands energy on.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li><strong>Conduction:</strong> direct contact. Pan to onion. Key for frying, tawa roti, paratha.</li><li><strong>Convection:</strong> moving liquid or air. In boiling dal, hot water rises and cool water sinks, so heat circulates.</li><li><strong>Radiation:</strong> heat as invisible waves. You feel it near a hot tawa without touching it.</li><li>That is why the pan matters so much.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>Hold your hand above a hot tawa: you feel radiation.</li><li>Watch dal boil: you can see convection moving it.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Thinking the flame cooks the food. Check the pan and the contents too.</li></ul>
 <div class="try"><strong>Try it</strong><p>Heat an empty pan for one minute, then add a little oil. Watch how it thins and shimmers. That is energy moving from pan to oil.</p></div>
 <p class="remember">Flame, then pan, then oil or water, then food.</p>
@@ -76,8 +76,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

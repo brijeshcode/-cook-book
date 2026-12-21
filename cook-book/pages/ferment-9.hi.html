@@ -34,11 +34,11 @@
 <rect x="320" y="30" width="240" height="140" rx="8" fill="var(--card)" stroke="var(--spice)" stroke-width="2"/><text x="440" y="58" text-anchor="middle" font-size="15" fill="var(--ink)">न करें</text>
 <text x="340" y="88" font-size="13" fill="var(--ink)">गंदे बर्तन न लें</text><text x="340" y="113" font-size="13" fill="var(--ink)">घोल बहुत न रखें</text><text x="340" y="138" font-size="13" fill="var(--ink)">शक हो तो न चखें</text>
 </svg><figcaption>सरल आदतों से ख़मीर उठा खाना सुरक्षित रहता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>हालात ख़राब हों तो फ़ायदेमंद सूक्ष्मजीवों के साथ हानिकारक भी पनप सकते हैं।</li><li>साफ़ औज़ार और भरोसेमंद तरीके फ़ायदेमंद सूक्ष्मजीवों का साथ देते हैं।</li><li>ठंड से सूक्ष्मजीव धीमे पड़ते हैं, इसलिए घोल तैयार होते ही फ्रिज में रखें।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>फफूँद, अजीब रंग या सड़ी महक ख़तरे के संकेत हैं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>ग़लत महक वाला खाना यह सोचकर खाना कि ख़मीर उठा है। उसे फेंक दें।</li><li>तैयार घोल को कई दिन बाहर छोड़ना। फ्रिज में रखें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>घोल तैयार होने पर आधा फ्रिज में रख दें। अगले दो दिनों में पकाकर महक और स्वाद की तुलना करें।</p></div>
 <p class="remember">शक हो तो फेंक दें।</p>
@@ -71,8 +71,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

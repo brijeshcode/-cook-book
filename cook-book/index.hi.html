@@ -223,14 +223,14 @@
   <div class="band__head">हर पाठ कैसे बना है</div>
   <div class="two">
     <ul class="framework">
-      <li><strong>मुख्य बात</strong> — पूरा पाठ एक वाक्य में।</li>
-      <li><strong>चित्र</strong> — क्या होता है, उसका सरल चित्र।</li>
-      <li><strong>क्या हो रहा है</strong> — कुछ छोटे बिंदु।</li>
+      <li>💡 <strong>मुख्य बात</strong> — पूरा पाठ एक वाक्य में।</li>
+      <li>🖼️ <strong>चित्र</strong> — क्या होता है, उसका सरल चित्र।</li>
+      <li>🔬 <strong>क्या हो रहा है</strong> — कुछ छोटे बिंदु।</li>
     </ul>
     <ul class="framework">
-      <li><strong>कैसे पहचानें और क्या न करें</strong> — संकेत और आम गलतियाँ।</li>
-      <li><strong>करके देखें</strong> — खुद करने वाला छोटा प्रयोग।</li>
-      <li><strong>याद रखें</strong> — एक लाइन जो याद रखनी है।</li>
+      <li>👀 <strong>कैसे पहचानें और क्या न करें</strong> — संकेत और आम गलतियाँ।</li>
+      <li>🧪 <strong>करके देखें</strong> — खुद करने वाला छोटा प्रयोग।</li>
+      <li>📌 <strong>याद रखें</strong> — एक लाइन जो याद रखनी है।</li>
     </ul>
   </div>
 </section>
@@ -276,8 +276,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

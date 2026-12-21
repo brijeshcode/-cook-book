@@ -32,11 +32,11 @@
 <circle cx="110" cy="75" r="40" fill="var(--veg)"/><circle cx="300" cy="75" r="40" fill="var(--warm)"/><circle cx="490" cy="75" r="40" fill="var(--char)"/>
 <line x1="155" y1="75" x2="250" y2="75" stroke="var(--ink)" stroke-width="2"/><line x1="345" y1="75" x2="440" y2="75" stroke="var(--ink)" stroke-width="2"/>
 <text x="110" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">ताज़ा</text><text x="300" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">थोड़ी देर पकी</text><text x="490" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">देर + खटास</text></svg><figcaption>समय और खटास बढ़ने पर रंग फीका पड़ता है।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>पालक, मटर, बीन्स और धनिया का हरा रंग क्लोरोफ़िल से है।</li><li>ज़्यादा देर की गरमी इसे जैतूनी-भूरे पदार्थों में बदल देती है।</li><li>खटास (टमाटर, नींबू, इमली) इसे और तेज़ कर देती है।</li><li>देर तक उबालने से रंग पानी में भी चला जाता है।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>चटक हरा, कुछ कड़ा और ताज़ी महक: बस पक चुकी।</li><li>फीका, नरम और बेस्वाद महक: ज़्यादा पकी।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>"पक्का करने" के लिए और देर न पकाएँ। मनचाही बनावट पर रुक जाएँ।</li><li>पालक में चटक हरा रंग चाहिए तो टमाटर या नींबू शुरू में न डालें। बाद में डालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>पालक को थोड़ी देर पकाएँ और एक हिस्से को काफ़ी देर। रंग, महक और बनावट की तुलना करें।</p></div>
 <p class="remember">रंग, स्वाद और नरमी में समझौता करना पड़ता है। जो चाहिए वह चुनें।</p>
@@ -69,8 +69,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -36,11 +36,11 @@
 <circle cx="420" cy="100" r="6" fill="var(--cool)"/><circle cx="460" cy="120" r="8" fill="var(--cool)"/><circle cx="440" cy="155" r="5" fill="var(--cool)"/><circle cx="485" cy="90" r="5" fill="var(--cool)"/>
 <text x="450" y="215" text-anchor="middle" font-size="14" fill="var(--ink)">Risen, bubbly batter</text>
 </svg><figcaption>Fermented batter expands and fills with bubbles.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul><li>Microbes work on the sugars and starch from rice and dal.</li><li>Gas gets trapped in the thick batter, so it puffs up.</li><li>Consistency matters: too thin and gas escapes, too thick and microbes and gas move slowly.</li><li>Warmth speeds the work; clean equipment keeps it safe.</li></ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul><li>The batter has expanded and looks bubbly.</li><li>A pleasant, mildly tangy aroma.</li></ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul><li>Filling the vessel to the brim. Leave room to rise.</li><li>Unwashed grinder or container. Wash well before use.</li></ul>
 <div class="try"><strong>Try it</strong><p>Put a mark on the vessel at the batter level. Check every 2 hours and note how far it has risen.</p></div>
 <p class="remember">Good batter rises, bubbles and smells pleasantly tangy.</p>
@@ -73,8 +73,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

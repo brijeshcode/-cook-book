@@ -31,10 +31,10 @@
 <figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="उबला नरम आलू और तला कुरकुरा आलू">
 <ellipse cx="150" cy="90" rx="80" ry="50" fill="var(--warm)"/><text x="150" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">हर जगह नरम</text><text x="150" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">उबला: पानी + गरमी</text>
 <ellipse cx="450" cy="90" rx="80" ry="50" fill="var(--hot)"/><ellipse cx="450" cy="90" rx="55" ry="30" fill="var(--warm)"/><text x="450" y="95" text-anchor="middle" font-size="14" fill="var(--ink)">नरम</text><text x="450" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">तला: बाहर कुरकुरा</text></svg><figcaption>वही आलू, पकाने का माहौल अलग।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>गरमी और पानी से स्टार्च फूलता है: आलू नरम और भुरभुरा हो जाता है।</li><li>उबालने से नरम होता है, भूरा नहीं।</li><li>तलने पर: सतह का पानी उड़ता है, इसलिए बाहर कुरकुरा और भूरा, अंदर नरम।</li><li>बहुत देर पकाएँ तो कोशिकाएँ टूट जाती हैं: लुगदी।</li></ul>
 <table><thead><tr><th></th><th>प्याज़</th><th>आलू</th></tr></thead><tbody><tr><td>मुख्य बात</td><td>सल्फ़र और शक्कर</td><td>स्टार्च और पानी</td></tr><tr><td>ज़्यादा पकने पर</td><td>बहुत नरम</td><td>लुगदी</td></tr></tbody></table>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>सूखी आलू की सब्ज़ी के लिए आलू ज़्यादा न उबालें। नरम होते ही रुकें, जब आकार बना रहे।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>आलू का एक टुकड़ा उबालें और दूसरा तेल में पैन-फ़्राई करें। नमी और भूरापन की तुलना करें।</p></div>
 <p class="remember">पानी स्टार्च को नरम करता है। सतह का पानी हटाने से कुरकुरापन आता है।</p>
@@ -67,8 +67,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -39,19 +39,19 @@
 <text x="30" y="156" font-size="14" fill="var(--ink)">Oil 150–190°C+ (frying)</text>
 <text x="20" y="205" font-size="13" fill="var(--ink-soft)">Above 100°C surfaces dry out and brown.</text>
 </svg><figcaption>Boiling water stays near 100°C; oil keeps climbing.</figcaption></figure>
-<h2>What's happening</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
 <ul>
 <li>Oil does not mix with water. It forms a layer around food, so heat spreads evenly and food sticks less.</li>
 <li>Frying crisps in steps: surface water turns to steam, steam escapes, the surface dries, then it browns. Result: crisp outside, soft inside.</li>
 <li>Oil carries flavour. Many spice aromas dissolve in fat, not water. That is why tadka works.</li>
 <li>Same potato, three textures: boiled (soft), pan-fried (browned edges), deep-fried (crisp shell).</li>
 </ul>
-<h2>How to spot it</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
 <ul>
 <li>Sound: a lively sizzle means water is leaving as steam. Silence means the oil is too cool.</li>
 <li>Sight: a dry, golden surface means the crisping stage has arrived.</li>
 </ul>
-<h2>Avoid</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
 <ul>
 <li>Too little oil in aloo sabzi: spices burn and potatoes stick. Use enough to coat the pan.</li>
 <li>Thinking more oil means less sticking. Correct heat and timing matter more.</li>
@@ -87,8 +87,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -33,7 +33,7 @@
 <rect x="220" y="40" width="160" height="90" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="300" y="80" text-anchor="middle" font-size="15" fill="var(--ink)">दाल B</text><text x="300" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">+ ज़रा मीठा</text>
 <rect x="410" y="40" width="160" height="90" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="490" y="80" text-anchor="middle" font-size="15" fill="var(--ink)">दाल C</text><text x="490" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">+ और नमक</text>
 </svg><figcaption>एक ही दाल, तीन बदलाव।</figcaption></figure>
-<h2>याद रखने की बातें</h2>
+<h2><span class="ico" aria-hidden="true">📌</span>याद रखने की बातें</h2>
 <ul><li>तरीके से चखें: एक बदलाव, रुकें, फिर चखें।</li><li>पहले नमक, फिर खटास, फिर बाकी।</li><li>गहराई सिर्फ़ मसाले से नहीं, सामग्री से आती है।</li><li>नाज़ुक खुशबू आख़िर में डालें।</li></ul>
 <div class="try"><strong>अभ्यास</strong><p>सादी दाल पकाकर तीन हिस्सों में बाँटें। एक में थोड़ा नींबू, दूसरे में एक बहुत छोटी चुटकी चीनी और तीसरे में थोड़ा और नमक डालें। तीनों की सादी दाल से तुलना करें।</p></div>
 <p class="remember">संतुलन का मतलब है हर चीज़ दूसरी का साथ दे।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

@@ -40,11 +40,11 @@
 <circle cx="510" cy="100" r="26" fill="var(--warm)"/><text x="510" y="105" text-anchor="middle" font-size="13" fill="var(--ink)">तेल</text>
 <text x="455" y="150" text-anchor="middle" font-size="13" fill="var(--ink-soft)">कुछ नियम, कोई भी व्यंजन</text>
 </svg><figcaption>नियम एक बार सीख लें, फिर हर रेसिपी समझ आएगी।</figcaption></figure>
-<h2>मूल विचार</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>मूल विचार</h2>
 <ul><li>फिज़िक्स में आप बल, गति और ऊर्जा सीखते हैं, 500 जवाब नहीं।</li><li>खाना पकाना भी ऐसा ही है। खाना कैसे बदलता है, यह समझ लें तो कोई भी व्यंजन बना लेंगे।</li><li>"रेसिपी क्या है?" के बजाय पूछिए, "मेरे खाने में क्या हो रहा है?"</li></ul>
-<h2>उदाहरण: प्याज़</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>उदाहरण: प्याज़</h2>
 <ul><li>5 मिनट: नरम। 10 मिनट: मीठा। 15 मिनट: सुनहरा। 20-30 मिनट: गहरा भूरा। 40+ मिनट: जला और कड़वा।</li><li>इसमें कोई जादू नहीं है। आँच प्याज़ की शक्कर को बदलती है।</li></ul>
-<h2>हम क्या करेंगे</h2>
+<h2><span class="ico" aria-hidden="true">✦</span>हम क्या करेंगे</h2>
 <ul><li>सबसे ज़रूरी विषय, आँच, से शुरू करेंगे।</li><li>फिर पानी, तेल, सब्ज़ियाँ, मसाले, भूरापन, स्वाद और बनावट पर आएँगे।</li><li>पूरे समय उदाहरण भारतीय शाकाहारी व्यंजनों के होंगे।</li></ul>
 <p class="remember">जब आप जान लेते हैं कि हर कदम क्यों है, तब रेसिपी की ज़रूरत नहीं रहती।</p>
     </div>
@@ -76,8 +76,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>

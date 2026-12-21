@@ -29,11 +29,11 @@
     <div class="prose">
 <p class="key">कुछ दालें गलकर मलाई जैसी हो जाती हैं। कुछ अपना आकार बनाए रखती हैं। घोटने, फेंटने और ब्लेंड करने से अंतिम बनावट बदलती है।</p>
 <figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="बनावट के हिसाब से दालें"><rect x="50" y="50" width="220" height="70" rx="8" fill="var(--warm)" opacity="0.35" stroke="var(--ink-soft)"/><text x="160" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">मलाईदार</text><text x="160" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">मसूर, तूर</text><rect x="330" y="50" width="220" height="70" rx="8" fill="var(--hot)" opacity="0.35" stroke="var(--ink-soft)"/><text x="440" y="80" font-size="14" text-anchor="middle" fill="var(--ink)">आकार बना रहता है</text><text x="440" y="105" font-size="14" text-anchor="middle" fill="var(--ink)">चना दाल, साबुत उड़द</text><text x="300" y="170" font-size="14" text-anchor="middle" fill="var(--ink)">चिकना करने के लिए फेंटें या घोटें</text></svg><figcaption>मलाईदार दालें गल जाती हैं; बाकी आकार बनाए रखती हैं।</figcaption></figure>
-<h2>क्या हो रहा है</h2>
+<h2><span class="ico" aria-hidden="true">🔬</span>क्या हो रहा है</h2>
 <ul><li>नरम दालें स्टार्च छोड़ती हैं और बर्तन को गाढ़ा करती हैं।</li><li>चना दाल और साबुत उड़द की कोशिकाएँ सख़्त होती हैं, इसलिए दाने अलग रहते हैं।</li><li>मथनी से फेंटने या लकड़ी की मथनी से घोटने पर दाने टूटकर दाल एक हो जाती है।</li><li>ब्लेंडर से एकदम चिकनी हो जाती है, जैसे सूप में।</li></ul>
-<h2>कैसे पहचानें</h2>
+<h2><span class="ico" aria-hidden="true">👀</span>कैसे पहचानें</h2>
 <ul><li>मलाईदार दाल चम्मच पर चिपकती है। आकार वाली दाल में अलग-अलग दाने दिखते हैं।</li></ul>
-<h2>क्या न करें</h2>
+<h2><span class="ico" aria-hidden="true">⚠️</span>क्या न करें</h2>
 <ul><li>जो दाल साबुत रखनी हो उसे ज़्यादा फेंटना। उपाय: हल्के से चलाएँ।</li><li>दाल बहुत गाढ़ी हो जाना। उपाय: गर्म पानी डालकर उबालें।</li></ul>
 <div class="try"><strong>करके देखें</strong><p>तूर दाल नरम होने तक पकाएँ। आधी ऐसे ही परोसें और बाकी आधी फेंट लें। मुँह में महसूस होने वाला फ़र्क देखें।</p></div>
 <p class="remember">जैसी बनावट चाहिए, वैसी दाल चुनें।</p>
@@ -66,8 +66,14 @@
   ti();
   if(tb)tb.addEventListener('click',function(){
     var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem('cshb-theme',t);}catch(e){} ti();});
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
 })();
 </script>
 </body></html>
