@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powders and the Water Shield · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="spiceheat-3.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 5B · Spice Heat &amp; Pairing</span>Powders and the Water Shield</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">5B.3</span>
+      <div class="eyebrow">🌡️ Chapter 5B · Spice Heat &amp; Pairing</div>
+      <h1>Powders and the Water Shield</h1>
+      <p class="lede">Water keeps powdered spices from burning.</p>
+    </header>
+    <div class="prose">
+<p class="key">Ground spices burn above roughly 140°C in seconds. Water cannot get hotter than 100°C, so a little moisture keeps powders safe while they cook out.</p>
+
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Powder has a huge surface, so all of it heats at once.</li><li>Chilli powder carries colour (fat-soluble) and heat (capsaicin, also fat-soluble). It needs fat, but gentle fat.</li><li>Turmeric tastes raw and earthy until cooked 30–60 s; burnt it turns bitter and muddy.</li><li>Coriander powder has sugars that scorch quickly, making the masala taste burnt.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Lower the flame before adding powders.</li><li>Mix powders with 2–3 spoons of water into a paste first, or add them after tomato or onion.</li><li>Cook stirring until oil separates from the masala (bhunao), 3–8 minutes on medium.</li><li>If the masala sticks, add a splash of water rather than more oil or more heat.</li><li>Taste: no raw powdery feel on the tongue.</li></ol>
+<ul class="how-ex"><li><strong>Kashmiri chilli for colour</strong> — add to warm (not smoking) oil for 5 s off heat, or as a paste — the oil turns bright red</li><li><strong>Turmeric</strong> — add with onion or with the paste; never alone in very hot oil</li><li><strong>Coriander powder</strong> — always with moisture; it burns fastest</li><li><strong>Cumin powder</strong> — mid-way or at the end, roasted cumin powder raw on raita</li><li><strong>Sambar / rasam powder</strong> — add into the simmering liquid; boil 5 min</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>Cooked: oil floats at the edges, colour is deep, smell is round.</li><li>Raw: dusty smell, grainy feel, pale colour.</li><li>Burnt: dark brown, bitter, smoky.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>Dropping powders into smoking oil for "more colour". You get bitterness instead.</li><li>Adding powder at the very end of a curry. It stays raw.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook one spoon of chilli powder in hot oil alone, another as a paste with water in warm oil. Compare colour and taste.</p></div>
+<p class="remember">Powders need water as a shield and time to cook out.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="spiceheat-2.html"><span class="dir">← Previous</span><span class="ttl">The Tadka Order</span></a>
+    <a class="next" href="spiceheat-4.html"><span class="dir">Next →</span><span class="ttl">Getting the Best Out of Each Spice</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>

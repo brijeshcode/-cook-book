@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry Roasting Spices · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="spiceheat-7.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 5B · Spice Heat &amp; Pairing</span>Dry Roasting Spices</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">5B.7</span>
+      <div class="eyebrow">🌡️ Chapter 5B · Spice Heat &amp; Pairing</div>
+      <h1>Dry Roasting Spices</h1>
+      <p class="lede">No oil, low flame, toasting releases deeper flavour.</p>
+    </header>
+    <div class="prose">
+<p class="key">Dry roasting turns raw spice into toasty, deeper flavour. A heavy pan on low-medium heat (about 150–180°C at the surface) and constant movement is the method.</p>
+<div class="tbl"><table><thead><tr><th>Spice</th><th>Time on low-medium</th><th>Ready when</th></tr></thead><tbody><tr><td>Coriander seeds</td><td>3–4 min</td><td>Light brown, citrus-toasty smell</td></tr><tr><td>Cumin seeds</td><td>2–3 min</td><td>Two shades darker, nutty</td></tr><tr><td>Fennel</td><td>2 min</td><td>Light tan, sweet smell</td></tr><tr><td>Dried red chilli</td><td>1–2 min</td><td>Crisp, darker red</td></tr><tr><td>Black pepper</td><td>1–2 min</td><td>Crackles, sharp smell</td></tr><tr><td>Methi seeds</td><td>1 min, low flame</td><td>Reddish-golden only</td></tr><tr><td>Cinnamon, clove, cardamom</td><td>1–2 min</td><td>Fragrant; cloves swell</td></tr><tr><td>Kasuri methi</td><td>20–30 s</td><td>Crisp, crushable</td></tr><tr><td>Chana / urad dal (for podi)</td><td>4–6 min</td><td>Golden</td></tr></tbody></table></div>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Heat dries spices and starts browning reactions, adding toasty notes.</li><li>Roasted spices grind finer and smell stronger.</li><li>Big seeds need longer, small and bitter seeds much less.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Roast each spice separately, or start with the slowest and add the faster ones later.</li><li>Keep the flame low-medium and keep stirring.</li><li>Take off at the right shade; the hot pan keeps cooking, so tip them onto a plate.</li><li>Cool fully before grinding, or the powder turns pasty.</li><li>Store in an airtight jar; use within 1–2 months.</li></ol>
+<ul class="how-ex"><li><strong>Garam masala</strong> — roast coriander, cumin, pepper; then cinnamon, clove, cardamom, bay; cool and grind</li><li><strong>Bhuna jeera powder</strong> — roast cumin to dark brown, grind; use raw on raita, chaat, buttermilk</li><li><strong>Sambar powder</strong> — roast dals, coriander, chilli, methi separately; cool and grind</li><li><strong>Rasam powder</strong> — pepper, cumin, coriander, chilli lightly roasted</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>Right: even colour, strong toasty smell.</li><li>Wrong: black specks, smoke, bitter taste.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>High flame. The outside burns while the inside stays raw.</li><li>Roasting methi with coriander for the same time.</li></ul>
+<div class="try"><strong>Try it</strong><p>Grind raw cumin and roasted cumin. Sprinkle each on curd and compare.</p></div>
+<p class="remember">Low flame, keep moving, tip out at the right shade.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="spiceheat-6.html"><span class="dir">← Previous</span><span class="ttl">What Not to Cook Together</span></a>
+    <a class="next" href="spiceheat-8.html"><span class="dir">Next →</span><span class="ttl">Recap &amp; Practice</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>

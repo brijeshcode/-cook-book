@@ -581,3 +581,5 @@ html[lang="hi"] .prose .remember::before { content: "📌 याद रखें
 .prose ul.how-ex > li + li { border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
 .prose ul.how-ex > li::before { content: "🍽️"; position: absolute; left: 0; top: .6rem; }
 .prose ul.how-ex strong { color: var(--accent); }
+.prose .tbl { overflow-x: auto; margin: 1.7rem 0; }
+.prose .tbl table { margin: 0; min-width: 520px; }
