@@ -107,6 +107,11 @@ const HEAD = (lang, title, accent, css) => `<!doctype html>
 ${THEME_INIT}
 <link rel="icon" type="image/svg+xml" href="${css.replace(/style.css$/, 'favicon.svg')}">
 <link rel="stylesheet" href="${css}">
+<link rel="stylesheet" href="${css.replace(/style.css$/, 'features.css')}">
+<link rel="manifest" href="${css.replace(/style.css$/, '../manifest.webmanifest')}">
+<link rel="apple-touch-icon" href="${css.replace(/style.css$/, 'icon-180.png')}">
+<meta name="theme-color" content="#B4603A">
+<script defer src="${css.replace(/style.css$/, 'features.js')}"></script>
 </head>
 <body data-accent="${accent}">`;
 
@@ -135,13 +140,14 @@ function writeNav() {
     if (!mount) return;
     var L = NAV[document.documentElement.lang] || NAV.en;
     var here = (location.pathname.split('/').pop() || '').toLowerCase();
-    var h = '<a class="toc__home" href="../index' + L.suf + '.html">' + esc(L.home) + '</a>';
+    var rd = []; try { rd = JSON.parse(localStorage.getItem('cshb-read')) || []; } catch (e) {}
+    var h = '<div class="srch"><input type="search" placeholder="' + (document.documentElement.lang === 'hi' ? 'खोजें…' : 'Search lessons…') + '"><div class="srch__res"></div></div><a class="toc__home" href="../index' + L.suf + '.html">' + esc(L.home) + '</a>';
     L.sections.forEach(function (s) {
       var items = '', open = false;
       s.pages.forEach(function (p) {
         var href = p.slug + L.suf + '.html', cur = href.toLowerCase() === here;
         if (cur) open = true;
-        items += '<a class="toc__item" href="' + href + '"' + (cur ? ' aria-current="page"' : '') + '><span class="n">' + esc(p.num) + '</span><span>' + esc(p.title) + '</span></a>';
+        items += '<a class="toc__item" href="' + href + '"' + (cur ? ' aria-current="page"' : '') + '><span class="n">' + esc(p.num) + '</span><span>' + esc(p.title) + '</span>' + (rd.indexOf(p.slug) > -1 ? '<span class="ck">✓</span>' : '') + '</a>';
       });
       h += '<details class="toc__group' + (open ? ' is-current' : '') + '"' + (open ? ' open' : '') + '><summary class="toc__label">' + (s.emoji ? esc(s.emoji) + ' ' : '') + esc(s.label) + '</summary>' + items + '</details>';
     });
@@ -328,10 +334,18 @@ ${LANG_BTN(T, 'index' + other.suf + '.html')}
   writeFileSync(join(OUT, `index${L.suf}.html`), indexHtml);
 }
 
+function writeSearch(L) {
+  const strip = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const data = [];
+  for (const s of L.sections) for (const p of s.pages) data.push({ t: p.title, c: s.label, s: p.slug, x: strip(p.sub + " " + p.body) });
+  writeFileSync(join(OUT, "assets", `search-${L.code}.json`), JSON.stringify(data));
+}
+
 /* ---- build ----------------------------------------------------------------- */
 writeNav();
 for (const L of LANGS) {
   const other = LANGS.find((x) => x !== L);
+  writeSearch(L);
   const n = writePages(L, other);
   writeIndex(L, other);
   console.log(`  ✓ ${L.code}: ${n} pages + index${L.suf}.html`);

@@ -1,4 +1,4 @@
-export default {
+const CH = {
   id: 'ch1', n: '1', name: 'Heat', emoji: '🔥', blurb: 'The language of cooking',
   label: 'Chapter 1 · Heat', accent: 'heat',
   cover: 'heat-2',
@@ -97,3 +97,10 @@ export default {
 <p class="remember">Heat + moisture + time = transformation.</p>` },
   ],
 };
+const HOW = {"heat-1":[["Put the pan on the flame first, then the oil. Wait for the pan to be hot, not the flame to be big.","Choose the mode: contact (tawa, kadhai), moving liquid (boiling dal) or radiation (flame-roasting).","Stir or flip so each side touches the hot metal in turn.","Keep the pan under the food. Lift it off the flame if it overheats; it stays hot for a minute."],[["Roti on tawa","conduction, tawa at about 200°C, 20–30 s per side"],["Dal boiling","convection, keep a gentle roll so the pot heats evenly"],["Papad on flame","radiation, hold 10–15 cm above, turn constantly, 10–20 s"],["Phulka puffing","tawa first, then direct flame for 5–10 s"]]],"heat-2":[["Pick the goal first: soften (low), colour (medium-high) or char (high).","Start on medium, then adjust by sound and colour, not the clock.","If the food browns before it softens, lower the flame and add a splash of water.","If nothing sizzles after 1 minute, raise the flame a notch.","Use the lid to hold heat on low, and open it to let steam go on high."],[["Onion for gravy","medium, 10–15 min to golden; high heat would burn the edges first"],["Dal tadka","medium-high for 30–60 s only, then off"],["Sabzi like aloo gobi","medium to start, low with lid for 10–15 min"],["Phulka","medium-high tawa, 20–30 s a side"]]],"heat-3":[["Use a heavy pan (cast iron, thick steel, tawa) for browning; thin pans for quick boiling.","Preheat dry on medium for 2–3 min.","Test: flick a few water drops. They should skitter and vanish in 1–2 s.","Add oil, wait 10–20 s until it shimmers, then add food.","Cook in batches so the pan stays hot. Never fill more than one layer."],[["Roti tawa","preheat 2–3 min until flour browns in 5–10 s"],["Potato fry","preheat kadhai, oil shimmering, one layer, do not stir for 1–2 min"],["Paneer","medium-high pan, 1–2 min per side"],["Thin non-stick","preheat 1 min on medium only, never empty on high"]]],"heat-4":[["Look: bubbles, steam, colour. Gentle bubbles at the edge mean low; steady rolling means medium; fast spitting means high.","Listen: soft hiss is low, steady sizzle is medium, loud crackle is high.","Smell: raw means not done, sweet-nutty means right, sharp or bitter means too hot.","Use a drop test: a drop of water on the pan or a cumin seed in oil tells you in seconds.","Taste and touch the food (not the pan) to confirm."],[["Oil for tadka","a cumin seed sizzles within 2–3 s, then add the rest"],["Pakora oil","batter drop rises in 3–5 s with steady bubbles at about 170–180°C"],["Onion stage","pale and wet, then translucent, then golden: judge by colour, not time"],["Tawa heat","flour browns in 5–10 s, burns in under 3 s if too hot"]]]};
+for (const p of CH.pages) {
+  const h = HOW[p.slug]; if (!h) continue;
+  const i = p.body.indexOf('<h2>', p.body.indexOf('<h2>') + 4);
+  p.body = p.body.slice(0, i) + `<h2>How to achieve it</h2><ol class="how">${h[0].map(x => `<li>${x}</li>`).join('')}</ol><ul class="how-ex">${h[1].map(([k, v]) => `<li><strong>${k}</strong> — ${v}</li>`).join('')}</ul>` + p.body.slice(i);
+}
+export default CH;

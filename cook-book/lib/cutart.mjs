@@ -29,6 +29,7 @@ const ginger = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="12" fill="${G
 const clove = (x, y, rot, sx = 1, sy = 1, c = '#F1E7D0') => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sx} ${sy})"><path d="M0,-20 Q14,-6 10,12 Q0,20 -10,12 Q-14,-6 0,-20Z" fill="${c}"/></g>`;
 
 const GR = '#B9D58A', ON = '#E3B5CB', BR = '#6B3FA0';
+const cr = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#4E9A3A"/><circle cx="${x}" cy="${y}" r="8.5" fill="var(--paper)" stroke-width="1"/>` + [0, 1, 2, 3, 4].map(i => `<circle cx="${n1(x + 6 * Math.cos(i * 1.2566))}" cy="${n1(y + 6 * Math.sin(i * 1.2566))}" r="1.3" fill="#F3E6B8" stroke-width=".4"/>`).join('');
 const rd = round('#DDEBB9', 'var(--veg)', '#F3E6B8');
 export const A = {
   chop: () => pieces('var(--warm)', 9, 9, 3, 34, 30),
@@ -62,7 +63,7 @@ export const A = {
   tomChop: () => pieces('var(--hot)', 10, 8, 23, 34, 28),
   tomPuree: () => bowl('var(--hot)'),
   chilliSlit: () => pod('var(--veg)', -12, 0, 0, 84) + slitLine(84, -12, 0, 0, '#F3E6B8'),
-  chilliRounds: () => rd(-22, -14, 17) + rd(20, -4, 17) + rd(-6, 22, 17),
+  chilliRounds: () => cr(-20, -12) + cr(18, -2) + cr(-4, 20),
 
   chiff: () => [-26, -6, 14, 32].map((x, i) => `<g transform="translate(${x} ${i % 2 ? -4 : 6})">${strand('M0,-30 C14,-28 14,-12 0,-12 C-12,-12 -10,4 2,4 C14,4 14,20 0,22 C-8,22 -10,30 -2,32', 'var(--veg)', 6)}</g>`).join(''),
   corChop: () => bits('var(--veg)', 34, 31, 3.4) + [[-30, -26, -50], [-8, -30, -20], [18, -28, 15], [34, -22, 40]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0,0 L0,16" stroke="#9BBF6A" stroke-width="3.4"/></g>`).join(''),
@@ -85,8 +86,8 @@ export const A = {
   spoon: () => ginger(-6, 14) + '<g transform="rotate(-35 20 -10)"><ellipse cx="24" cy="-14" rx="11" ry="8" fill="#B8C0C8"/><path d="M34,-14 L52,-14" stroke-width="3" fill="none"/></g>',
 };
 
-export const gallery = (aria, cap, items, cols = 4) => {
-  const g = 14, cw = (600 - (cols - 1) * g) / cols, ch = 150, rows = Math.ceil(items.length / cols), H = rows * ch + (rows - 1) * g;
+const galleryBody = (aria, items, W, cols, cls) => {
+  const g = 14, cw = (W - (cols - 1) * g) / cols, ch = 150, rows = Math.ceil(items.length / cols), H = rows * ch + (rows - 1) * g;
   const fit = (t, fs) => Math.min(fs, n1((cw - 12) / (t.length * .62)));
   const cards = items.map(([k, label, size], i) => {
     const x = (i % cols) * (cw + g), y = Math.floor(i / cols) * (ch + g);
@@ -95,5 +96,8 @@ export const gallery = (aria, cap, items, cols = 4) => {
       `<text x="${n1(cw / 2)}" y="116" text-anchor="middle" font-size="${fit(label, 13.5)}" font-weight="700" fill="var(--ink)">${label}</text>` +
       `<text x="${n1(cw / 2)}" y="135" text-anchor="middle" font-size="${fit(size, 11.5)}" fill="var(--ink-soft)">${size}</text></g>`;
   }).join('');
-  return `<figure class="fig"><svg viewBox="0 0 600 ${H}" role="img" aria-label="${aria}">${cards}</svg><figcaption>${cap}</figcaption></figure>`;
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${cards}</svg>`;
 };
+
+export const gallery = (aria, cap, items, cols = 4) =>
+  `<figure class="fig gal">${galleryBody(aria, items, 600, cols, 'gal-w')}${galleryBody(aria, items, 360, 2, 'gal-n')}<figcaption>${cap}</figcaption></figure>`;

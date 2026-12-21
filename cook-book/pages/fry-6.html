@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reusing Oil Safely · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/features.css">
+<link rel="manifest" href="../assets/../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#B4603A">
+<script defer src="../assets/features.js"></script>
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="fry-6.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 3B · Frying &amp; Oils</span>Reusing Oil Safely</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">3B.6</span>
+      <div class="eyebrow">🍳 Chapter 3B · Frying &amp; Oils</div>
+      <h1>Reusing Oil Safely</h1>
+      <p class="lede">Used oil is fine once or twice. After that it gets harmful and tastes bad.</p>
+    </header>
+    <div class="prose">
+<p class="key">Heat, water, air and food bits break oil down. Filter after every use, reuse at most 2–3 times, and throw it out when it darkens or smokes early.</p>
+<div class="tbl"><table><thead><tr><th>Sign</th><th>Meaning</th><th>Action</th></tr></thead><tbody><tr><td>Dark brown, thick</td><td>Heavily degraded</td><td>Discard</td></tr><tr><td>Smokes at low heat (below ~170°C)</td><td>Smoke point has dropped</td><td>Discard</td></tr><tr><td>Foams and will not settle</td><td>Breakdown products</td><td>Discard</td></tr><tr><td>Sharp, stale, fishy smell</td><td>Oxidised</td><td>Discard</td></tr><tr><td>Light gold, clear</td><td>Still fine</td><td>Filter and reuse for light frying</td></tr></tbody></table></div>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Every heating cycle forms breakdown compounds, and the smoke point falls a little each time.</li><li>Food bits and water speed this up. Strong flavours (fish, onion, spices) also stay in the oil.</li><li>Reused oil also darkens food faster because of the sediment.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Let the oil cool fully, about 1–2 hours.</li><li>Strain through a fine steel sieve or muslin cloth into a clean, dry, airtight jar.</li><li>Store in a cool, dark place. Label with the date.</li><li>Reuse for similar foods: puri oil for puri, namkeen oil for namkeen. Keep sweets separate from savoury.</li><li>Use a maximum of 2–3 times, then discard.</li></ol>
+<ul class="how-ex"><li><strong>Puri / pakora oil</strong> — filter, reuse up to 2 times for deep frying</li><li><strong>Samosa / kachori oil</strong> — filter well; flour residue burns, reuse once</li><li><strong>Oil used for fish or strong masala</strong> — discard or use only for shallow frying</li><li><strong>Old oil for tadka</strong> — not recommended</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>Good oil stays pale and clear.</li><li>Dark oil with a burnt smell, foam, or a sticky film on the pan is spent.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>Topping up old oil with fresh oil. It does not refresh it; it just dilutes the problem.</li><li>Reusing oil that has smoked heavily.</li><li>Pouring used oil down the drain. Seal it and bin it.</li></ul>
+<div class="try"><strong>Try it</strong><p>Fry the same food in fresh oil and in thrice-used oil. Compare colour, smell and aftertaste.</p></div>
+<p class="remember">Filter every time, reuse two or three times, never top up.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="fry-5.html"><span class="dir">← Previous</span><span class="ttl">Draining and Keeping Fried Food Crisp</span></a>
+    <a class="next" href="fry-7.html"><span class="dir">Next →</span><span class="ttl">Shallow Frying, Tadka and Fry Safety</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avoiding Mould and Off-Flavours · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/features.css">
+<link rel="manifest" href="../assets/../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#B4603A">
+<script defer src="../assets/features.js"></script>
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="paste-7.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12B · Masala Pastes &amp; Storage</span>Avoiding Mould and Off-Flavours</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12B.7</span>
+      <div class="eyebrow">🫙 Chapter 12B · Masala Pastes &amp; Storage</div>
+      <h1>Avoiding Mould and Off-Flavours</h1>
+      <p class="lede">Most spoilage comes from moisture, warmth and a dirty spoon.</p>
+    </header>
+    <div class="prose">
+<p class="key">Moisture, warmth and contamination cause nearly all spoilage. Control those three and homemade pastes and powders last their full time.</p>
+<div class="tbl"><table><thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>White or green fuzz on paste</td><td>Moisture, no oil seal, dirty spoon</td><td>Discard the whole jar. Next time: salt, oil on top, dry spoon</td></tr><tr><td>Sour smell</td><td>Warm storage, too little salt</td><td>Discard. Store cold; make smaller batches</td></tr><tr><td>Dark top layer</td><td>Air exposure (oxidation)</td><td>Scrape the top and use if the smell is fine; cover with oil</td></tr><tr><td>Clumped powder</td><td>Humidity, warm grinding</td><td>Re-roast gently if no musty smell; use a tight lid</td></tr><tr><td>Rancid smell in coconut or oily paste</td><td>Fat is going off</td><td>Discard. Use fresher coconut, keep frozen</td></tr><tr><td>Bitter taste after fridge storage</td><td>Old or over-ground garlic</td><td>Use less, buy fresh</td></tr></tbody></table></div>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Mould needs moisture and air. Salt, oil and cold reduce both.</li><li>Bacteria multiply fastest between 5°C and 60°C.</li><li>Every wet spoon, wet hand or open lid adds new microbes.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Use clean, fully dry jars. Rinse with boiling water and air dry.</li><li>Label with the date and make only what you will use in the time listed.</li><li>Keep wet things cold or frozen; keep dry things dry and dark.</li><li>Use a dedicated dry spoon every time.</li><li>Smell before use. When in doubt, throw it out.</li></ol>
+<ul class="how-ex"><li><strong>Fridge shelf</strong> — wet pastes at 4°C or below; the door is warmer than the shelf</li><li><strong>Freezer</strong> — portions in cubes or flat bags, up to 2–3 months</li><li><strong>Pantry</strong> — dry masala powders in small jars away from the stove</li><li><strong>Oil seal</strong> — 1 cm of oil on top of ginger-garlic, chutney and pickle-style pastes</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>Check smell, colour and texture every time.</li><li>Water pooling on top of a paste jar means it is going off.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>Scraping off mould and using the rest. Mould spreads invisibly.</li><li>Storing hot paste.</li><li>Large tubs opened daily.</li></ul>
+<div class="try"><strong>Try it</strong><p>Label every jar in your kitchen with the date it was made. Throw anything past its time.</p></div>
+<p class="remember">Dry, cold, clean spoon, labelled, small batches.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="paste-6.html"><span class="dir">← Previous</span><span class="ttl">Wet vs Dry Grinding</span></a>
+    <a class="next" href="paste-8.html"><span class="dir">Next →</span><span class="ttl">Recap &amp; Practice</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>

@@ -168,7 +168,7 @@ export default {
       ]),
       what: ['Clashes come from three things: different burn points, one spice overpowering another, and acid blocking softening.', 'Delicate spices (saffron, cardamom, fennel) are easily hidden by strong ones (clove, ajwain, methi).', 'More spices does not mean more flavour; it usually means muddier flavour.'],
       achieve: [['Group spices by temperature, not by habit.', 'Choose one lead spice per dish and let others support it.', 'Keep strong spices (clove, methi, ajwain, star anise) to pinches.', 'Add sour ingredients only after legumes are tender.', 'Taste before adding a second dose of anything.'],
-        [['Methi in sambar tadka', 'mustard pops → flame low → a few methi seeds → hing'], ['Pulao', 'whole spices only, no powders, no turmeric'], ['Rajma', 'pressure-cook plain first, then add tomato masala'], ['Kheer', 'cardamom or saffron, not both heavily, never garam masala']]],
+        [['Methi in sambar tadka', 'mustard pops → flame low → a few methi seeds → hing'], ['Pulao', 'whole spices, usually no powders; turmeric only a pinch if at all'], ['Rajma', 'pressure-cook plain first, then add tomato masala'], ['Kheer', 'cardamom or saffron, not both heavily, never garam masala']]],
       spot: ['Bitter edge: burnt methi, hing or powder.', 'Medicinal taste: too much clove or star anise.', 'Hard beans in a good gravy: acid added too early.'],
       avoid: ['Fixing a bitter dish with more spices. Fix the cause next time.', 'Assuming "more garam masala = more flavour".'],
       tr: 'Fry a few methi seeds with mustard in very hot oil, and another batch after the mustard pops on low flame. Taste both.',
@@ -176,7 +176,7 @@ export default {
 
     L({ slug: 'spiceheat-7', num: '5B.7', title: 'Dry Roasting Spices',
       sub: 'No oil, low flame, toasting releases deeper flavour.',
-      key: 'Dry roasting turns raw spice into toasty, deeper flavour. A heavy pan on low-medium heat (about 150–180°C at the surface) and constant movement is the method.',
+      key: 'Dry roasting turns raw spice into toasty, deeper flavour. A heavy pan on low-medium heat (about 120–150°C at the surface) and constant movement is the method.',
       table: tbl(['Spice', 'Time on low-medium', 'Ready when'], [
         ['Coriander seeds', '3–4 min', 'Light brown, citrus-toasty smell'],
         ['Cumin seeds', '2–3 min', 'Two shades darker, nutty'],

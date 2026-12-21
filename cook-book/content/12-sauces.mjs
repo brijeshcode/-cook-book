@@ -18,6 +18,9 @@ export default {
 </svg><figcaption>Six common sources of body.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Blended onion, tomato or cooked veg add fine particles that thicken.</li><li>Ground cashew, poppy or melon seeds add fat and solids.</li><li>Curd, cream or khoya add dairy protein and fat.</li><li>Flour, besan or potato add starch that swells with heat.</li><li>Boiling off water makes the same material more concentrated.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Pick the body source: blended onion-tomato, nuts or seeds, curd, starch or lentils.</li><li>Fry the base masala (bhunao) on medium heat until oil separates at the edges, about 8–12 minutes.</li><li>Add water in small amounts; usually 1 to 1.5 cups per 3 medium onions and 3 tomatoes.</li><li>Simmer 8–10 minutes so the sauce thickens and blends.</li><li>Check the coat on a spoon and adjust.</li></ol>
+<ul class="how-ex"><li><strong>Onion-tomato masala</strong> — 3 onions + 3 tomatoes, bhunao 10 min until oil separates</li><li><strong>Makhani</strong> — tomato puree + cashew paste (10 cashews), butter, cream at the end</li><li><strong>White or korma</strong> — boiled onion + cashew paste, no tomato, no browning</li><li><strong>Dal tadka</strong> — lentils mashed in the pot give the body</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Smooth and creamy usually means nuts or dairy.</li><li>Thick but dull and pasty suggests starch.</li><li>Rough, coarse texture means suspended pieces.</li></ul>
 <h2>Avoid</h2>
@@ -38,6 +41,9 @@ export default {
 </svg><figcaption>More surface means faster evaporation.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Steam leaves, but salt, sugar and flavour molecules stay.</li><li>A wide pan has more surface, so it reduces faster.</li><li>Gravy gets saltier and stronger as it reduces.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Use a wide pan so the surface is large and water leaves fast.</li><li>Simmer uncovered on medium heat; boil gently, not hard.</li><li>Stir from the bottom every 1–2 minutes to stop sticking.</li><li>Reduce by about one third for a medium gravy, by half for a thick gravy: usually 5–15 minutes.</li><li>Taste and add salt at the end, as reduction concentrates salt.</li></ol>
+<ul class="how-ex"><li><strong>Tomato gravy</strong> — simmer uncovered 10 min, loose to coating</li><li><strong>Paneer butter masala</strong> — reduce by one third, then add cream</li><li><strong>Kadhai gravy</strong> — reduce by half, thick enough to cling to paneer</li><li><strong>Rasam or thin dal</strong> — reduce only 3–5 min, keep it thin</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Gravy clings to the back of the spoon.</li><li>A line drawn with the spoon on the pan stays open for a moment.</li></ul>
 <h2>Avoid</h2>
@@ -58,6 +64,9 @@ export default {
 </svg><figcaption>Blend as fine as the dish needs.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Blending breaks cells into tiny pieces that thicken the liquid.</li><li>Finer blend means smoother, thicker gravy.</li><li>Raw onion or tomato paste tastes sharp until cooked.</li><li>Cooking evaporates water and softens raw notes.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Cook the raw ingredients first: onions golden, tomatoes soft, nuts soaked 20 minutes in warm water.</li><li>Cool 5 minutes, then blend with a little cooking water, not a lot.</li><li>Blend 1–2 minutes until completely smooth; strain for a restaurant finish.</li><li>Fry the paste on medium heat 8–10 minutes until oil separates; do not skip this.</li><li>Add water and simmer 5 minutes.</li></ol>
+<ul class="how-ex"><li><strong>Smooth makhani</strong> — tomatoes simmered 15 min, blended, strained, fried in butter 8 min, cashew paste, cream at the end</li><li><strong>Palak paneer</strong> — blanch spinach 1 min, shock in cold water, blend, cook briefly to keep the green</li><li><strong>Korma</strong> — boiled onion + soaked cashew + poppy seeds paste, cook gently 10 min</li><li><strong>Shahi paneer</strong> — onion-cashew paste, simmered, no browning</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Cooked paste darkens and oil separates at the edges.</li><li>The raw, sharp smell fades.</li></ul>
 <h2>Avoid</h2>
@@ -78,6 +87,9 @@ export default {
 </svg><figcaption>Granules swell and fill the liquid.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Cornflour, besan, flour and rice flour all contain starch.</li><li>Starch swells properly only when hot and wet.</li><li>Dry starch added to hot liquid clumps on the outside first.</li><li>Thickening continues for a minute or two.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Mix starch with cold water first: 1 tbsp starch + 2–3 tbsp cold water for each 1 cup of gravy.</li><li>Lower the heat, stir the gravy, and pour the slurry in a thin stream.</li><li>Boil 1–2 minutes while stirring; starch thickens at about 85–95°C and needs this time to lose its raw taste.</li><li>Add it in stages: it thickens more as it cools.</li><li>Besan or roasted flour also works: roast 1 tbsp in 1 tsp ghee for 1 minute, then whisk in.</li></ol>
+<ul class="how-ex"><li><strong>Cornflour gravy</strong> — 1 tbsp starch per cup, glossy, for Indo-Chinese gravies</li><li><strong>Kadhi</strong> — 3 tbsp besan per 2 cups curd and water, whisk smooth, simmer 20 minutes</li><li><strong>Sabzi gravy that is too thin</strong> — 1 tsp besan slurry, boil 2 min</li><li><strong>Dal that is watery</strong> — mash a few spoons of dal and stir back</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Gravy turns glossy and coats the spoon.</li><li>Raw starch tastes chalky, so simmer a couple of minutes.</li></ul>
 <h2>Avoid</h2>
@@ -97,6 +109,9 @@ export default {
 </svg><figcaption>Oil droplets scattered in water.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Stirring or blending breaks oil into tiny droplets.</li><li>Without help, droplets merge and rise again.</li><li>Emulsifiers sit between oil and water. Examples are proteins in milk and curd, and compounds in onion and nut pastes.</li><li>Some emulsions are temporary, like a quick tadka in water. Others stay stable, like a creamy paneer gravy.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Keep the gravy hot but not boiling when you add fat or dairy.</li><li>Add the fat slowly while stirring or whisking so it breaks into tiny drops.</li><li>Butter or cream goes in at the end on low heat; stir 1 minute and switch off.</li><li>If it starts to split, add 2 tbsp warm water and whisk hard.</li><li>Do not boil after adding cream; keep below about 90°C.</li></ol>
+<ul class="how-ex"><li><strong>Makhani gravy</strong> — butter 1 tbsp + cream 3 tbsp per 2 cups, add at the end</li><li><strong>Dal makhani</strong> — simmer 1–2 hours, add butter and cream at the end, stir</li><li><strong>Tadka over dal</strong> — pour hot ghee over dal, stir, it mixes within seconds</li><li><strong>Split gravy fix</strong> — warm water 2 tbsp, whisk off the heat</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Stable gravy looks uniform and glossy.</li><li>A broken one shows oil pooling on top.</li></ul>
 <h2>Avoid</h2>
@@ -117,6 +132,9 @@ export default {
 </svg><figcaption>Heat control decides the result.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Curd proteins tighten and clump when heated hard or fast.</li><li>Whisking breaks lumps so the curd mixes evenly.</li><li>Sudden contact with a hot pan can curdle it.</li><li>In kadhi, besan helps hold the curd stable.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Take curd out of the fridge 20–30 minutes before; cold curd splits.</li><li>Whisk the curd smooth with 1 tsp besan or cornflour per 1 cup to stabilise it.</li><li>Lower the heat before adding it, or turn the heat off.</li><li>Add the curd a spoonful at a time, stirring constantly for 2–3 minutes.</li><li>Simmer gently on low heat, never a hard boil.</li><li>Add salt after the curd goes in.</li></ol>
+<ul class="how-ex"><li><strong>Kadhi</strong> — 1 cup curd + 3 tbsp besan + 3 cups water, stir while it heats, simmer 20 min</li><li><strong>Dahi wale aloo</strong> — whisked curd added off heat, simmer 5 min on low</li><li><strong>Korma with curd</strong> — curd + ginger-garlic, stir continuously 3 min</li><li><strong>Raita base</strong> — thick curd whisked, no cooking</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Smooth, uniform gravy means it is holding.</li><li>Tiny white grains and watery liquid mean it has split.</li></ul>
 <h2>Avoid</h2>
@@ -136,6 +154,9 @@ export default {
 </svg><figcaption>A simple path to a smooth nut gravy.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Soaking softens cashews and seeds so they blend finer.</li><li>The paste holds fat and solids, giving richness.</li><li>Add water gradually while blending for the thickness you want.</li><li>Hard boiling can make the fat separate from the solids.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Soak nuts or seeds in warm water 20–30 minutes.</li><li>Grind to a smooth paste with a little of the soaking water.</li><li>Cook the paste on low to medium heat 5–8 minutes, stirring to avoid sticking.</li><li>Add coconut milk at the end and heat below a boil, 85–90°C.</li><li>Do not boil hard; coconut milk splits.</li><li>Do not brown the paste if you want a white gravy.</li></ol>
+<ul class="how-ex"><li><strong>Korma</strong> — 8 cashews + 1 tbsp poppy seeds per 2 servings, cook 10 min on low</li><li><strong>Kerala vegetable stew</strong> — coconut milk added last, heat 3–4 min only</li><li><strong>Coconut curry</strong> — ground coconut, simmer 8–10 min</li><li><strong>Peanut-sesame gravy</strong> — roast, grind, cook 10 min on low with stirring</li></ul>
 <h2>How to spot it</h2>
 <ul><li>A good paste is smooth with no grit.</li><li>A split gravy shows oil on top and a grainy base.</li></ul>
 <h2>Avoid</h2>
@@ -157,6 +178,9 @@ export default {
 </svg><figcaption>Quick problem-to-fix guide.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Thin gravy has too much water. Reduce it, or add a little starch slurry.</li><li>Thick gravy has too little. Add hot water or stock a spoon at a time.</li><li>Grainy gravy has coarse solids or undercooked paste. Blend or strain, and check cooking.</li><li>Oily gravy has fat that has separated. Stir hard, add a splash of hot water, or rebuild with a fresh paste.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Taste and look before fixing; change only one thing at a time.</li><li>Too watery: simmer uncovered 5–10 minutes, or add 1 tsp besan or cornflour slurry.</li><li>Too thick: add hot water 2 tbsp at a time and simmer 2 minutes.</li><li>Too sour: add 1 tsp sugar or jaggery, or 1 tbsp cream or milk.</li><li>Too salty: add a little water and a raw potato or more base (tomato puree, cream), then simmer.</li><li>Too spicy: add 2 tbsp curd, cream, coconut milk or a pinch of sugar.</li><li>Bland: add salt first, then 1 tsp lemon juice at the end.</li></ol>
+<ul class="how-ex"><li><strong>Watery gravy</strong> — simmer 5–10 min uncovered</li><li><strong>Over-thick gravy</strong> — add hot water, 2 tbsp each time</li><li><strong>Sour tomato gravy</strong> — 1 tsp sugar + 1 tbsp cream</li><li><strong>Salty dal</strong> — add hot water + a little cooked dal, no more salt</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Taste and look before choosing the fix.</li></ul>
 <h2>Avoid</h2>
@@ -177,6 +201,9 @@ export default {
 </svg><figcaption>Stages from first to last.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Aromatics (onion, ginger, garlic) cook in oil to build the base.</li><li>Spices bloom briefly in fat so their flavour spreads.</li><li>Main ingredients (tomato, paste, veg) cook down until oil separates.</li><li>Liquid and simmering marry the flavours and set the thickness.</li><li>A finish of garam masala, kasuri methi, lemon or cream adds fresh aroma.</li></ul>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Heat oil or ghee to medium; add whole spices (cumin, bay leaf) for 20–30 seconds.</li><li>Add chopped onion and cook 6–8 minutes until golden brown.</li><li>Add ginger-garlic paste 1 minute, then tomato or puree.</li><li>Cook the masala (bhunao) 8–10 minutes on medium until oil separates.</li><li>Add powder spices on low heat for 30 seconds, with a splash of water to prevent burning.</li><li>Add water or vegetables, simmer, then finish with garam masala, kasuri methi, butter or lemon.</li></ol>
+<ul class="how-ex"><li><strong>Onion-tomato masala</strong> — onion 8 min, tomato 8 min, oil separates</li><li><strong>Yellow gravy</strong> — turmeric + cumin, no deep browning, light and quick</li><li><strong>White gravy</strong> — boiled onion + cashew, no browning</li><li><strong>Tadka finish</strong> — ghee 1 tbsp + cumin + red chilli poured on top at the end</li></ul>
 <h2>How to spot it</h2>
 <ul><li>Each stage has a smell change: raw to sweet, sweet to deep and spiced.</li></ul>
 <h2>Avoid</h2>
@@ -192,6 +219,9 @@ export default {
 <rect x="330" y="30" width="230" height="100" rx="8" fill="var(--card)" stroke="var(--ink)"/><text x="445" y="75" text-anchor="middle" font-size="15" fill="var(--ink)">Starch slurry</text><text x="445" y="100" text-anchor="middle" font-size="13" fill="var(--ink-soft)">glossy, milder</text>
 <text x="300" y="85" text-anchor="middle" font-size="16" fill="var(--ink)">vs</text>
 </svg><figcaption>Same gravy, two methods.</figcaption></figure>
+<h2>How to achieve it</h2>
+<ol class="how"><li>Choose the body source: blend, nuts, curd, starch or reduction.</li><li>Fry the base until oil separates.</li><li>Add liquid slowly, simmer 8–10 minutes.</li><li>Add delicate things (cream, curd, coconut milk, kasuri methi) last, on low heat.</li><li>Taste and fix one thing at a time.</li></ol>
+<ul class="how-ex"><li><strong>Onion-tomato masala</strong> — bhunao 10 min until oil separates</li><li><strong>Makhani</strong> — smooth blend + butter and cream at the end</li><li><strong>White or korma</strong> — nut paste, no browning, gentle heat</li><li><strong>Kadhi</strong> — besan + curd, stir while heating, 20 min simmer</li></ul>
 <h2>What to remember</h2>
 <ul><li>Body comes from blends, nuts, dairy, starch, reduction and particles.</li><li>Reduce for flavour, thicken with starch for speed.</li><li>Keep heat gentle with curd and nuts.</li><li>Fix consistency gradually and re-taste.</li></ul>
 <div class="try"><strong>Practice</strong><p>Make a basic tomato-onion gravy and divide it in two. Thicken one by reduction and the other with a small starch slurry. Compare flavour, shine and texture.</p></div>

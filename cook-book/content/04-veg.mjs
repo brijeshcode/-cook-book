@@ -1,3 +1,8 @@
+import { gallery } from '../lib/cutart.mjs';
+const HOW = {"veg-1":[["Wash vegetables first, then pat or spin them dry before cutting.","Salt late: add salt near the end for a dry sabzi; salt early only if you want water for a gravy.","Heat the pan until a drop of water sizzles at once, then add oil.","Cook in a single layer on medium-high heat, leaving gaps between pieces.","Let steam escape: keep the lid off until the water has gone, usually 4–6 minutes."],[["Aloo gobi","pat florets dry, cook in a wide kadhai without a lid; 12–15 min for light browning"],["Bhindi","wash, dry on a cloth 15 min, then cut; salt at the end"],["Cabbage sabzi","cook uncovered 6–8 min so its water evaporates, then add salt"],["Lauki sabzi","it releases its own water; add none, lid on 5 min then off"]]],"veg-2":[["Cut pieces to one even size so they soften together.","Choose the softness first: firm for stir-fry, very soft for mash or dal sabzi.","Start on medium heat; cover with a lid to steam if you want faster softening.","Test with a fork from the 8-minute mark and keep testing every 2 minutes.","Switch off when a fork slides in with light resistance; carry-over heat softens it a little more."],[["Dry aloo jeera","2 cm cubes, medium heat, lid on 8–10 min, then uncovered 3–4 min"],["Aloo for mash","big chunks, boil in salted water 15–20 min until a fork goes in with no resistance"],["Carrot-beans sabzi","1 cm pieces, 8–10 min with lid; stop while slightly firm"],["Pumpkin (kaddu)","2 cm cubes, 10–12 min with a splash of water until soft but still holding shape"]]],"veg-3":[["Decide how the vegetable should finish: firm, soft or mashed.","Cut slow vegetables small and fast ones larger.","Keep every piece in the pan about the same size, within a few millimetres.","Match the cut to the method: small for quick fry, big chunks for slow gravy.","Check one piece first; if the small ones finish early, remove them or add them later."],[["Aloo fry","1 cm cubes, 10–12 min"],["Dum aloo","whole baby potatoes or 3–4 cm chunks, 20–25 min"],["Carrot","2 mm thin rounds for a 5 min stir-fry; 2 cm chunks for 15 min in pulao"],["Peas","keep whole; they cook in 3–5 min"]]],"veg-4":[["List the vegetables from slowest to fastest: potato, carrot, cauliflower, beans, peas, leafy greens.","Cut the slow ones smaller and the fast ones bigger.","Add slow ones first and the fast ones later, in stages.","Cover during the slow stage, uncover for the fast stage.","Test the slowest piece at the end, not the fastest."],[["Mixed veg sabzi","potato and carrot first for 6 min, then cauliflower and beans for 5 min, peas for the last 3 min"],["Veg pulao","potato 1.5 cm and carrot 1 cm cubes go in with the rice; peas in the last 5 min"],["Sambar","carrot, drumstick and potato first (10–12 min); tomato and leafy greens last (3–4 min)"],["Aloo palak","potato 10 min first, spinach for the last 2–3 min"]]],"veg-5":[["Boil water with 1 tsp salt in a wide pot, about 1 litre per 250 g greens.","Cook greens uncovered so natural acids can escape; do not cover.","Blanch for 1–2 minutes only, until the colour turns bright green.","Plunge into cold or ice water at once to stop the cooking.","Add lemon, tomato or tamarind only at the very end, just before serving."],[["Palak","blanch 1 min, chill, blend; keeps palak paneer green"],["Green beans","boil 3–4 min uncovered, drain, then stir-fry 2 min"],["Peas","boil 2 min, cold water, add to pulao at the end"],["Dhaniya chutney","add lemon just before serving, not while it sits for hours"]]],"veg-6":[["Slice onions to even thickness; thin slices cook faster.","Start in hot oil with a pinch of salt; salt draws out water.","Cook on medium heat, stirring every 1–2 minutes; add a splash of water if sticking.","Stop at the stage you need: translucent (3–4 min), golden (8–10 min), brown (15–20 min).","Taste: sharp means raw, sweet means well cooked."],[["Jeera rice / tadka","translucent onion, 3–4 min"],["Paneer butter masala","golden onion, 8–10 min"],["Chole, rajma","deep brown onion, 15–20 min on medium-low"],["Birista (garnish)","slice thin, deep-fry at 160–170°C until golden, 8–10 min, drain on paper"]]],"veg-7":[["Choose the potato by the dish: waxy for holding shape, starchy for mash.","Start potatoes in cold salted water so they cook evenly; do not drop them into boiling water.","Simmer, not a hard boil; test with a fork at 15 minutes.","Drain, then let them steam-dry 2 minutes in the pot.","Mash hot with a masher, not a blender; add warm milk or ghee."],[["Dum aloo / aloo jeera","small waxy potatoes, boil in skin 12–15 min, then peel and fry"],["Aloo tikki / paratha filling","boil big chunks 20 min, drain, steam-dry, mash while hot"],["Fries","cut, soak 20 min in cold water, pat completely dry, then fry"],["Onion","fry it first for base flavour; add potato after, not together"]]],"veg-8":[["Use ripe red tomatoes; chop to 1–2 cm pieces or puree them.","Add them after the onion and spices have bloomed.","Cook on medium heat 8–10 minutes, pressing with the spoon, until oil separates at the edges.","If the tomato is sour, add a pinch of sugar; if too dry, add a splash of water.","Add salt once tomatoes soften; it helps release juice."],[["Dal tadka","chopped tomato, 3–4 min until soft, just lightly mashed"],["Sabzi masala","finely chopped tomato, 6–8 min until a thick paste"],["Butter masala gravy","tomato puree, 12–15 min on medium-low until oil rises"],["Rasam","tomato boiled soft 5 min, then added to the tamarind water"]]],"veg-9":[["Wash greens in 2–3 changes of water to remove grit.","Chop and drain them well; do not leave them soaking.","Heat oil and make the tadka first (garlic, cumin, dry chilli).","Add greens and stir on high heat for only 2–4 minutes.","Add salt at the end, because salt draws out water and the greens go limp."],[["Palak sabzi","chopped spinach, 3–4 min with garlic tadka"],["Methi aloo","potato cooked 8 min first, then methi leaves 3–4 min"],["Sarson ka saag","long cooking (30–40 min) to soften tough leaves, then mash"],["Cabbage thoran","cook 5–6 min uncovered with mustard seeds and coconut"]]],"veg-10":[["Decide: firm bite (stir-fry) or mushy (mash, soup).","For firm: cut larger, cook uncovered, stir little, stop early.","For mushy: cut small, cover, add a splash of water, cook longer.","Add acid late for firm texture; acid keeps vegetables from softening.","Rest 2 minutes after switching off so carry-over heat finishes the job."],[["Aloo matar","firm: potato 2 cm cubes, 10 min, stop when a fork slides in"],["Pav bhaji","mushy: boil potato, cauliflower, peas 15 min, mash with butter"],["Tomato or veg soup","simmer 20 min, then blend smooth"],["Beans poriyal","cook 5–6 min uncovered until firm and bright"]]],"veg-11":[["Choose when salt does the job: early to draw water, late to keep crisp.","Start with 1/4 tsp salt per 250 g vegetables, then adjust at the end.","For crunchy salad, salt just before serving.","To pull out bitter juices, salt 10 minutes before cooking and pat dry.","If you oversalt, add potato chunks or a spoon of yoghurt; do not add water to a dry sabzi."],[["Brinjal for fry","salt slices, rest 10 min, pat dry, then cook; absorbs less oil"],["Cabbage or cucumber","salt, rest 10 min, squeeze out water before paratha or raita"],["Bhindi, tindora","salt at the end, uncovered"],["Cucumber salad","salt and lemon only at the table"]]],"veg-12":[["Cut vegetables with more surface (florets, small cubes) so spice sticks.","Bloom the spices in hot oil first for 30 seconds.","Add the vegetable while the pan is hot; stir to coat.","Cover with a lid for 5 minutes so steam carries flavour inside, then uncover to dry.","Finish with a pinch of garam masala or amchur after switching off."],[["Gobi","florets 3 cm, spices 30 sec in oil, then cook 10 min"],["Baingan bharta","roast whole, mash, then cook with onion-tomato masala 10 min"],["Potato","cut 1.5 cm, add turmeric and chilli powder before any water goes in"],["Whole spices","cumin 15 sec, mustard until it pops, in hot oil first"]]],"veg-13":[["Use a heavy-bottomed pan or kadhai so heat spreads evenly.","Keep heat at medium after the first 1–2 minutes.","Stir every 1–2 minutes, scraping the bottom.","Add 2 tbsp water as soon as it sticks, then keep scraping.","Add powdered spices after the vegetable has begun to soften, so they do not scorch."],[["Aloo sabzi","medium heat, stir every 2 min, 2 tbsp water at the first sticking"],["Bhindi fry","wide pan, medium-high, stir gently; if it sticks, lower the heat"],["Onion masala","medium-low, stir every minute, splash of water if browning too fast"],["Dry gobi","lid on for 5 min, then lid off, stir every minute"]]]};
+const how = (slug) => HOW[slug] ? `<h2>How to achieve it</h2>
+<ol class="how">${HOW[slug][0].map(x => `<li>${x}</li>`).join('')}</ol>
+<ul class="how-ex">${HOW[slug][1].map(([a, b]) => `<li><strong>${a}</strong> — ${b}</li>`).join('')}</ul>` : '';
 export default {
   id: 'ch4', n: '4', name: 'Vegetables', emoji: '🥕', blurb: 'Every one has a personality',
   label: 'Chapter 4 · Vegetables', accent: 'veg',
@@ -14,6 +19,7 @@ export default {
 <text x="445" y="190" text-anchor="middle" font-size="14" fill="var(--ink)">Dry: surface browns</text></svg><figcaption>Surface water must leave before browning starts.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Cells hold water. Cutting and heat break them open.</li><li>Water turns to steam and escapes.</li><li>While water is evaporating, the surface stays cooler.</li><li>As it dries, the surface gets hotter and browns.</li></ul>
+${how('veg-1')}
 <h2>How to spot it</h2>
 <ul><li>Liquid and steam in the pan; soft sizzle.</li><li>Later: less steam, sharper frying sound, drier pieces.</li></ul>
 <h2>Avoid</h2>
@@ -30,6 +36,7 @@ export default {
 <text x="300" y="40" text-anchor="middle" font-size="14" fill="var(--ink-soft)">more time and heat</text></svg><figcaption>Cooking is a slope, not an on/off switch.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>A raw vegetable is millions of firm cells packed together.</li><li>Heat softens the material gluing them and loosens their firmness.</li><li>Boiling keeps moisture high: soft all through.</li><li>Roasting dries the outside: browned outside, soft inside.</li></ul>
+${how('veg-2')}
 <h2>How to spot it</h2>
 <ul><li>Press or pierce with a fork. Hard resistance means more time.</li><li>Falls apart at a touch: fine for mash, too far for dry sabzi.</li></ul>
 <h2>Avoid</h2>
@@ -40,13 +47,10 @@ export default {
     { slug: 'veg-3', num: '4.3', title: 'Why Cut Size Changes Cooking',
       sub: 'Smaller pieces cook faster.',
       body: `<p class="key">Heat enters from outside, so small pieces reach their centre sooner. Cutting is a cooking tool.</p>
-<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="Large and small pieces with heat distance to centre">
-<rect x="60" y="40" width="200" height="120" fill="var(--warm)" stroke="var(--ink)"/><line x1="60" y1="100" x2="160" y2="100" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="100" r="5" fill="var(--hot)"/>
-<text x="160" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">Large: long way in</text>
-<rect x="380" y="70" width="80" height="60" fill="var(--warm)" stroke="var(--ink)"/><line x1="380" y1="100" x2="420" y2="100" stroke="var(--ink)" stroke-width="3"/><circle cx="420" cy="100" r="5" fill="var(--hot)"/>
-<text x="420" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">Small: short way in</text></svg><figcaption>Shorter distance to the centre means faster cooking.</figcaption></figure>
+${gallery("Large, medium and small cuts with cooking time", "Smaller pieces: shorter way to the centre, faster cooking.", [["dlarge","Large 3 cm","20–25 min"],["dmed","Medium 2 cm","12–15 min"],["dsmall","Small 1 cm","8–10 min"],["mince","Minced","2–3 min"]])}
 <h2>What's happening</h2>
 <ul><li>Small pieces: centre is close to the surface, so they cook fast.</li><li>Small pieces also have more surface for oil, spice and heat.</li><li>So they lose water, brown and soak up flavour faster, and overcook faster.</li></ul>
+${how('veg-3')}
 <h2>How to spot it</h2>
 <ul><li>Big potato chunks: brown outside, hard inside.</li></ul>
 <h2>Avoid</h2>
@@ -57,13 +61,10 @@ export default {
     { slug: 'veg-4', num: '4.4', title: 'Why Some Vegetables Cook Faster',
       sub: 'Structure, starch and density set the speed.',
       body: `<p class="key">Vegetables are built differently, so they cook at different speeds. Adjust size and timing to finish together.</p>
-<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="Cooking time bars for four vegetables">
-<text x="30" y="50" font-size="14" fill="var(--ink)">Potato</text><rect x="120" y="35" width="400" height="20" fill="var(--hot)"/>
-<text x="30" y="95" font-size="14" fill="var(--ink)">Carrot</text><rect x="120" y="80" width="320" height="20" fill="var(--warm)"/>
-<text x="30" y="140" font-size="14" fill="var(--ink)">Peas</text><rect x="120" y="125" width="180" height="20" fill="var(--veg)"/>
-<text x="30" y="185" font-size="14" fill="var(--ink)">Spinach</text><rect x="120" y="170" width="70" height="20" fill="var(--veg)"/></svg><figcaption>Longer bar means longer cooking time (rough guide).</figcaption></figure>
+${gallery("Vegetables from slowest to fastest", "Rough cooking time in a pan, same heat.", [["dlarge","Potato","15–20 min"],["batons","Carrot","8–10 min"],["florets","Cauliflower","8–10 min"],["shred","Spinach","2–3 min"]])}
 <h2>What's happening</h2>
 <ul><li>Dense, starchy vegetables (potato, carrot) heat slowly.</li><li>Thin or tender ones (spinach, peas) heat fast.</li><li>Thickness matters more than weight.</li><li>High water does not mean fast cooking.</li></ul>
+${how('veg-4')}
 <h2>How to spot it</h2>
 <ul><li>Mixed sabzi: potato still firm while peas are mush.</li></ul>
 <h2>Avoid</h2>
@@ -74,12 +75,10 @@ export default {
     { slug: 'veg-5', num: '4.5', title: 'Why Greens Lose Their Colour',
       sub: 'Long heat and acid dull chlorophyll.',
       body: `<p class="key">Green vegetables get their colour from chlorophyll. Long cooking and acid turn it dull olive.</p>
-<figure class="fig"><svg viewBox="0 0 600 160" role="img" aria-label="Bright green to olive with cooking time">
-<circle cx="110" cy="75" r="40" fill="var(--veg)"/><circle cx="300" cy="75" r="40" fill="var(--warm)"/><circle cx="490" cy="75" r="40" fill="var(--char)"/>
-<line x1="155" y1="75" x2="250" y2="75" stroke="var(--ink)" stroke-width="2"/><line x1="345" y1="75" x2="440" y2="75" stroke="var(--ink)" stroke-width="2"/>
-<text x="110" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">Fresh</text><text x="300" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">Short cook</text><text x="490" y="145" text-anchor="middle" font-size="14" fill="var(--ink)">Long + acid</text></svg><figcaption>Colour fades as time and acid increase.</figcaption></figure>
+${gallery("Greens and how long to cook them", "Cook greens briefly and add acid last.", [["methi","Methi","3–4 min"],["shred","Spinach","2–3 min"],["florets","Broccoli","blanch 2 min"],["curry","Curry leaf","in tadka 30 sec"]])}
 <h2>What's happening</h2>
 <ul><li>Chlorophyll gives spinach, peas, beans and coriander their green.</li><li>Long heat changes it into olive-brown compounds.</li><li>Acid (tomato, lemon, tamarind) speeds this up.</li><li>Long boiling also moves colour into the water.</li></ul>
+${how('veg-5')}
 <h2>How to spot it</h2>
 <ul><li>Bright green, firm and fresh-smelling means just done.</li><li>Dull, soft and flat-smelling means overcooked.</li></ul>
 <h2>Avoid</h2>
@@ -95,6 +94,7 @@ export default {
 <text x="70" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Raw</text><text x="185" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Soft</text><text x="300" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Golden</text><text x="415" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Brown</text><text x="530" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Burnt</text></svg><figcaption>Sharp, mild, sweet, rich, bitter.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Cutting makes sulfur compounds: sharp taste, strong smell, tears.</li><li>Heat softens it and water leaves.</li><li>Sugars concentrate and sulfur breaks down: it tastes sweeter.</li><li>Once dry enough, Maillard browning and caramelisation add deep flavour.</li></ul>
+${how('veg-6')}
 <h2>How to spot it</h2>
 <ul><li>Translucent and soft: mild. Golden: sweet. Deep brown: rich.</li></ul>
 <h2>Avoid</h2>
@@ -111,6 +111,7 @@ export default {
 <h2>What's happening</h2>
 <ul><li>Heat and water make starch swell: potato turns soft and fluffy.</li><li>Boiling softens without browning.</li><li>Frying: surface water leaves, so the outside crisps and browns while the inside stays soft.</li><li>Too long and cells break down: mush.</li></ul>
 <table><thead><tr><th></th><th>Onion</th><th>Potato</th></tr></thead><tbody><tr><td>Key factor</td><td>Sulfur and sugars</td><td>Starch and water</td></tr><tr><td>Overcooked</td><td>Very soft</td><td>Mushy</td></tr></tbody></table>
+${how('veg-7')}
 <h2>Avoid</h2>
 <ul><li>Over-boiling potatoes for dry aloo sabzi. Stop when tender but holding shape.</li></ul>
 <div class="try"><strong>Try it</strong><p>Boil one potato piece and pan-fry another in oil. Compare moisture and browning.</p></div>
@@ -124,6 +125,7 @@ export default {
 <text x="80" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Firm</text><text x="240" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Collapsed</text><text x="380" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Thick</text><text x="520" y="135" text-anchor="middle" font-size="13" fill="var(--ink)">Oil separates</text></svg><figcaption>Cooking removes water and concentrates flavour.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Tomato: lots of water, acids (citric, malic), sugar, pectin.</li><li>Heat weakens cells and it collapses into sauce.</li><li>Onion gives sweetness, tomato acidity, oil richness, spices aroma.</li><li>As water evaporates, the mixture thickens and oil shows at the edges.</li></ul>
+${how('veg-8')}
 <h2>How to spot it</h2>
 <ul><li>"Oil separates" is a sign of lost moisture, not a guarantee of doneness.</li></ul>
 <h2>Avoid</h2>
@@ -140,6 +142,7 @@ export default {
 <text x="150" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">Raw</text><text x="450" y="205" text-anchor="middle" font-size="14" fill="var(--ink)">Cooked</text></svg><figcaption>A big pile becomes a small portion.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>A fresh leaf stays stiff from water pressure inside its cells (turgor).</li><li>Heat releases the water, pressure drops, leaf wilts and shrinks.</li><li>Much of the volume was water and air.</li><li>Long cooking dulls the chlorophyll colour.</li></ul>
+${how('veg-9')}
 <h2>How to spot it</h2>
 <ul><li>Wilted and bright: done. Watery pan: too much water or too long.</li></ul>
 <h2>Avoid</h2>
@@ -156,6 +159,7 @@ export default {
 <text x="300" y="150" text-anchor="middle" font-size="14" fill="var(--ink-soft)">water, steam, oil, pressure, acid</text></svg><figcaption>Four dials you control.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Heat changes pectin, cell links weaken, vegetable softens.</li><li>Overcooking keeps breaking it down: firm, tender, soft, mushy.</li><li>Acid (tomato, tamarind, lemon, amchur) can keep vegetables firmer. Add late if you want them very soft.</li><li>Pressure cooking is hotter than boiling: much faster, easy to overdo.</li></ul>
+${how('veg-10')}
 <h2>How to spot it</h2>
 <ul><li>Press a piece: hard, firm, tender or collapsing.</li></ul>
 <h2>Avoid</h2>
@@ -172,6 +176,7 @@ export default {
 <text x="300" y="185" text-anchor="middle" font-size="14" fill="var(--ink)">Salt on top, water drawn out</text><text x="190" y="55" text-anchor="end" font-size="14" fill="var(--ink)">salt</text></svg><figcaption>Water moves toward the salty surface.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Salt outside the cells draws water out. Cucumber turns soft and wet.</li><li>Salt also makes sweetness and acidity (like tomato) stand out.</li><li>Salt during cooking seasons the vegetable as it cooks (aloo sabzi).</li><li>For crisp fried vegetables, early salt wets the surface.</li></ul>
+${how('veg-11')}
 <h2>How to spot it</h2>
 <ul><li>A puddle forming under salted vegetables.</li></ul>
 <h2>Avoid</h2>
@@ -188,6 +193,7 @@ export default {
 <line x1="185" y1="55" x2="215" y2="75" stroke="var(--ink)"/><text x="180" y="50" text-anchor="end" font-size="14" fill="var(--ink)">oil + spice coat</text></svg><figcaption>Most of the masala sits on the outside.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Spice with oil or water clings to the vegetable surface.</li><li>Many spice aromas dissolve in oil, so oil carries and spreads flavour.</li><li>Potato's starchy, slightly rough surface holds masala well.</li><li>Less water gives a more concentrated coating.</li><li>Bhindi releases slippery mucilage when cut. Cook it dry, with little water, to reduce it.</li></ul>
+${how('veg-12')}
 <h2>Avoid</h2>
 <ul><li>Adding more spice to fix a bland dish. Control water, oil and heat first.</li><li>Drowning bhindi in liquid. Use space and dry heat.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook potato with spices three ways: lots of water, little water, oil until the surface dries. Compare the coating.</p></div>
@@ -203,6 +209,7 @@ export default {
 <text x="310" y="195" text-anchor="middle" font-size="13" fill="var(--ink-soft)">time</text></svg><figcaption>Temperature rises sharply after the water is gone.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Heat goes into evaporating water, so the surface stays near boiling.</li><li>When water is gone, heat raises the surface temperature quickly.</li><li>Brown goes to dark brown to black in a short time, especially in hot oil.</li><li>Stirring moves pieces around and spreads heat. Too much stops browning; too little burns spots.</li></ul>
+${how('veg-13')}
 <h2>How to spot it</h2>
 <ul><li>Sizzle changes to a sharper, drier frying sound: watch closely now.</li></ul>
 <h2>Avoid</h2>

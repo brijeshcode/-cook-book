@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recap &amp; Practice · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/features.css">
+<link rel="manifest" href="../assets/../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#B4603A">
+<script defer src="../assets/features.js"></script>
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="paste-8.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12B · Masala Pastes &amp; Storage</span>Recap &amp; Practice</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12B.8</span>
+      <div class="eyebrow">🫙 Chapter 12B · Masala Pastes &amp; Storage</div>
+      <h1>Recap &amp; Practice</h1>
+      <p class="lede">Storage times at a glance.</p>
+    </header>
+    <div class="prose">
+<p class="key">Wet things go cold or frozen. Dry things stay dry and dark. Oil and salt buy time.</p>
+<div class="tbl"><table><thead><tr><th>Item</th><th>Counter</th><th>Fridge</th><th>Freezer</th></tr></thead><tbody><tr><td>Ginger-garlic paste</td><td>under 4 h</td><td>1–2 weeks (salt + oil)</td><td>2–3 months</td></tr><tr><td>Green chutney</td><td>under 2 h</td><td>3–4 days</td><td>1 month</td></tr><tr><td>Onion-tomato base</td><td>under 2 h</td><td>4–5 days</td><td>3 months</td></tr><tr><td>Coconut paste</td><td>6–8 h</td><td>2 days</td><td>2 months</td></tr><tr><td>Garam / chaat masala</td><td>3–6 months</td><td>not needed</td><td>not needed</td></tr><tr><td>Sambar powder</td><td>2–3 months</td><td>not needed</td><td>optional</td></tr></tbody></table></div>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Time and temperature decide shelf life.</li><li>Salt, oil and acid extend it.</li><li>Dry grinding keeps longest, wet grinding tastes freshest.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Plan one prep hour per week: paste, base, chutney.</li><li>Cool fast, portion, label.</li><li>Freeze what you will not use in 3 days.</li><li>Roast and grind masala powders once a month in small batches.</li></ol>
+<ul class="how-ex"><li><strong>Sunday prep</strong> — ginger-garlic, onion-tomato base, one chutney</li><li><strong>Monthly</strong> — garam masala, sambar powder</li><li><strong>Daily</strong> — tadka fresh; everything else from the jars</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>Everything labelled and smelling fresh.</li><li>Freezer has portions, not blocks.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>Making big batches of wet paste with no freezer plan.</li><li>Keeping stale spices out of guilt.</li></ul>
+<div class="try"><strong>Try it</strong><p>Spend 60 minutes this weekend making ginger-garlic cubes, a 500 g onion-tomato base and one chutney. Cook three dinners from them.</p></div>
+<p class="remember">Cold for wet, dry for powder, label everything.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="paste-7.html"><span class="dir">← Previous</span><span class="ttl">Avoiding Mould and Off-Flavours</span></a>
+    <a class="next" href="flavour-1.html"><span class="dir">Next →</span><span class="ttl">Taste Dimensions</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>

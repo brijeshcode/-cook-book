@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foaming and a Blocked Vent · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/features.css">
+<link rel="manifest" href="../assets/../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#B4603A">
+<script defer src="../assets/features.js"></script>
+</head>
+<body data-accent="water">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="pressure-5.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 8B · Pressure Cooker</span>Foaming and a Blocked Vent</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">8B.5</span>
+      <div class="eyebrow">♨️ Chapter 8B · Pressure Cooker</div>
+      <h1>Foaming and a Blocked Vent</h1>
+      <p class="lede">The most common cooker accident is dal spraying out of the whistle.</p>
+    </header>
+    <div class="prose">
+<p class="key">Dals and beans release saponins and starch that make foam. Foam can clog the vent, spray out, and block the safety valve. The fix is simple: skim, add a drop of oil, fill less.</p>
+
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Proteins and saponins in pulses stabilise bubbles. As they heat, foam rises to fill the cooker.</li><li>Foam rising into the vent can block the weight and make dal spray out.</li><li>A blocked vent traps pressure. The cooker has a safety valve, but depending on it is a risk.</li><li>Oil or ghee breaks the surface tension of foam and keeps it down.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Wash and rinse pulses 2–3 times until the water is clear.</li><li>Fill the cooker no more than half full with dal or beans plus water.</li><li>Skim foam off with a spoon as soon as the water boils, before closing the lid, if you can.</li><li>Add 1 tsp oil or ghee with the dal.</li><li>After cooking, clean the vent and weight with a pin and running water.</li></ol>
+<ul class="how-ex"><li><strong>Toor dal</strong> — rinse well, skim foam, add oil, fill to under half</li><li><strong>Chana, rajma</strong> — discard soak water, rinse, then cook</li><li><strong>Urad dal</strong> — foams a lot; use a larger cooker or lower fill</li><li><strong>Rice</strong> — rinse until water is nearly clear to reduce starch foam</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>Foam or spluttering from the weight: lower the flame now and wait.</li><li>A blocked vent: no steam from the weight, but the lid is bulging or hot to touch.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>Opening the cooker to let pressure out when it is blocked.</li><li>Piercing the safety valve.</li><li>Using high flame and leaving dal alone.</li></ul>
+<div class="try"><strong>Try it</strong><p>Cook dal with and without a few drops of oil. See which rises higher before the first whistle.</p></div>
+<p class="remember">Rinse, skim, oil, half-full, clear the vent after every use.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="pressure-4.html"><span class="dir">← Previous</span><span class="ttl">Natural vs. Quick Release</span></a>
+    <a class="next" href="pressure-6.html"><span class="dir">Next →</span><span class="ttl">Layering, Pot-in-Pot and Cooking on Low</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>

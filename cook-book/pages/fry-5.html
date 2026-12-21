@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draining and Keeping Fried Food Crisp · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/features.css">
+<link rel="manifest" href="../assets/../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#B4603A">
+<script defer src="../assets/features.js"></script>
+</head>
+<body data-accent="oil">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="fry-5.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 3B · Frying &amp; Oils</span>Draining and Keeping Fried Food Crisp</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">3B.5</span>
+      <div class="eyebrow">🍳 Chapter 3B · Frying &amp; Oils</div>
+      <h1>Draining and Keeping Fried Food Crisp</h1>
+      <p class="lede">Crispness is lost in the first minute after frying.</p>
+    </header>
+    <div class="prose">
+<p class="key">Hot fried food releases steam. Trapped under a plate or kitchen paper, that steam softens the crust. Let air reach every side.</p>
+
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Fried crust is dry and brittle. Steam from the interior makes it damp.</li><li>A thin film of oil coats the surface. Draining pulls off the excess so it does not soak back in as the food cools.</li><li>Salt draws moisture to the surface, so salt right away after draining, not before frying.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Lift food with a slotted spoon and let oil drip for 5 seconds.</li><li>Place it on a wire rack or a sieve over a plate, or a layer of kitchen paper.</li><li>Move to a rack if paper gets damp; do not pile.</li><li>Sprinkle chaat masala or salt right away while still hot.</li><li>Keep in a warm oven (100°C) uncovered or serve at once.</li></ol>
+<ul class="how-ex"><li><strong>Pakora</strong> — wire rack, uncovered; re-crisp in a hot pan or oven for 5 min</li><li><strong>Puri</strong> — stand on edge in a colander; cover only with a loose cloth</li><li><strong>Papad</strong> — cool fully on a plate, then store airtight</li><li><strong>Namkeen / mathri</strong> — cool completely before closing the tin</li><li><strong>Samosa</strong> — rack, serve within 20 minutes</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>Crisp food makes a snap or a crackle when broken.</li><li>Soggy food bends and feels oily on the fingers.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>Piling hot food in a covered box.</li><li>Storing before it has cooled completely.</li><li>Dumping food on a flat plate. Steam collects underneath.</li></ul>
+<div class="try"><strong>Try it</strong><p>Fry two batches of pakoras: drain one on a rack, one on a plate under a lid. Compare after 10 minutes.</p></div>
+<p class="remember">Air around, lid off, salt on while hot.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="fry-4.html"><span class="dir">← Previous</span><span class="ttl">Batches and Oil Recovery</span></a>
+    <a class="next" href="fry-6.html"><span class="dir">Next →</span><span class="ttl">Reusing Oil Safely</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>

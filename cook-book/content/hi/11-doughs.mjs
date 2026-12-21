@@ -12,6 +12,9 @@ export default {
 </svg><figcaption>आटा अपना आकार रखता है; घोल बहता है।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>आटा: कम पानी, बेला या ढाला जा सकता है।</li><li>घोल: ज़्यादा पानी, उसे उड़ेला, फैलाया या डाला जाता है।</li><li>रोटी और पूरी आटे से बनती हैं; चीला, डोसा और पकोड़े घोल से।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>पहले आटा तौलें, फिर पानी थोड़ा-थोड़ा डालें।</li><li>सख्त आटा: आटे के वज़न का लगभग 45–50% पानी (पूरी, मठरी)।</li><li>नरम आटा: लगभग 60–65% (रोटी, पराठा)।</li><li>गाढ़ा घोल: लगभग 80–90% (पकोड़ा)। बहने वाला घोल: लगभग 130–150% (चीला)।</li><li>जैसे ही बनावट व्यंजन जैसी हो जाए, पानी डालना बंद करें।</li></ol>
+<ul class="how-ex"><li><strong>पूरी</strong> — 100 ग्राम आटा + 45–50 मिली पानी, सख्त और चिकना</li><li><strong>रोटी</strong> — 100 ग्राम आटा + 60–65 मिली पानी, नरम और चिपचिपा नहीं</li><li><strong>पकोड़ा</strong> — 100 ग्राम बेसन + 80–90 मिली पानी, चम्मच पर चढ़ा रहे</li><li><strong>चीला</strong> — 100 ग्राम बेसन + 130–150 मिली पानी, धार बनाकर गिरे</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>आटा: उठाया जा सकता है। घोल: चम्मच से टपकता है।</li></ul>
 <h2>क्या न करें</h2>
@@ -30,6 +33,9 @@ export default {
 </svg><figcaption>ज़्यादा पानी से मिश्रण नरम और ढीला होता है।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>मिलाते समय स्टार्च और प्रोटीन पानी सोखते हैं।</li><li>अलग आटे अलग मात्रा सोखते हैं: गेहूँ का आटा मैदे से ज़्यादा पानी लेता है।</li><li>नम मौसम और पुराने आटे में पानी की ज़रूरत बदल जाती है।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>जितना पानी लगने की उम्मीद है, पहले उसका लगभग 3/4 डालें।</li><li>हाथ से तब तक मिलाएँ जब तक सूखा आटा न बचे।</li><li>बाकी पानी चम्मच-चम्मच डालें और दबाते-मोड़ते जाएँ।</li><li>गेहूँ का आटा मैदे से ज़्यादा पानी लेता है: लगभग 60–65%, मैदा 50–55%।</li><li>नमी वाले मौसम या पुराने आटे में थोड़ा कम पानी लें; सूखे मौसम में थोड़ा ज़्यादा।</li><li>10 मिनट रखें, फिर देखें और सिर्फ़ एक चम्मच पानी या आटा ठीक करें।</li></ol>
+<ul class="how-ex"><li><strong>नरम रोटी का आटा</strong> — 100 ग्राम आटा + 60–65 मिली पानी</li><li><strong>पराठे का आटा</strong> — 100 ग्राम आटा + 55–60 मिली पानी + 1 छोटा चम्मच तेल</li><li><strong>पूरी का आटा</strong> — 100 ग्राम आटा + 45–50 मिली पानी + 1 छोटा चम्मच तेल</li><li><strong>भटूरे का आटा</strong> — 100 ग्राम मैदा + 50–55 मिली दही और पानी मिलाकर</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>नरम पर चिपचिपा नहीं आटा मतलब पानी सही है।</li></ul>
 <h2>क्या न करें</h2>
@@ -47,6 +53,9 @@ export default {
 </svg><figcaption>गूँधने से ग्लूटेन जुड़ता है; ग्लूटेन-फ्री आटों में नहीं।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>गीला करके मेहनत करने पर गेहूँ के प्रोटीन लचीली डोरियों में जुड़ जाते हैं।</li><li>रोटी और पूरी के आटे को लचीलेपन के लिए गूँधना पड़ता है।</li><li>पकोड़े या चीले के घोल को हल्का मिलाएँ, वरना वह चबड़ा हो जाता है।</li><li>बेसन, चावल और बाजरे के आटे में यह ग्लूटेन का जाल नहीं होता और वे अलग व्यवहार करते हैं।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>गेहूँ का आटा: हथेली के निचले हिस्से से दबाते, मोड़ते और घुमाते हुए 5–8 मिनट गूँधें।</li><li>जब आटा चिकना हो और दबाने पर धीरे से वापस उठे, तब रुकें।</li><li>सख्त आटे (पूरी, मठरी) में पानी कम होता है, इसलिए 8–10 मिनट गूँधें।</li><li>घोल: सूखा आटा खत्म होने के बाद सिर्फ़ 20–30 सेकंड मिलाएँ।</li><li>ग्लूटेन-रहित आटे (बेसन, ज्वार, बाजरा, चावल): गूँधना नहीं; गर्म पानी लें या हाथ से थापें।</li></ol>
+<ul class="how-ex"><li><strong>रोटी का आटा</strong> — 5–8 मिनट गूँधें, 20–30 मिनट रखें</li><li><strong>पूरी का आटा</strong> — सख्त, 8–10 मिनट गूँधें, 20 मिनट रखें</li><li><strong>पकोड़े का घोल</strong> — 1 मिनट फेंटें, ज़्यादा नहीं</li><li><strong>ज्वार या बाजरे की रोटी</strong> — गर्म पानी से गूँधें, गीले कपड़े पर थापें</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>अच्छा गुँधा आटा चिकना होता है और उँगली से दबाने पर वापस उभर आता है।</li></ul>
 <h2>क्या न करें</h2>
@@ -57,14 +66,16 @@ export default {
     { slug: 'dough-4', num: '11.4', title: 'आटे को रखना (रेस्ट)',
       sub: 'रखने से पानी फैल जाता है और ग्लूटेन ढीला पड़ता है।',
       body: `<p class="key">आटा कुछ देर रखने से पानी बराबर फैलता है और ग्लूटेन ढीला पड़ता है, जिससे आटा नरम होता है और आसानी से बेला जाता है।</p>
-<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="आराम से पहले और बाद का आटा">
-<path d="M70 110 Q130 50 190 110 Q130 140 70 110 Z" fill="var(--warm)"/><text x="130" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">अभी गूँधा: कसा हुआ</text>
-<text x="300" y="115" text-anchor="middle" font-size="14" fill="var(--ink)">20–30 मिनट रखें</text>
-<ellipse cx="460" cy="110" rx="75" ry="38" fill="var(--warm)"/><text x="460" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">रखा हुआ: ढीला</text>
-<rect x="395" y="60" width="130" height="8" fill="var(--card)" stroke="var(--line)"/><text x="460" y="52" text-anchor="middle" font-size="12" fill="var(--ink)">ढकें</text>
+<figure class="fig"><svg viewBox="0 0 600 220" role="img" aria-label="undefined to undefined">
+<ellipse cx="130" cy="100" rx="62" ry="40" fill="var(--warm)" stroke="var(--ink)"/><path d="M85 85 l12 12 l12 -12 l12 12 l12 -12 l12 12 l12 -12 M85 110 l12 -10 l12 10 l12 -10 l12 10 l12 -10 l12 10" fill="none" stroke="var(--spice)" stroke-width="2"/><text x="130" y="165" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text><text x="130" y="185" text-anchor="middle" font-size="13" fill="var(--ink)" opacity=".7">undefined</text>
+<text x="300" y="95" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text><line x1="235" y1="108" x2="365" y2="108" stroke="var(--ink)" stroke-width="2"/><polygon points="365,102 379,108 365,114" fill="var(--ink)"/>
+<ellipse cx="470" cy="108" rx="82" ry="34" fill="var(--warm)" stroke="var(--ink)"/><path d="M410 100 q15 -10 30 0 t30 0 t30 0 M410 118 q15 -10 30 0 t30 0 t30 0" fill="none" stroke="var(--veg)" stroke-width="2"/><path d="M395 90 Q470 40 545 90 L545 100 L395 100 Z" fill="var(--cool)" opacity=".5" stroke="var(--ink)"/><text x="470" y="60" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text><text x="470" y="165" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text><text x="470" y="185" text-anchor="middle" font-size="13" fill="var(--ink)" opacity=".7">undefined</text>
 </svg><figcaption>ढका हुआ, रखा आटा ढीला और नरम होता है।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>पानी आटे में फैलकर उसे पूरी तरह नरम कर देता है।</li><li>कसी हुई ग्लूटेन की डोरियाँ ढीली पड़ती हैं।</li><li>ढकने से ऊपर सूखी पपड़ी नहीं बनती।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>गूँधने के बाद आटे की चिकनी लोई बनाएँ।</li><li>ढक्कन, गीले कपड़े से या ऊपर तेल लगाकर ढकें ताकि पपड़ी न पड़े।</li><li>कमरे के तापमान पर रखें: रोटी के लिए 20–30 मिनट, पराठा और पूरी के लिए 30–60 मिनट।</li><li>मैदे के आटे (भटूरा, नान) को 1–2 घंटे, हल्का फूलने तक रखें।</li><li>समय कम हो तो गुनगुने पानी से गूँधें और 10 मिनट रखें।</li><li>बेलने से पहले 30 सेकंड हल्का मसल लें।</li></ol>
+<ul class="how-ex"><li><strong>रोटी</strong> — 20–30 मिनट ढककर रखें</li><li><strong>पराठा</strong> — 30 मिनट, ऊपर तेल लगाकर</li><li><strong>पूरी</strong> — सख्त आटा, 20–30 मिनट</li><li><strong>भटूरा</strong> — दही वाला आटा, गर्म जगह में 2 घंटे</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>रखा हुआ आटा खिंचता है और ज़ोर से वापस नहीं सिकुड़ता।</li></ul>
 <h2>क्या न करें</h2>
@@ -75,12 +86,22 @@ export default {
     { slug: 'dough-5', num: '11.5', title: 'बेलना और आकार देना',
       sub: 'बराबर मोटाई से बराबर पकती है।',
       body: `<p class="key">बराबर मोटाई से खाना बराबर पकता है। पतले हिस्से सूख या जल जाते हैं; मोटे हिस्से कच्चे रह जाते हैं।</p>
-<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="ऊबड़-खाबड़ बनाम बराबर मोटाई">
-<path d="M40 120 L120 120 L120 90 L180 90 L180 130 L240 130" stroke="var(--spice)" stroke-width="5" fill="none"/><text x="140" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">ऊबड़-खाबड़: जले और कच्ची</text>
-<line x1="340" y1="110" x2="560" y2="110" stroke="var(--veg)" stroke-width="5"/><text x="450" y="170" text-anchor="middle" font-size="14" fill="var(--ink)">बराबर: अच्छी पकी</text>
+<figure class="fig"><svg viewBox="0 0 600 260" role="img" aria-label="undefined and roti puffing">
+<circle cx="70" cy="70" r="38" fill="var(--warm)" stroke="var(--ink)"/><path d="M50 70 h40 M55 58 h30 M55 82 h30" stroke="var(--hot)" stroke-width="2"/><text x="70" y="128" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text>
+<polygon points="122,64 136,70 122,76" fill="var(--ink)"/><path d="M180 70 a38 38 0 0 1 76 0 z" fill="var(--warm)" stroke="var(--ink)"/><text x="218" y="128" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text>
+<polygon points="270,64 284,70 270,76" fill="var(--ink)"/><path d="M330 100 L368 32 L406 100 z" fill="var(--warm)" stroke="var(--ink)"/><path d="M345 90 L368 52 L391 90" fill="none" stroke="var(--hot)" stroke-width="2"/><text x="368" y="128" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text>
+<polygon points="420,64 434,70 420,76" fill="var(--ink)"/><circle cx="500" cy="70" r="38" fill="var(--warm)" stroke="var(--ink)"/><circle cx="488" cy="62" r="5" fill="var(--spice)"/><circle cx="512" cy="80" r="5" fill="var(--spice)"/><circle cx="505" cy="55" r="4" fill="var(--spice)"/><text x="500" y="128" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text>
+<line x1="20" y1="148" x2="580" y2="148" stroke="var(--line)"/>
+<rect x="40" y="215" width="200" height="8" rx="3" fill="var(--char)"/><rect x="60" y="205" width="160" height="10" rx="4" fill="var(--warm)" stroke="var(--ink)"/><text x="140" y="245" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text>
+<polygon points="262,199 276,205 262,211" fill="var(--ink)"/>
+<rect x="320" y="215" width="240" height="8" rx="3" fill="var(--char)"/><path d="M335 212 Q440 150 545 212 Z" fill="var(--warm)" stroke="var(--ink)"/><path d="M350 208 Q440 168 530 208" fill="none" stroke="var(--hot)" stroke-width="2"/>
+<path d="M400 195 q-6 -14 0 -26 M440 192 q-6 -14 0 -26 M480 195 q-6 -14 0 -26" fill="none" stroke="var(--cool)" stroke-width="3"/><text x="440" y="243" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text><text x="580" y="165" text-anchor="middle" font-size="13" fill="var(--ink)" ></text>
 </svg><figcaption>बराबर मोटाई से बराबर नतीजा मिलता है।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>पतले हिस्सों का पानी जल्दी उड़ता है और वे सूखे या जले हो जाते हैं।</li><li>मोटे हिस्सों को ज़्यादा समय चाहिए, इसलिए बीच में कच्चापन रहता है।</li><li>एक-सा दबाव और आटे को घुमाते रहने से रोटी गोल और बराबर बनती है।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>आटे की बराबर लोइयाँ बनाएँ: रोटी के लिए लगभग 35–40 ग्राम, पूरी के लिए 25 ग्राम।</li><li>हल्का सूखा आटा लगाएँ, दबाकर चपटा करें, फिर बीच से बाहर की ओर बेलें।</li><li>हर एक-दो बेलन के बाद चौथाई चक्कर घुमाएँ ताकि गोल बने।</li><li>रोटी: लगभग 15 सेमी चौड़ी, 1.5 मिमी मोटी। पूरी: 10 सेमी, लगभग 2 मिमी मोटी।</li><li>रोटी लगभग 200°C के तवे पर: 30 सेकंड, पलटें, 30 सेकंड, फिर सीधी आँच पर या कपड़े से दबाकर फुलाएँ।</li><li>लच्छा पराठा: गोल बेलें, घी लगाएँ, आधा मोड़ें, घी लगाएँ, फिर तिकोना मोड़कर 3–4 मिमी मोटा बेलें।</li><li>पराठा मध्यम-तेज़ तवे पर प्रति ओर 1 मिनट सेकें, हर ओर 1 छोटा चम्मच घी लगाएँ।</li></ol>
+<ul class="how-ex"><li><strong>फुलका</strong> — पतला और बराबर, तवा 200°C, फिर सीधी आँच पर फुलाएँ</li><li><strong>लच्छा पराठा</strong> — घी, मोड़, बेलना, तवे पर प्रति ओर 1 मिनट</li><li><strong>पूरी</strong> — 2 मिमी मोटी, तेल 180–190°C, तेल में दबाकर फुलाएँ</li><li><strong>तवा नान</strong> — 10 मिमी अंडाकार, एक ओर पानी लगाएँ, गर्म तवे पर चिपकाएँ, आँच पर पलटें</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>बराबर बेली रोटी पूरी फूलती है।</li></ul>
 <h2>क्या न करें</h2>
@@ -97,6 +118,9 @@ export default {
 </svg><figcaption>गाढ़ा घोल चिपकता है; पतला घोल बह जाता है।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>गाढ़ा घोल चिपककर मोटी परत बनाता है, जैसे पकोड़े में।</li><li>पतला घोल तवे पर फैलता है, जैसे चीले या डोसे में।</li><li>आटा पानी सोखने में समय लेता है, इसलिए घोल रखने पर गाढ़ा हो जाता है।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>आटा और पानी मिलाकर बिना गाँठ का चिकना घोल बनाएँ। अच्छे से फेंटें।</li><li>घोल को 10 मिनट रखें ताकि आटा पानी सोख ले।</li><li>जाँच: चम्मच उठाएँ। पकोड़े का घोल मोटी परत चढ़ाता है। चीले का घोल पतली धार में गिरता है।</li><li>एक बार में सिर्फ़ 1 बड़ा चम्मच पानी या आटा बदलें।</li><li>डोसे का घोल पतली मलाई जैसा बहे; डालने से पहले तवा लगभग 180–200°C हो।</li></ol>
+<ul class="how-ex"><li><strong>पकोड़ा</strong> — 100 ग्राम बेसन + 80–90 मिली पानी, 10 मिनट रखें, तलने से पहले चुटकी सोडा</li><li><strong>चीला</strong> — 100 ग्राम बेसन + 130–150 मिली पानी, मध्यम तवा</li><li><strong>डोसा</strong> — ख़मीर वाला घोल, बहने वाली मलाई जितना पतला, बीच से फैलाएँ</li><li><strong>कढ़ी का घोल</strong> — 100 ग्राम बेसन + 400 मिली दही-पानी, बहुत पतला</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>चम्मच उठाएँ: पकोड़े का घोल चम्मच पर चढ़ना चाहिए; डोसे का घोल धार बनाकर गिरना चाहिए।</li></ul>
 <h2>क्या न करें</h2>
@@ -107,12 +131,21 @@ export default {
     { slug: 'dough-7', num: '11.7', title: 'परत और कुरकुरापन',
       sub: 'कुरकुरापन सूखी, जमी हुई बाहरी परत से आता है।',
       body: `<p class="key">सतह की नमी उड़ने और परत जमने पर कुरकुरी परत बनती है।</p>
-<figure class="fig"><svg viewBox="0 0 600 200" role="img" aria-label="तलने का तापमान और निथारना">
-<rect x="50" y="90" width="200" height="60" rx="8" fill="var(--warm)"/><circle cx="110" cy="115" r="14" fill="var(--hot)"/><circle cx="170" cy="115" r="14" fill="var(--hot)"/><text x="150" y="175" text-anchor="middle" font-size="14" fill="var(--ink)">गर्म तेल: परत जमती है</text>
-<line x1="360" y1="110" x2="560" y2="110" stroke="var(--ink)" stroke-width="2"/><line x1="360" y1="130" x2="560" y2="130" stroke="var(--ink)" stroke-width="2"/><circle cx="440" cy="98" r="12" fill="var(--hot)"/><circle cx="490" cy="98" r="12" fill="var(--hot)"/><text x="460" y="165" text-anchor="middle" font-size="14" fill="var(--ink)">जाली पर निथारें</text>
+<figure class="fig"><svg viewBox="0 0 600 240" role="img" aria-label="undefined">
+<path d="M40 70 L200 70 L185 175 L55 175 Z" fill="var(--char)" opacity=".85"/><path d="M48 105 L192 105 L185 175 L55 175 Z" fill="var(--hot)" opacity=".7"/><text x="120" y="145" text-anchor="middle" font-size="13" fill="var(--ink)" fill="var(--paper)">undefined</text>
+<circle cx="90" cy="125" r="5" fill="var(--paper)" opacity=".8"/><circle cx="140" cy="118" r="4" fill="var(--paper)" opacity=".8"/><circle cx="115" cy="132" r="6" fill="var(--paper)" opacity=".8"/>
+<ellipse cx="110" cy="102" rx="26" ry="9" fill="var(--warm)" stroke="var(--ink)"/>
+<rect x="250" y="30" width="30" height="160" rx="6" fill="var(--card)" stroke="var(--ink)"/><rect x="260" y="70" width="10" height="120" fill="var(--hot)"/>
+<text x="296" y="62" font-size="13" fill="var(--ink)">undefined</text><text x="296" y="110" font-size="13" fill="var(--ink)">undefined</text><text x="296" y="158" font-size="13" fill="var(--ink)">undefined</text>
+<line x1="280" y1="58" x2="292" y2="58" stroke="var(--ink)"/><line x1="280" y1="106" x2="292" y2="106" stroke="var(--ink)"/><line x1="280" y1="154" x2="292" y2="154" stroke="var(--ink)"/>
+<line x1="450" y1="150" x2="580" y2="150" stroke="var(--ink)" stroke-width="2"/><line x1="450" y1="165" x2="580" y2="165" stroke="var(--ink)" stroke-width="2"/><ellipse cx="500" cy="140" rx="20" ry="9" fill="var(--warm)" stroke="var(--ink)"/><ellipse cx="545" cy="140" rx="20" ry="9" fill="var(--warm)" stroke="var(--ink)"/><text x="515" y="200" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text>
+<text x="120" y="205" text-anchor="middle" font-size="13" fill="var(--ink)" >undefined</text>
 </svg><figcaption>तेल की सही गर्मी और फिर निथारने से परत कुरकुरी रहती है।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>गर्म तेल सतह से पानी निकालकर परत को जमा देता है।</li><li>बहुत गीली परत अंदर भाप बनाकर नरम पड़ जाती है।</li><li>बहुत ठंडा तेल अंदर समा जाता है; बहुत गर्म तेल बाहर से जला देता है।</li><li>थाली में फँसी भाप कुरकुरे खाने को नरम कर देती है।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>खाने को पोंछें या छानें ताकि सतह से पानी न टपके।</li><li>तेल सही तापमान तक गर्म करें। घोल की एक बूँद डालकर जाँचें: वह 2–3 सेकंड में ऊपर आए।</li><li>थोड़े-थोड़े करके तलें ताकि तेल 10–15°C से ज़्यादा ठंडा न हो।</li><li>बुलबुले धीमे और छनछन कम होने पर निकालें; जाली पर निथारें।</li><li>बड़ी चीज़ें कम आँच पर तलें ताकि अंदर पके, बाहर जले नहीं।</li><li>पूरी: सख्त आटा, तेल 180–190°C, तेल में दबाएँ, 3–5 सेकंड में फूलती है, प्रति ओर 30–40 सेकंड तलें।</li><li>कचौरी और मठरी: मोयन डालें (100 ग्राम आटे में 1 बड़ा चम्मच घी या तेल), फिर 150–160°C पर 8–12 मिनट धीरे तलें।</li></ol>
+<ul class="how-ex"><li><strong>पकोड़ा</strong> — तेल 170–180°C, 3–4 मिनट, सुनहरा</li><li><strong>पूरी</strong> — तेल 180–190°C, कुल लगभग 1 मिनट</li><li><strong>कचौरी</strong> — तेल 150–160°C, 10–12 मिनट, बार-बार पलटें</li><li><strong>मठरी</strong> — तेल 150–160°C, 10–12 मिनट, हल्का सुनहरा</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>खाने के चारों ओर लगातार बुलबुले, सुनहरा रंग, और ठंडा होने पर कड़कड़ की आवाज़।</li></ul>
 <h2>क्या न करें</h2>
@@ -131,6 +164,9 @@ export default {
 </svg><figcaption>समस्या और संभावित कारण।</figcaption></figure>
 <h2>क्या हो रहा है</h2>
 <ul><li>चिपचिपा आटा: ज़्यादा पानी या अभी रखा नहीं गया।</li><li>किनारे फटना: आटा बहुत सूखा या बहुत कम देर रखा।</li><li>घोल वाली चीज़ें भारी: कमज़ोर फुलाव, ज़्यादा फेंटना, मोटे टुकड़े या बहुत जल्दी पकाना।</li><li>बेढंगी रोटी: असमान बेलना या तवा बहुत गर्म या ठंडा।</li></ul>
+<h2>कैसे करें</h2>
+<ol class="how"><li>पहले समस्या का नाम लें: चिपचिपा, फटा हुआ, भारी या असमान।</li><li>चिपचिपा आटा: 10 मिनट रखें, फिर एक बार में 1 बड़ा चम्मच सूखा आटा मिलाएँ।</li><li>रोटी फटे तो: हाथ गीले करें, 1 मिनट गूँधें, 15 मिनट रखें।</li><li>रोटी न फूले तो: बराबर बेलें, तवा लगभग 200°C, पहले बुलबुले पर पलटें, कपड़े से दबाएँ।</li><li>सख्त रोटी: ज़्यादा पानी (65% तक), ज़्यादा आराम, जल्दी सेकें, कपड़े में लपेटें।</li><li>पूरी न फूले तो: सख्त आटा, बराबर बेलें, तेल 180–190°C, किनारे फटे न हों।</li><li>तैलीय पूरी या कचौरी: तेल ठंडा है, 180°C तक करें (या आटा बहुत नरम है)।</li></ol>
+<ul class="how-ex"><li><strong>चिपचिपा आटा</strong> — 10 मिनट रखें, एक बार में 1 बड़ा चम्मच आटा</li><li><strong>सख्त रोटी</strong> — 65% पानी, 30 मिनट आराम, गर्म रोटी कपड़े में</li><li><strong>पिचकी पूरी</strong> — सख्त आटा, तेल 180–190°C</li><li><strong>फटा पराठा</strong> — नरम आटा, 1 छोटा चम्मच तेल लगाएँ, 15 मिनट रखें</li></ul>
 <h2>कैसे पहचानें</h2>
 <ul><li>रखने के बाद आटे की सतह और किनारे देखें।</li></ul>
 <h2>क्या न करें</h2>
@@ -149,6 +185,9 @@ export default {
 <rect x="400" y="60" width="85" height="50" rx="6" fill="var(--warm)"/><text x="442" y="90" text-anchor="middle" font-size="13" fill="var(--ink)">मोटाई</text>
 <rect x="495" y="60" width="85" height="50" rx="6" fill="var(--spice)"/><text x="537" y="90" text-anchor="middle" font-size="13" fill="var(--paper)">आँच</text>
 </svg><figcaption>छह चीज़ें जो नतीजा तय करती हैं।</figcaption></figure>
+<h2>कैसे करें</h2>
+<ol class="how"><li>आटा तौलें, पानी प्रतिशत से डालें।</li><li>व्यंजन के हिसाब से गूँधें: रोटी 5–8 मिनट, पूरी 8–10 मिनट।</li><li>20–30 मिनट ढककर रखें।</li><li>सही मोटाई तक बराबर बेलें।</li><li>सही आँच पर पकाएँ: तवा लगभग 200°C, पूरी का तेल 180–190°C, कचौरी का 150–160°C।</li><li>नतीजा देखें और अगली बार एक ही चीज़ बदलें।</li></ol>
+<ul class="how-ex"><li><strong>नरम रोटी</strong> — 60–65% पानी, 5–8 मिनट गूँधें, 20–30 मिनट रखें, तवा 200°C</li><li><strong>पूरी</strong> — 45–50% पानी, सख्त, तेल 180–190°C</li><li><strong>कचौरी या मठरी</strong> — मोयन डालें, तेल 150–160°C</li><li><strong>भटूरा</strong> — मैदा + दही, 2 घंटे रखें, तेल 180°C</li></ul>
 <div class="try"><strong>करके देखें</strong><p>गेहूँ के दो छोटे आटे थोड़े अलग पानी से गूँधें। दोनों को बराबर रखें। गूँधने का एहसास, बेलना और पकने के बाद की बनावट की तुलना करें।</p></div>
 <p class="remember">एक बार में एक चीज़ बदलें और नतीजा लिखें।</p>` },
   ],

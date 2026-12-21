@@ -1,3 +1,7 @@
+const HOW = {"meal-1":[["Pick one dal or legume for protein.","Add one grain: rice (1 cup raw per 3–4 people) or 2 rotis per person.","Add one or two vegetables, one cooked and one raw or salad.","Add curd or raita, a pickle and something crisp (papad).","Check the plate: colours, textures, and no two dishes with the same flavour."],[["Simple thali","dal, rice, jeera aloo, cucumber raita, papad"],["Roti thali","2 rotis, palak paneer, dal tadka, onion-lemon salad"],["Light meal","khichdi, curd, pickle, roasted papad"],["Festival thali","puri, aloo sabzi, kheer, raita"]]],"meal-2":[["Write the dishes with their times.","Start the longest task first: soak or boil dal, rice or beans.","Prep vegetables and masala while it cooks.","Cook the sabzi next, then the dish that must be hot last (rotis, tadka).","Finish with rotis, tadka and fresh toppings just before serving."],[["Dal, rice, sabzi, roti (60 min)","0 min dal in the cooker (15 min); 10 min rice; 15 min chop veg; 25 min sabzi; 40 min knead and roll; 50 min tadka"],["Rajma chawal","soak overnight; cook rajma 40 min; rice 20 min; masala 15 min"],["Idli sambar","batter ready; sambar 25 min; idli steam 12 min last"]]],"meal-3":[["Read the whole recipe once.","Wash, peel and cut all vegetables.","Measure spices into one small bowl or katori each.","Keep oil, salt and water within reach.","Set the pan, plates and serving spoons ready."],[["Dal tadka","jeera, hing, garlic, chilli and ghee in katoris before heating"],["Paneer curry","onion, tomato, ginger-garlic and spices in separate bowls"],["Pulao","rice soaked 20 min, vegetables cut, whole spices ready"],["Kneaded dough","covered 20 min before rolling"]]],"meal-4":[["Choose dishes that store well: dal, rajma, chole, gravy bases, cooked rice.","Cook 2–3 portions at once.","Cool quickly within 2 hours: spread in shallow containers.","Store in clean airtight boxes in the fridge at 5°C or below.","Label the date; eat within 3 days, freeze for longer."],[["Onion-tomato gravy base","cook in a big batch; freeze in 1/2 cup portions for up to 1 month"],["Dal","cook a litre; fridge 3 days; do the tadka fresh"],["Rice","cool in a shallow tray; fridge 1 day; reheat well"],["Chapati dough","fridge up to 2 days; bring to room temperature"]]],"meal-5":[["Cool hot food within 2 hours, not on the counter overnight.","Use clean, dry airtight containers.","Keep the fridge at or below 5°C.","Keep raw and cooked food on separate shelves, cooked on top.","Check smell, colour and texture before eating."],[["Cooked dal or sabzi","fridge 2–3 days"],["Cooked rice","fridge 1 day only; cool fast"],["Cut fruit or salad","fridge 1 day, covered"],["Frozen portions","freeze flat, thaw in the fridge overnight, use in 24 hours"]]],"meal-6":[["Take food out of the fridge 10–15 minutes early.","Reheat on the stove, covered, stirring often.","Add 2–3 tbsp of water to thick dal or gravy.","Heat until bubbling and steaming all the way through (about 75°C inside).","Reheat only once; do not reheat what is already reheated."],[["Dal","bring to a boil, simmer 5 min, then fresh tadka"],["Rice","sprinkle 2 tbsp water, cover, steam 3–4 min on low or microwave 2 min"],["Roti","dry tawa 20 seconds each side, or wrap in a damp cloth"],["Sabzi","medium heat with 1–2 tbsp water, lid on 4–5 min"]]],"meal-7":[["Keep separate boards and knives for raw and cooked.","Wash hands for 20 seconds with soap before and after handling raw food.","Cut salad and fruit first, other raw things later.","Wash the board, knife and hands between jobs.","Use a clean spoon for tasting."],[["Salad then sabzi","cut salad first on a clean board"],["Paneer and vegetables","cut paneer first, wash board with hot soapy water before vegetables"],["Cooked food","use a clean plate, not the one that held raw ingredients"],["Tasting","fresh spoon each time"]]],"meal-8":[["Write the timeline backwards from serving time.","Start the long tasks first (dal, soaking, grains).","Do prep while those cook.","Cook the sabzi and then the dishes that need to be served hot.","Finish with fresh tadka, coriander and rotis; plate in 5 minutes."],[["Lunch for 4, ready at 1:00 pm","11:30 dal on; 11:45 rice on; 12:00 chop; 12:15 sabzi; 12:35 dough; 12:50 rotis and tadka"],["Weekend dinner","pressure-cook dal 15 min; sabzi 20 min; rice 18 min; rotis last"],["Guests","make gravy ahead, reheat 5 min, tadka at serving time"]]],"meal-9":[["Taste every dish alone, then together on a plate.","Name the problem: too salty, too sour, too hot, too heavy or too similar.","Fix with the other dishes: curd for heat, lemon for heaviness, plain rice for salt.","If all dishes are heavy, add a raw salad and lemon.","If all are bland, add a pickle and a fresh chutney."],[["Salty sabzi","serve with plain rice and curd"],["Spicy curry","cool with raita and plain roti"],["Everything oily","add cucumber-onion salad with lemon"],["Everything soft","add papad or fried onion on top"]]],"meal-10":[["Write the dish, date and time.","Note the heat, time and amounts you used.","Write the result: texture, taste, colour and smell.","Add one thing to change next time.","Cook it again and compare."],[["Dal","22 min in the cooker; too thick; add 1/2 cup water next time"],["Rice","1:2 water; sticky; try 1:1.75 next time"],["Sabzi","medium heat, 12 min; browned well; same again"]]],"meal-11":[["Pick a menu of four dishes: dal, rice or roti, sabzi, raita or salad.","Write a timeline backwards from the serving time.","Prep all ingredients before you light the stove.","Cook in order, tasting and adjusting each dish.","Serve, then explain the science of each dish in one sentence."],[["Menu","dal tadka, jeera rice, aloo gobi, cucumber raita"],["Timeline","dal 15 min, rice 18 min, sabzi 20 min, tadka last 2 min"],["Explain","why the pan is dry for gobi, why dal needs time, why tadka goes on last"]]],"meal-12":[["Read each checklist item.","Tick it only if you can do it and explain why.","For items you cannot tick, cook that skill again this week.","Note the dish you used to practise.","Come back and re-check after a month."],[["Browning","I can brown onions in 3 stages and explain why"],["Salt","I can fix an oversalted dish"],["Planning","I can plan a four-dish meal with timings"]]]};
+const how = (slug) => HOW[slug] ? `<h2>How to achieve it</h2>
+<ol class="how">${HOW[slug][0].map(x => `<li>${x}</li>`).join('')}</ol>
+<ul class="how-ex">${HOW[slug][1].map(([a, b]) => `<li><strong>${a}</strong> — ${b}</li>`).join('')}</ul>` : '';
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 const flow = (items, fills, arrows = true, y = 80, h = 80) => {
   const n = items.length, g = arrows ? 22 : 12, w = (570 - (n - 1) * g) / n;
@@ -14,6 +18,7 @@ const L = (slug, num, title, sub, key, svg, cap, what, spot, avoid, tr, rem) => 
 <figure class="fig">${svg}<figcaption>${cap}</figcaption></figure>
 <h2>What's happening</h2>
 <ul>${li(what)}</ul>
+${how(slug)}
 <h2>How to spot it</h2>
 <ul>${li(spot)}</ul>
 <h2>Avoid</h2>
@@ -112,6 +117,7 @@ export default {
 <li>Finish delicate textures and aromas (fresh coriander, tadka, crisp toppings).</li>
 <li>Serve, then store leftovers promptly.</li>
 </ol>
+${how('meal-8')}
 <h2>Avoid</h2>
 <ul><li>Starting without checking supplies. Check first.</li><li>Leaving leftovers on the counter. Store them soon after the meal.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook dal, rice and a sabzi using this order. Write the clock time at each step and see where you lost time.</p></div>
@@ -145,6 +151,7 @@ export default {
 <tr><td>Change next time</td><td>Less water, more salt</td></tr>
 </tbody>
 </table>
+${how('meal-10')}
 <h2>Avoid</h2>
 <ul><li>Writing only "it was good". Note specific details.</li><li>Changing many things at once. Change one and note the result.</li></ul>
 <div class="try"><strong>Try it</strong><p>Cook one dish this week and fill this table. Cook it again with one change and compare notes.</p></div>
@@ -171,6 +178,7 @@ export default {
 <li>Seasoning: when and why you added salt, spice and acid.</li>
 <li>Texture: what you did to get it.</li>
 </ul>
+${how('meal-11')}
 <h2>Avoid</h2>
 <ul><li>Skipping safety. Cook kidney beans fully, cool and store leftovers promptly.</li></ul>
 <div class="try"><strong>Try it</strong><p>Plan the cooking order, cook the meal, fill the observation table and write a short explanation of each step.</p></div>
@@ -197,6 +205,7 @@ export default {
 <li>☐ Balance flavour and texture.</li>
 <li>☐ Plan, store and reheat food safely.</li>
 </ul>
+${how('meal-12')}
 <div class="try"><strong>Try it</strong><p>Pick any unticked item. Cook one dish that practises it and write what you learned.</p></div>
 <p class="remember">Keep cooking, keep observing, keep adjusting.</p>`,
     },

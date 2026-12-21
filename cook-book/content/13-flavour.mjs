@@ -1,3 +1,7 @@
+const HOW = {"flavour-1":[["Taste the dish and name what is missing: salt, sour, sweet, bitter, heat or umami.","Fix one dimension at a time, in small steps.","Taste again after 1 minute of stirring.","Layer: base (onion, ginger-garlic) at the start, spices in the middle, fresh notes at the end.","Finish with one contrast: lemon, coriander or a pinch of sugar."],[["Flat dal","add 1/4 tsp salt, then a squeeze of lemon, then a ghee tadka"],["Sharp tomato curry","add a pinch (1/4 tsp) of sugar"],["Bland sabzi","add salt first; then 1/2 tsp amchur or lemon at the end"],["Heavy gravy","add 1 tbsp lemon juice or a fresh green chilli slice to lift it"]]],"flavour-2":[["Salt in stages: a little at the start, the rest after the main ingredient softens.","Use about 1 tsp (5–6 g) per 1 litre of dal or gravy as a starting point.","Add 1/4 tsp at a time and stir 1 minute before tasting.","Cool dishes taste less salty; check hot food and adjust slightly more.","Salt the cooking water for rice, pasta or boiled potato: 1 tsp per litre."],[["Dal","1/2 tsp per cup of raw dal at boil, adjust after tadka"],["Rice","1 tsp per 2 cups raw rice in the water"],["Sabzi","pinch at the start for water release, rest at the end"],["Oversalted gravy","add a boiled potato chunk, a spoon of cream or curd, or dilute with unsalted gravy"]]],"flavour-3":[["Add acid last, off the heat or in the final minute, so it stays bright.","Start with 1/2 tsp lemon juice or amchur per 2 servings.","Taste, then add 1/4 tsp more only if still flat.","Use tamarind early (needs 5–10 min cooking); use lemon, curd and amchur late.","If too sour, balance with a pinch of sugar or jaggery, or add more of the base."],[["Dal","lemon 1 tsp after switching off"],["Chole","amchur 1/2 tsp or tomato at the end"],["Sambar","tamarind pulp (marble-size ball, soaked), simmer 8–10 min"],["Over-sour curry","1/2 tsp jaggery or 2 tbsp more cooked onion paste"]]],"flavour-4":[["Use sweetness to soften, not to make the dish sweet.","Start with 1/4 tsp sugar or jaggery per 2 servings.","Add near the end; taste after 1 minute.","Balance with salt and sour so sweetness does not stand alone.","Use naturally sweet bases: slow-cooked onion, carrot, tomato."],[["Tomato gravy","1/4 tsp sugar to cut acidity"],["Gujarati dal","1 tsp jaggery with 1 tsp lemon"],["Sambar","small piece of jaggery (a pinch) rounds the tamarind"],["Too sweet","add lemon juice 1/2 tsp and a pinch of salt"]]],"flavour-5":[["Identify the source: burnt garlic, raw methi, over-toasted spice, karela or burnt onion.","Cook methi and karela with salt and a little sourness first.","Do not burn tadka: take the pan off heat when garlic turns light golden (30–40 sec).","Balance bitterness with fat, salt and a pinch of sweet.","If it is burnt, do not stir the burnt bits in; move the good part to a new pan."],[["Karela","slice, salt 15 min, squeeze, then fry with onion; add jaggery 1/2 tsp and amchur"],["Methi leaves","blanch 1 min in salted water, squeeze, then cook"],["Burnt garlic tadka","discard and make fresh tadka in 1 tsp ghee"],["Bitter dal","add 1 tsp ghee and a pinch of sugar"]]],"flavour-6":[["Decide the heat level: mild, medium or hot.","Add chilli in stages: green chilli early for base heat, red powder in the middle, fresh slit chilli late.","For heat, use 1 green chilli per 2 servings as a start.","Remove seeds to cut heat; keep them for more.","Fix too much heat with fat, dairy or sugar, not with water."],[["Mild curry","1/2 tsp Kashmiri chilli powder (colour, low heat)"],["Medium","1 green chilli + 1/2 tsp red chilli powder"],["Too hot","add 2 tbsp curd or cream, or 1 tsp ghee, and a pinch of sugar"],["Raw heat","cook the masala 2 more minutes so it mellows"]]],"flavour-7":[["Pick an umami source: tomato, mushroom, cheese, soaked dried mushroom or fermented food.","Cook it well; browned tomato and onion deepen umami.","Add a savoury spoonful at the end: grated paneer, a little cheese or asafoetida (hing).","Combine umami with salt; the two lift each other.","Do not overdo it: one or two sources are enough."],[["Dal","1/4 tsp hing in ghee, plus ripe tomato cooked 4 min"],["Sambar","tomato, tamarind, hing and lentils together"],["Mushroom masala","cook mushrooms dry 6–8 min until brown, then add masala"],["Paneer gravy","browned onion-tomato 12 min, finish with kasuri methi"]]],"flavour-8":[["Keep the big aroma for the end; heat drives it away.","Crush kasuri methi in your palm and add in the last minute.","Add fresh coriander and garam masala (1/4 tsp) after switching off.","Pour hot tadka (ghee + jeera, hing) over the dish just before serving, 1 minute.","Cover for 1 minute so the aroma stays in."],[["Dal tadka","jeera and garlic in ghee, poured over, covered 1 min"],["Paneer curry","kasuri methi (1 tsp) crushed in the last minute"],["Pulao","fresh mint and coriander on top, ghee 1 tsp"],["Raita","roasted jeera powder 1/2 tsp and fresh coriander"]]],"flavour-9":[["Taste before you add anything.","Take a clean spoon every time.","Check salt first, then sour, sweet, heat, then aroma.","Change one thing only and taste again after 1 minute.","Write down what you added so you can repeat it."],[["Dal","taste: salt, then lemon, then tadka, in that order"],["Sabzi","taste hot and at room temperature; add salt in 1/4 tsp steps"],["Chutney","taste with the food it will be eaten with, not alone"],["Rice","taste a grain; chew and check it is cooked and salted"]]],"flavour-10":[["Name the problem clearly: flat, salty, sour, bitter, too hot or too bland.","Pick the matching fix from the list.","Apply a small amount and stir for 1 minute.","Taste again; repeat only if needed.","If nothing helps, add bulk: more cooked base or more dal to dilute."],[["Flat","salt 1/4 tsp, then lemon 1/2 tsp"],["Too salty","dilute with water or unsalted gravy, add potato or curd; then re-spice"],["Too sour","1/2 tsp sugar or jaggery, or more onion-tomato base"],["Too hot","add curd, cream, ghee or coconut milk"],["Too bitter or burnt","add ghee and a pinch of sugar, or remake the tadka"],["Too bland","bloom 1/2 tsp spice in 1 tbsp ghee and stir in"]]],"flavour-11":[["Pick one dish you cook often.","Taste it plain, then after each step: salt, acid, sweetness, heat, aroma.","Record what changed in your notebook.","Repeat with a second dish and compare.","Aim to fix a dish in three small steps or fewer."],[["Dal","salt, then lemon, then ghee tadka; note the difference at each"],["Aloo sabzi","salt, then amchur, then coriander"],["Tomato chutney","sugar pinch, salt, then heat"]]]};
+const how = (slug) => HOW[slug] ? `<h2>How to achieve it</h2>
+<ol class="how">${HOW[slug][0].map(x => `<li>${x}</li>`).join('')}</ol>
+<ul class="how-ex">${HOW[slug][1].map(([a, b]) => `<li><strong>${a}</strong> — ${b}</li>`).join('')}</ul>` : '';
 export default {
   id: 'ch13', n: '13', name: 'Flavour Balance & Seasoning', emoji: '⚖️', blurb: 'Diagnose & fix any dish',
   label: 'Chapter 13 · Flavour Balance & Seasoning', accent: 'spice',
@@ -21,6 +25,7 @@ export default {
 </svg><figcaption>Flavour combines taste, smell and feel.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Aroma does most of the work: a blocked nose makes food taste bland.</li><li>Hot food smells stronger, and cold dulls sweetness and saltiness.</li><li>Texture changes how long flavour stays in the mouth.</li><li>Chilli and pepper give burning pungency, which is a feeling, not a taste.</li></ul>
+${how('flavour-1')}
 <h2>How to spot it</h2>
 <ul><li>When a dish tastes off, ask which dimension is missing or too loud.</li></ul>
 <h2>Avoid</h2>
@@ -41,6 +46,7 @@ export default {
 </svg><figcaption>Small steps keep you in the sweet spot.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Salt brings out aroma and sweetness while muting harsh notes.</li><li>Too little makes dal or sabzi taste flat, not just bland.</li><li>Salt stays in the dish as water leaves, so reducing makes it saltier.</li><li>Salty ingredients like pickles, papad, cheese and butter add up.</li></ul>
+${how('flavour-2')}
 <h2>How to spot it</h2>
 <ul><li>Flat food that improves with a pinch needs salt.</li><li>Dry mouth and sharp saltiness mean too much.</li></ul>
 <h2>Avoid</h2>
@@ -62,6 +68,7 @@ export default {
 </svg><figcaption>A little acid lightens richness.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Acid makes your mouth water and refreshes after fat.</li><li>It balances richness in butter gravies and fried foods.</li><li>Lemon juice and fresh coriander lose brightness when cooked long, so add them near the end.</li><li>Tamarind and tomato mellow and deepen with cooking.</li></ul>
+${how('flavour-3')}
 <h2>How to spot it</h2>
 <ul><li>Heavy or dull dish that wakes up with a squeeze of lemon needs acid.</li></ul>
 <h2>Avoid</h2>
@@ -80,6 +87,7 @@ export default {
 </svg><figcaption>Each side softens the other.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Sweet and sour balance each other, as in tamarind chutney with jaggery.</li><li>A pinch of sugar or jaggery can calm very sharp tomatoes.</li><li>Sweetness can also soften mild bitterness.</li><li>Onions and carrots add natural sweetness when cooked down.</li></ul>
+${how('flavour-4')}
 <h2>How to spot it</h2>
 <ul><li>Sharp, harsh sourness that eases with a pinch of sugar needed it.</li></ul>
 <h2>Avoid</h2>
@@ -98,6 +106,7 @@ export default {
 </svg><figcaption>Two very different bitter notes.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Methi, karela and some greens are naturally bitter, and it is part of the dish.</li><li>Burnt garlic, spices or over-roasted masala taste acrid and harsh.</li><li>Fat, salt and sweetness soften bitterness.</li><li>Diluting also helps by spreading it out.</li></ul>
+${how('flavour-5')}
 <h2>How to spot it</h2>
 <ul><li>Pleasant bitterness feels lingering but balanced.</li><li>Burnt bitterness smells smoky and sharp, and coats the mouth.</li></ul>
 <h2>Avoid</h2>
@@ -116,6 +125,7 @@ export default {
 </svg><figcaption>Different heat, different feeling.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Chilli burns the tongue and lips.</li><li>Black pepper is sharp and lingers in the throat.</li><li>Mustard and raw ginger can feel hot in the nose and mouth.</li><li>Heat builds as food rests, and seeds and membranes of chillies carry more.</li></ul>
+${how('flavour-6')}
 <h2>How to spot it</h2>
 <ul><li>Heat that is still rising after a minute will feel stronger later.</li></ul>
 <h2>Avoid</h2>
@@ -135,6 +145,7 @@ export default {
 </svg><figcaption>Common sources of savoury depth.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Glutamate is found in ripe tomatoes, mushrooms, peas and aged cheese.</li><li>Fermented foods such as idli batter, curd and pickles have more.</li><li>Slow cooking and browning onions and tomatoes build depth.</li><li>Umami makes salt taste fuller, so less salt is needed.</li></ul>
+${how('flavour-7')}
 <h2>How to spot it</h2>
 <ul><li>A dish that is salty enough but still feels thin or empty may lack umami.</li></ul>
 <h2>Avoid</h2>
@@ -154,6 +165,7 @@ export default {
 </svg><figcaption>Aroma weakens with long cooking.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Aroma compounds evaporate easily, so long simmering removes them.</li><li>Fresh coriander, kasuri methi and garam masala work best at the end.</li><li>A hot tadka of ghee, cumin and curry leaves gives aroma right before serving.</li><li>Whole spices release flavour slowly, so add them early.</li></ul>
+${how('flavour-8')}
 <h2>How to spot it</h2>
 <ul><li>Smell the pot at the end. Weak aroma means a finishing touch will help.</li></ul>
 <h2>Avoid</h2>
@@ -173,6 +185,7 @@ export default {
 </svg><figcaption>Repeat until balanced.</figcaption></figure>
 <h2>The steps</h2>
 <ol><li>Take a small, cooled spoonful. Use a clean spoon each time and let it cool so you do not burn your mouth.</li><li>Name what is missing or too strong.</li><li>Change only one thing, in a small amount.</li><li>Stir well and wait a minute so it blends in.</li><li>Taste again and decide.</li></ol>
+${how('flavour-9')}
 <h2>Avoid</h2>
 <ul><li>Changing several things at once. You will not know what helped.</li><li>Tasting from the pot with the cooking spoon. Use a clean spoon.</li><li>Tasting to check if food is safe. Smell, look and cooking rules decide that, not a taste.</li></ul>
 <div class="try"><strong>Try it</strong><p>Use this method on your next sabzi. Write down each change and what it did.</p></div>
@@ -192,6 +205,7 @@ export default {
 </svg><figcaption>Quick fixes for common problems.</figcaption></figure>
 <h2>What's happening</h2>
 <ul><li>Too salty: add more of the unsalted base, such as extra dal or boiled potato. Potato does not remove salt but dilutes the dish.</li><li>Too sour: add a little sweetness or richness, or dilute.</li><li>Too rich: add acid, or serve with something light like raita or salad.</li><li>Too hot: dilute, or add curd or cream if the dish suits it.</li><li>Flat: check salt, acid, aroma and depth before adding more chilli.</li></ul>
+${how('flavour-10')}
 <h2>Avoid</h2>
 <ul><li>Fixing one problem and creating another. Go slowly and re-taste.</li></ul>
 <div class="try"><strong>Try it</strong><p>Over-salt a small bowl of dal on purpose. Fix it by diluting and adding a little lemon. Taste how it recovers.</p></div>
@@ -207,6 +221,7 @@ export default {
 </svg><figcaption>Same dal, three adjustments.</figcaption></figure>
 <h2>What to remember</h2>
 <ul><li>Taste with a method: one change, wait, taste again.</li><li>Salt first, then acid, then the rest.</li><li>Depth comes from ingredients, not just spice.</li><li>Fragile aroma goes in last.</li></ul>
+${how('flavour-11')}
 <div class="try"><strong>Practice</strong><p>Cook a simple dal and divide it into three portions. Add a little lemon to one, a tiny pinch of sugar to another, and extra salt to the third. Compare all three with the plain dal.</p></div>
 <p class="remember">Balance means every element supports the others.</p>` },
   ],

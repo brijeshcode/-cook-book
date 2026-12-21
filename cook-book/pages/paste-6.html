@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wet vs Dry Grinding · Cooking Science Handbook</title>
+<script>(function(){try{var t=localStorage.getItem('cshb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/features.css">
+<link rel="manifest" href="../assets/../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#B4603A">
+<script defer src="../assets/features.js"></script>
+</head>
+<body data-accent="spice">
+<div class="progress"><div class="progress__fill" id="pf"></div></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+<a class="lang-toggle" href="paste-6.hi.html" aria-label="हिंदी में पढ़ें">हिंदी</a>
+<div class="topbar">
+  <button class="topbar__burger" id="burger" aria-label="Open contents">☰</button>
+  <div class="topbar__title"><span>Chapter 12B · Masala Pastes &amp; Storage</span>Wet vs Dry Grinding</div>
+</div>
+<div class="shell">
+<aside class="toc" id="toc" aria-label="Chapter contents"></aside>
+<main class="main">
+  <article class="doc">
+    <header class="page-head">
+      <span class="num">12B.6</span>
+      <div class="eyebrow">🫙 Chapter 12B · Masala Pastes &amp; Storage</div>
+      <h1>Wet vs Dry Grinding</h1>
+      <p class="lede">Same spices, different method, different result.</p>
+    </header>
+    <div class="prose">
+<p class="key">Dry grind for powders that last. Wet grind for pastes that taste brighter but need the fridge. Choose by how soon you will use it.</p>
+<div class="tbl"><table><thead><tr><th></th><th>Dry grind</th><th>Wet grind</th></tr></thead><tbody><tr><td>Examples</td><td>Garam masala, sambar powder, jeera powder</td><td>Ginger-garlic, coconut masala, green masala, onion paste</td></tr><tr><td>Moisture</td><td>None. Must be dry or mould forms</td><td>40–70% water, so needs cold or salt</td></tr><tr><td>Flavour</td><td>Deeper, roasted, steady</td><td>Fresh, sharp, short-lived</td></tr><tr><td>Keeps</td><td>Months</td><td>Days in the fridge; months frozen</td></tr><tr><td>Tool</td><td>Dry mixer jar or stone grinder</td><td>Wet grinder, mixer jar, sil-batta</td></tr></tbody></table></div>
+<h2><span class="ico" aria-hidden="true">🔬</span>What's happening</h2>
+<ul><li>Dry grinding uses friction; spices must be crisp and cool.</li><li>Wet grinding uses water to carry heat away and cut cells more finely.</li><li>Water in a paste is also food for microbes, hence fridge and salt.</li></ul>
+<h2><span class="ico" aria-hidden="true">🛠️</span>How to achieve it</h2>
+<ol class="how"><li>Ask: will I use this in 2 days or 2 months?</li><li>Two months: roast, dry grind, store dry.</li><li>Two days: wet grind with salt and oil, keep cold.</li><li>Use separate jars. A jar used for wet paste must be fully dry before grinding dry spices.</li><li>Wash the blade and gasket; old oil makes the next batch smell stale.</li></ol>
+<ul class="how-ex"><li><strong>Sambar</strong> — dry powder for the dal, fresh coconut paste for finishing</li><li><strong>Kurma</strong> — wet paste only; never store more than 2 days</li><li><strong>Biryani</strong> — dry masala, plus fried onion paste made the same day</li><li><strong>Tadka</strong> — fresh whole spice, no grinding</li></ul>
+<h2><span class="ico" aria-hidden="true">👀</span>How to spot it</h2>
+<ul><li>A good dry powder flows freely and does not stick in the jar.</li><li>A good wet paste is smooth, not watery, and smells fresh.</li></ul>
+<h2><span class="ico" aria-hidden="true">⚠️</span>Avoid</h2>
+<ul><li>Adding water to a dry powder jar.</li><li>Storing wet paste in a plastic tub for weeks without freezing.</li></ul>
+<div class="try"><strong>Try it</strong><p>Grind the same cumin dry and wet. Smell and taste each in the same dal.</p></div>
+<p class="remember">Dry for months, wet for days.</p>
+    </div>
+    <nav class="pager">
+    <a class="prev" href="paste-5.html"><span class="dir">← Previous</span><span class="ttl">Whole-Spice Masala Powders</span></a>
+    <a class="next" href="paste-7.html"><span class="dir">Next →</span><span class="ttl">Avoiding Mould and Off-Flavours</span></a>
+  </nav>
+  </article>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="../assets/nav.js"></script>
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    if(pf) pf.style.width=pct.toFixed(2)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var b=document.getElementById('burger'), sc=document.getElementById('scrim');
+  function close(){document.body.classList.remove('nav-open');}
+  if(b) b.addEventListener('click',function(){document.body.classList.toggle('nav-open');});
+  if(sc) sc.addEventListener('click',close);
+  var tb=document.getElementById('themeToggle');
+  function ti(){var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(tb){tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}
+  ti();
+  if(tb)tb.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark',t=d?'light':'dark';
+    try{localStorage.setItem('cshb-theme',t);}catch(e){}
+    var set=function(){document.documentElement.setAttribute('data-theme',t);ti();};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return set();
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,
+      R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(set).ready.then(function(){
+      document.documentElement.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});});});
+})();
+</script>
+</body></html>
